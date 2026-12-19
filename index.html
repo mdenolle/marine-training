@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marathons 2027–28</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1b22);--ink:light-dark(#10202a,#eef4f6);--soft:light-dark(#4b5d66,#a9bcc4);--lake:light-dark(#1f6f86,#4fb3cc);--lakebg:light-dark(#e4f1f5,#132c36);--red:#e5392b;--line:light-dark(#d5e2e7,#25414d);--card:light-dark(#ffffff,#10252e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,7vw,64px);font-weight:800}
+h2{font-size:clamp(30px,4vw,40px);font-weight:800;margin-bottom:12px}
+h3{font-size:26px;font-weight:800}
+a{color:var(--lake)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--lake);color:#fff;padding-bottom:28px}
+header a{color:#fff}
+.lead{font-size:clamp(18px,2.2vw,21px);max-width:62ch;margin:12px 0 6px}
+.checked{font-size:14px;opacity:.9;margin:0}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;margin-top:10px}.wl{font:600 15px/1.2 Inter,sans-serif;margin:22px 0 0;opacity:.95}
+.m{background:rgba(255,255,255,.14);border-radius:10px;padding:10px 8px;min-height:116px;display:flex;flex-direction:column;gap:4px;text-decoration:none;color:#fff}
+.m b{font:800 20px/1 "Barlow Condensed",sans-serif}
+.m span{font-size:13px;line-height:1.25}
+.m.pick{background:#fff;color:#10202a;border-top:6px solid var(--red)}
+.m.pick .d{color:var(--red);font:800 22px/1 "Barlow Condensed",sans-serif}
+.m.off span{opacity:.8}
+@media(max-width:760px){.m{min-height:96px}}
+.alert{background:var(--red);color:#fff}
+.alert p{margin:0;max-width:80ch;font-size:17px}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.bib{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px}
+.bib .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.bib .mo{font:800 18px/1 "Barlow Condensed",sans-serif;color:var(--red)}
+.bib .dt{font-weight:600;color:var(--soft);font-size:15px}
+.bib p{margin:0;color:var(--soft);font-size:15px}
+dl{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:4px 10px;margin:0;font-size:15px}
+dt{color:var(--soft)}dd{margin:0}
+.bq{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:99px;background:var(--lakebg);color:var(--lake)}
+.bq.no{background:transparent;border:1px solid var(--line);color:var(--soft)}
+.ttl{display:flex;align-items:center;gap:12px}.ico{width:52px;height:52px;flex:none;display:block}.tico .ico{width:30px;height:30px;float:left;margin:2px 8px 4px 0}.sico{margin-top:auto}.sico .ico{width:34px;height:34px}.trip{color:var(--ink)!important}
+.alt{font-size:14px;border-top:1px solid var(--line);padding-top:8px;color:var(--soft)}
+.gap{background:var(--lakebg);border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:center}
+.gap p{margin:6px 0 0;color:var(--soft)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.steps li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.steps li b{font-family:"Barlow Condensed",sans-serif;font-size:20px;font-weight:800}
+.steps li.hot b{color:var(--red)}
+@media(max-width:520px){.steps li{grid-template-columns:minmax(0,1fr);gap:2px}}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--soft);font-size:14px}
+td:first-child{font-weight:600}
+.note{font-size:14px;color:var(--soft);max-width:80ch}
+footer.band{border-top:1px solid var(--line)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--soft);font-weight:400}.stack td:empty{display:none}}
+</style>
+<style>.ttl{display:flex;align-items:center;gap:12px}.ico{width:52px;height:52px;flex:none;display:block}.tico .ico{width:30px;height:30px;float:left;margin:2px 8px 4px 0}.sico{margin-top:auto}.sico .ico{width:34px;height:34px}.trip{color:var(--ink)!important}.nb{background:var(--lakebg);border-radius:8px;padding:8px 10px;font-size:14px;color:var(--ink)!important}.win{margin:34px 0 14px}.win:first-of-type{margin-top:0}.win p{margin:6px 0 0;color:var(--soft)}</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap">
+  <h1>Marathons 2027–28</h1>
+  <p class="lead">One suggested race a month: the Pacific Northwest from April to July 2027, then Europe from September 2027 to June 2028. The plan is three or four of them, so pick what fits.</p>
+  <p class="checked">Last checked 19 December 2026. Most 2028 dates aren't posted yet, so those are likely dates based on past years. Check the race's own site before you book.</p>
+  <p class="wl">Pacific Northwest, 2027</p>
+  <div class="strip" id="s-pnw"></div>
+  <p class="wl">Europe, 2027–28</p>
+  <div class="strip" id="s-eu"></div>
+ </div>
+</header>
+
+<section class="band alert">
+ <div class="wrap">
+  <p><strong>Two dates come up first.</strong> The Valencia ballot closes on 21 December 2026 at 10:59 Spanish time, and the Snoqualmie Tunnel race opens sign-ups on 1 January 2027 at 7 am Pacific and usually fills fast.</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>The picks, month by month</h2>
+  <p class="note" style="margin:-4px 0 16px">Lodging notes describe the general picture. Most rentals and hotel rates for these race weekends aren't listed yet, so actual availability will only show closer to the date.</p>
+  <div class="win"><h3>Pacific Northwest, April to July 2027</h3><p>Fly into Seattle or Portland.</p></div>
+  <div class="picks" id="p-pnw"></div>
+  <div class="win"><h3>Europe, September 2027 to June 2028</h3><p>Fly into Zurich or Geneva for the Swiss races, or straight to the race city.</p></div>
+  <div class="picks" id="p-eu"></div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--lakebg)">
+ <div class="wrap">
+  <h2>When to sign up</h2>
+  <ol class="steps" id="steps"></ol>
+  <p class="note" style="margin-top:12px">Already open with no rush: Lausanne, Lucerne, Lyon, Florence and Lindau. Venice is open too but sold out by August last year.</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Every race we looked at</h2>
+  <div class="tablewrap">
+   <table class="stack" id="all">
+    <thead><tr><th>Date</th><th>Race</th><th>Entry fee</th><th>Entries</th><th>Boston qualifier</th><th>Course</th><th>Field</th><th>Getting there</th></tr></thead>
+    <tbody></tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <p class="note"><strong>How to read this.</strong> "Boston qualifier" means the course is certified (AIMS, USATF or a national federation), so a fast enough time there counts toward a Boston entry; "unclear" means we couldn't confirm a certified course. Sources: baa.org and the AIMS course list. Field size is roughly how many people ran the full marathon in a recent year; where only a total for all races exists, it says so. Travel times start from Zurich for European races and from Seattle for the West Coast ones, and are rough guides. Anything marked "about", "likely" or "not posted yet" is an estimate or wasn't on the race site yet. The icons are our own drawings, not race logos.</p>
+ </div>
+</footer>
+
+<script>
+{
+const R=[
+{id:"yak",k:"2027-04-03",date:"Sat 3 Apr 2027",name:"Yakima River Canyon Marathon",where:"Ellensburg to Selah, Washington",fee:"$85 until 28 Feb 2027, then $95",entry:"Open now",bq:"Likely (long-certified course; confirm)",course:"Road through a canyon, two big hills, small net drop",field:"A few hundred (about)",go:"About 1 h 50 drive from Seattle",url:"https://runsignup.com/Race/Events/WA/Yakima/YakimaRiverCanyonMarathonandHalfMarathon"},
+{id:"wst",k:"2027-04-18",date:"Sun 18 Apr 2027",name:"Washington State Marathon",where:"Redmond to Seattle, Washington",fee:"$165 until 1 Mar 2027, then $185",entry:"Open now",bq:"Yes",course:"Flat paved trails along the Sammamish River and the Burke-Gilman",field:"Newer race, size not published",go:"Link light rail to Redmond from Seattle",url:"https://runsignup.com/Race/WA/Redmond/WashingtonStateMarathon"},
+{id:"eug",k:"2027-04-25",date:"Sun 25 Apr 2027",name:"Eugene Marathon",where:"Eugene, Oregon",fee:"Sold out",entry:"Sold out; charity places and a February waitlist only",bq:"Yes",course:"Mostly flat, about 127 m of climb, finish on Hayward Field",field:"4,535 (2026)",go:"Amtrak Cascades about 6 h from Seattle, or fly about 1 h",url:"https://www.eugenemarathon.com/"},
+{id:"van",k:"2027-05-02",date:"Sun 2 May 2027",name:"BMO Vancouver Marathon",where:"Vancouver, Canada",fee:"From C$155 plus tax, rising as it fills",entry:"Open; marathon lottery closes 10 Jan 2027",bq:"Yes",course:"Rolling, net downhill (about +251 m / −314 m), one climb around km 8 to 12",field:"25,000+ across all races",go:"Amtrak Cascades about 4 h from Seattle, or fly about 1 h",url:"https://bmovanmarathon.ca/"},
+{id:"tac",k:"2027-05-02",date:"Sun 2 May 2027",name:"Tacoma City Marathon",where:"Tacoma, Washington",fee:"$115 until 31 Dec 2026",entry:"Open now",bq:"Yes",course:"Over the Narrows Bridge and through Point Defiance, then flat waterfront",field:"A few hundred (about)",go:"About 45 min drive from Seattle, or Sounder train",url:"https://runsignup.com/Race/WA/Tacoma/TCMATacomaCityMarathon"},
+{id:"spo",k:"2027-05-16",date:"Sun 16 May 2027",name:"Windermere Marathon",where:"Spokane, Washington",fee:"$110 until 31 Dec 2026, then $125",entry:"Open now",bq:"Yes",course:"Net downhill on paved trails into Spokane",field:"A few hundred (about)",go:"Fly about 1 h from Seattle, or Amtrak overnight",url:"https://runsignup.com/Race/WindermereMarathon"},
+{id:"oly",k:"2027-05-16",date:"Sun 16 May 2027",name:"Capital City Marathon",where:"Olympia, Washington",fee:"$75",entry:"Open now",bq:"Yes",course:"Rolling hills",field:"A few hundred (about)",go:"About 1 h drive from Seattle, or Amtrak",url:"https://runsignup.com/Race/WA/Olympia/CapitalCityMarathon"},
+{id:"tun",k:"2027-06-06",date:"Sun 6 Jun 2027",name:"Light at the End of the Tunnel",where:"Snoqualmie Pass, Washington",fee:"Not posted yet",entry:"Opens 1 Jan 2027, 7 am Pacific (UltraSignup)",bq:"Yes",course:"Gentle net downhill, about 300 m, on a gravel rail trail through a 3.7 km tunnel (headlamp needed)",field:"804 (2025)",go:"About 1 h drive from Seattle; no public transport",url:"https://www.tunnelmarathon.com/"},
+{id:"ftf",k:"2027-07-04",date:"Sun 4 Jul 2027",name:"Foot Traffic Flat",where:"Sauvie Island, Portland, Oregon",fee:"Not posted yet",entry:"Usually fills fast",bq:"Yes",course:"Very flat country roads through farmland",field:"A few hundred (about)",go:"Amtrak Cascades about 3 h 30 from Seattle, or fly about 1 h",url:"https://www.runguides.com/event/391/foot-traffic-flat"},
+{id:"jaj",k:"2027-07-24",date:"Late Jul 2027 (24 or 25 Jul)",name:"Jack and Jill's Downhill Marathon",where:"Snoqualmie Pass to North Bend, Washington",fee:"$152",entry:"Open now; waitlist when full",bq:"Yes",course:"Gravel rail trail, about 300 m net downhill, through the tunnel",field:"A few hundred a day (about)",go:"About 1 h drive from Seattle",url:"https://runsignup.com/Race/WA/NorthBend/JackJillWA"},
+{id:"med",k:"2027-09-04",date:"Sat 4 Sep 2027",name:"Marathon du Médoc",where:"Pauillac, France",fee:"€110 in 2026; 2027 not posted",entry:"Opens March 2027; sold out in 2026",bq:"Unclear",course:"Rolling through vineyards; a costume and wine party, not a fast race",field:"About 8,000 entrants (2026)",go:"Fly Zurich to Bordeaux about 1 h 45, then about 1 h by road",url:"https://www.marathondumedoc.com/"},
+{id:"jun",k:"2027-09-11",date:"Sat 11 Sep 2027",name:"Jungfrau Marathon",where:"Interlaken, Switzerland",fee:"CHF 179 to 199 in 2026; 2027 expected similar",entry:"Opens about 13 to 14 Feb 2027, first come, first served",bq:"Yes (AIMS); worth confirming with the B.A.A.",course:"Mountain race: about 1,950 m of climb, Interlaken to below the Eiger",field:"Capped at 4,000",go:"Train about 2 h from Zurich to Interlaken",url:"https://www.jungfrau-marathon.ch/"},
+{id:"ber",k:"2027-09-26",date:"Sun 26 Sep 2027",name:"Berlin Marathon",where:"Berlin, Germany",fee:"€215",entry:"Lottery closed. Still possible: a charity place (fundraising pledge of about €1,500 to €2,100 or more) or an official tour package with a bib. The 2028 lottery should open around autumn 2027",bq:"Yes",course:"Flat and fast",field:"About 50,000 (2025)",go:"Fly Zurich to Berlin about 1 h 25",url:"https://www.bmw-berlin-marathon.com/"},
+{id:"lyo",k:"2027-10-03",date:"Sun 3 Oct 2027",name:"Run in Lyon",where:"Lyon, France",fee:"Not shown on the race site",entry:"Open now",bq:"Unclear",course:"Mostly flat along the Rhône and Saône, a few short rises",field:"2,000+ (last edition)",go:"Fly about 1 h, or train about 4 h 30 with one change",url:"https://www.runinlyon.com/"},
+{id:"lin",k:"2027-10-10",date:"Sun 10 Oct 2027",name:"3-Länder Marathon",where:"Lindau to Bregenz (DE, CH, AT)",fee:"€84 until 31 Dec 2026",entry:"Open now",bq:"Yes",course:"Very flat, about 17 m of climb, through three countries",field:"About 2,500",go:"Train about 1 h 30 from Zurich",url:"https://www.sparkasse-3-laender-marathon.at/"},
+{id:"pal",k:"2027-10-17",date:"Sun 17 Oct 2027",name:"TUI Palma Marathon",where:"Mallorca, Spain",fee:"Not confirmed",entry:"Date announced",bq:"Yes",course:"Mostly flat, seafront and old town",field:"Not confirmed",go:"Fly Zurich to Palma about 1 h 55",url:""},
+{id:"lau",k:"2027-10-24",date:"Sun 24 Oct 2027",name:"Lausanne Marathon",where:"Lausanne, Switzerland",fee:"CHF 89 until 28 Feb, CHF 91 from 1 Mar, CHF 93 from 1 Jun",entry:"Open now (Datasport)",bq:"Yes",course:"Flat to gently rolling along Lake Geneva, past the Lavaux vineyards",field:"About 2,500 marathoners (estimate)",go:"Train about 2 h 10 direct from Zurich",url:"https://lausanne-marathon.com/en/registration/"},
+{id:"ven",k:"2027-10-24",date:"Sun 24 Oct 2027",name:"Venicemarathon",where:"Stra to Venice, Italy",fee:"Not confirmed",entry:"Open now; sign up early, as it sold out by August in 2026. Italian races ask for a medical certificate for running",bq:"Yes",course:"Flat, about 78 m of climb, with bridges near the finish",field:"About 5,000",go:"Fly Zurich to Venice about 1 h 05, or train about 4 h 45 via Milan",url:"https://www.venicemarathon.it/en"},
+{id:"luc",k:"2027-10-31",date:"Sun 31 Oct 2027",name:"SwissCityMarathon",where:"Lucerne, Switzerland",fee:"CHF 149 (last price step)",entry:"Open now",bq:"Yes",course:"Mostly flat lakeside loop",field:"3,159 (2025)",go:"Train about 45 min from Zurich",url:"http://www.swisscitymarathon.ch/"},
+{id:"nic",k:"2027-11-07",date:"Sun 7 Nov 2027",name:"Nice-Cannes Marathon",where:"Nice to Cannes, France",fee:"Not confirmed; €66 to €96 in 2026",entry:"Open since 12 Nov 2026; sold out by mid-April in 2026",bq:"Yes",course:"Mostly flat along the sea, light undulations, point to point",field:"Large: about 15,000 entries (2026)",go:"Fly Zurich to Nice about 1 h 15",url:"https://www.marathon06.com/"},
+{id:"lmg",k:"2027-11-07",date:"Early Nov 2027 (likely 7 Nov)",name:"Lago Maggiore Marathon",where:"Arona to Verbania, Italy",fee:"Not posted yet",entry:"Not posted yet",bq:"Unclear",course:"Flat lakeside with gentle rolls",field:"Not confirmed",go:"Train about 3 h to 3 h 30 from Zurich via Brig",url:"https://lagomaggioremarathon.it/en/"},
+{id:"flo",k:"2027-11-28",date:"Sun 28 Nov 2027",name:"Firenze Marathon",where:"Florence, Italy",fee:"Not shown on the race site",entry:"Open now; closed early in 2025",bq:"Yes",course:"Flat loop through the old city",field:"10,195 (2025)",go:"Fly Zurich to Florence about 1 h 15, or train about 5 h via Milan",url:"https://www.firenzemarathon.it/en"},
+{id:"lar",k:"2027-11-28",date:"Late Nov 2027 (likely 28 Nov)",name:"Marathon de La Rochelle",where:"La Rochelle, France",fee:"About €58 (recent year)",entry:"Expected to open about 4 Mar 2027",bq:"Yes",course:"Flat",field:"7,000+ across all races",go:"Fly to Bordeaux or Nantes, then about 2 h by train",url:"https://marathondelarochelle.com/"},
+{id:"val",k:"2027-12-05",date:"Sun 5 Dec 2027",name:"Valencia Marathon",where:"Valencia, Spain",fee:"€180 if drawn in the ballot",entry:"Ballot closes 21 Dec 2026, 10:59 Spanish time; draw in January",bq:"Yes",course:"Very flat, one of the fastest in the world",field:"About 31,000 (2026)",go:"Fly Zurich to Valencia about 2 h direct",url:"https://www.valenciaciudaddelrunning.com/"},
+{id:"mur",k:"2028-02-06",date:"Early Feb 2028 (2027: 7 Feb)",name:"Maratón de Murcia",where:"Murcia, Spain",fee:"Not confirmed",entry:"2028 entries not open yet",bq:"Unclear",course:"Flat, by the organiser's description",field:"Not confirmed",go:"Fly to Alicante or Murcia, about 2 h from Zurich",url:""},
+{id:"sev",k:"2028-02-20",date:"Late Feb 2028 (2027: 21 Feb)",name:"Seville Marathon",where:"Seville, Spain",fee:"Not listed; varies by date and residency",entry:"2027 sold out at 20,000; 2027 entries opened 9 Apr 2026, so 2028 likely around April 2027",bq:"Yes",course:"Called the flattest marathon in Europe",field:"20,000 places",go:"Fly Zurich to Seville about 2 h 30, often with a change",url:"https://running.life/en/event/zurich-maraton-de-sevilla"},
+{id:"mal",k:"2028-02-27",date:"Late Feb 2028 (2027: 28 Feb)",name:"Malta Marathon",where:"Malta",fee:"Not confirmed",entry:"2028 entries not open yet",bq:"Unclear",course:"Mostly downhill point to point toward the coast; can be windy",field:"Not confirmed",go:"Fly Zurich to Malta about 2 h",url:""},
+{id:"loc",k:"2028-03-05",date:"Early Mar 2028 (2027: 7 Mar)",name:"Run the Sun Ascona-Locarno",where:"Locarno, Switzerland",fee:"From CHF 89",entry:"First edition in 2027",bq:"Unclear",course:"Lakeside start and finish at Piazza Grande",field:"New, small",go:"Train about 2 h 15 from Zurich",url:"https://www.runthesun.ch/"},
+{id:"bcn",k:"2028-03-12",date:"Mid-Mar 2028, likely 12 or 19 Mar (2027: 14 Mar)",name:"Barcelona Marathon",where:"Barcelona, Spain",fee:"€80 to €100 in price steps",entry:"First come; 2027 entries opened 30 Apr 2026, so 2028 likely about late April 2027",bq:"Yes",course:"Flat city course",field:"About 32,000 (2026)",go:"Fly Zurich to Barcelona about 1 h 45",url:"https://www.zurichmaratobarcelona.es/"},
+{id:"rom",k:"2028-03-19",date:"Mid-Mar 2028 (2027: 14 Mar)",name:"Rome Marathon",where:"Rome, Italy",fee:"From €99, rising to about €155",entry:"First come; foreign runners need a RUNCARD (about €30) and a medical certificate",bq:"Yes",course:"Flat loop past the Colosseum, about 6 km of cobbles",field:"35,000+ across all races (2026)",go:"Fly Zurich to Rome about 1 h 35",url:"https://www.runromethemarathon.com/"},
+{id:"par",k:"2028-04-02",date:"Early Apr 2028, likely 2 or 9 Apr (2027: 4 Apr)",name:"Paris Marathon",where:"Paris, France",fee:"€169",entry:"Lottery: applications in September, results from 1 Oct",bq:"Yes",course:"New route for 2027 to 2030, not yet published",field:"57,464 (2026)",go:"TGV Lyria about 4 h direct from Zurich",url:""},
+{id:"zur",k:"2028-04-09",date:"Apr 2028, likely 9 or 23 Apr (2027: 11 Apr)",name:"Zurich Marathon",where:"Zurich, Switzerland",fee:"Not confirmed",entry:"2028 entries not open yet",bq:"Yes",course:"Very flat, along the lake, start and finish at Mythenquai",field:"A few thousand (estimate)",go:"Local",url:""},
+{id:"rot",k:"2028-04-09",date:"Apr 2028, likely 9 Apr (2027: 11 Apr)",name:"Rotterdam Marathon",where:"Rotterdam, Netherlands",fee:"Not listed",entry:"Pre-registration then draw; 2027 sold out",bq:"Yes",course:"Flat and fast",field:"About 18,000 entries",go:"Fly to Amsterdam about 1 h 30, then about 40 min by train",url:"https://www.nnmarathonrotterdam.nl/en"},
+{id:"vie",k:"2028-04-23",date:"Apr 2028, likely 23 Apr (2027: 18 Apr)",name:"Vienna City Marathon",where:"Vienna, Austria",fee:"€155",entry:"First come; sells out months ahead",bq:"Yes",course:"Essentially flat, 44 m elevation range",field:"About 13,000 (2026)",go:"Fly Zurich to Vienna about 1 h 15, or night train",url:"https://www.vienna-marathon.com/"},
+{id:"ham",k:"2028-04-23",date:"Late Apr 2028 (2027: 25 Apr)",name:"Hamburg Marathon",where:"Hamburg, Germany",fee:"€95 to €135 in 2026",entry:"First come; opens about late April for the next year",bq:"Yes",course:"Essentially flat, about 75 m of climb",field:"About 12,000 to 14,000 (estimate)",go:"Fly Zurich to Hamburg about 1 h 20",url:"https://www.haspa-marathon-hamburg.de/"},
+{id:"lon",k:"2028-04-23",date:"Late Apr 2028 (2027: 25 Apr)",name:"London Marathon",where:"London, UK",fee:"£79.99 UK; higher for international entrants",entry:"Ballot around late April 2027, about 1 in 50 chance; or charity places",bq:"Yes",course:"Mostly flat, point to point from Greenwich to The Mall",field:"About 56,000",go:"Fly Zurich to London about 1 h 45",url:"https://www.londonmarathonevents.co.uk/"},
+{id:"pra",k:"2028-05-07",date:"Early May 2028 (2027: 2 May)",name:"Prague Marathon",where:"Prague, Czech Republic",fee:"€120",entry:"2027 closed; charity places",bq:"Yes",course:"Mostly flat, start and finish in Old Town Square, some cobbles",field:"Large (about 10,000+)",go:"Fly Zurich to Prague about 1 h 15",url:""},
+{id:"gen",k:"2028-05-14",date:"Mid-May 2028, likely 14 May (2027: 9 May)",name:"Geneva Marathon",where:"Geneva, Switzerland",fee:"CHF 84 to 114 in price steps",entry:"Pre-registration in May, public sale from mid-September",bq:"Yes",course:"Point to point, gently net downhill (about +140 m / −200 m)",field:"5,000+ marathoners",go:"Train about 2 h 45 from Zurich",url:"https://www.generaligenevemarathon.com/"},
+{id:"cph",k:"2028-05-14",date:"Mid-May 2028 (2027: 9 May)",name:"Copenhagen Marathon",where:"Copenhagen, Denmark",fee:"DKK 995",entry:"Lottery (the 2027 draw ran May to June 2026)",bq:"Yes",course:"Flat",field:"About 30,000",go:"Fly Zurich to Copenhagen about 1 h 45",url:"https://www.copenhagenmarathon.dk/"},
+{id:"sto",k:"2028-05-27",date:"Sat 27 May or 3 Jun 2028 (2027: Sat 29 May)",name:"Stockholm Marathon",where:"Stockholm, Sweden",fee:"SEK 1,295 to 1,995 in price steps",entry:"First come; about 21,000 places sold in two weeks",bq:"Yes",course:"Rolling, about 183 m of climb, noon start",field:"About 25,000",go:"Fly Zurich to Stockholm about 2 h 15",url:"https://www.stockholmmarathon.se/"},
+{id:"zer",k:"2028-07-01",date:"Early Jul 2028 (2027: 3 Jul)",name:"Zermatt Marathon",where:"St. Niklaus to Riffelberg, Switzerland",fee:"Not confirmed",entry:"Capped at 2,222",bq:"No (mountain race)",course:"Mountain race, about 1,940 m of climb, finishing below the Matterhorn",field:"Capped at 2,222",go:"Train about 3 h 30 from Zurich",url:""}
+];
+const P=[
+{w:"pnw",mo:"Apr 2027",id:"wst",alt:["yak","eug"],why:"Flat trail run from Redmond into Seattle, finishing at Gas Works Park.",trip:"Spring in Seattle: lake views, the Burke-Gilman trail and a finish with a skyline view.",fly:"Seattle (SEA), then Link light rail into the city.",start:"Starts at Marymoor Park in Redmond and finishes at Gas Works Park in Seattle (point to point).",stay:"Fremont or Wallingford, near the finish, or downtown Seattle. Plenty of hotels and Airbnb; light rail to the start."},
+{w:"pnw",mo:"May 2027",id:"van",alt:["tac","spo","oly"],why:"A big, scenic city race you can reach by train from Seattle.",trip:"Ocean, mountains and Stanley Park on the course, and a city that is easy to explore on foot.",fly:"Vancouver (YVR), direct from many US cities. SkyTrain to downtown in about 25 min.",start:"Starts at Queen Elizabeth Park, finishes downtown (point to point). The Canada Line SkyTrain runs extra early trains to the start.",stay:"Downtown, near the finish, about 15 min by SkyTrain from the start. Mostly hotels: BC's 2024 rules cut short-term rentals in Vancouver, so Airbnb choice is thin."},
+{w:"pnw",mo:"Jun 2027",id:"tun",alt:[],why:"Small, cool and gently downhill. A popular Boston-qualifying course near Seattle.",trip:"You run through a 3.7 km mountain tunnel by headlamp. Add a few days in Seattle and the Cascades.",fly:"Seattle (SEA), then about 1 h by car to Snoqualmie Pass.",start:"Starts at Hyak Sno-Park on Snoqualmie Pass, 7 am, and runs point to point down the trail. Race shuttles bring runners from the finish back to Hyak.",stay:"Most people drive up from Seattle that morning (about 1 h). Otherwise, cabins and condos at the pass, mostly through Airbnb-type rentals, or motels in North Bend about 30 min away."},
+{w:"pnw",mo:"Jul 2027",id:"ftf",alt:["jaj"],why:"A flat Fourth of July race through the farms of Sauvie Island.",trip:"Portland in summer: berry farms, food carts and fireworks the same evening.",fly:"Portland (PDX), or Amtrak Cascades from Seattle.",start:"On Sauvie Island, about 30 min from downtown Portland. Race shuttles leave from Northwest Portland.",stay:"Northwest Portland or the Pearl District, near the shuttle pickup. Plenty of hotels and Airbnb."},
+{w:"gap",mo:"Aug 2027",txt:"August is the switch from the Pacific Northwest to Europe, so no race."},
+{w:"eu",mo:"Sep 2027",id:"jun",alt:["med","ber"],note:"Berlin is still possible for 2027 through a charity place or an official tour package (a bib plus hotel). Charity places ask for a fundraising pledge, typically €1,500 to €2,100.",why:"The famous Swiss mountain marathon. A day for the views, not for a fast time.",trip:"You finish facing the Eiger, Mönch and Jungfrau, with cowbells along the trail. Add a few days of Swiss trains and lakes.",fly:"Zurich (ZRH), then about 2 h 30 by train to Interlaken (Geneva also works, about 3 h).",start:"Starts in Interlaken and finishes high on the mountain, below the Eiger. The mountain train brings runners back down.",stay:"Interlaken, within walking distance of the start: plenty of hotels, hostels and holiday flats, but race weekend books out early."},
+{w:"eu",mo:"Oct 2027",id:"lau",alt:["luc","lin","lyo","ven","pal"],note:"Venice is the same day as Lausanne and is open now. It sold out by August last year, so sign up early if you want it.",why:"Lakeside and vineyards, easy by train, and entries are open at the lowest price.",trip:"Lake Geneva and the Lavaux vineyard terraces (a UNESCO site) in grape-harvest season, with the Alps across the water.",fly:"Geneva (GVA), then about 45 min by train to Lausanne. Zurich also works, about 2 h 30 by train.",start:"Starts at Place de Milan in Lausanne, runs along the lake to La Tour-de-Peilz and back, and finishes at Place Bellerive by the lake.",stay:"Ouchy, by the lake, a short walk from both start and finish, or near Lausanne station about 15 min away. Mostly hotels; fewer short-term rentals than in a beach town."},
+{w:"eu",mo:"Nov 2027",id:"nic",alt:["flo","lmg","lar"],why:"Mediterranean coast from Nice to Cannes. It sold out by mid-April last year.",trip:"The French Riviera in November: mild, quiet after the summer crowds, and a finish on the Croisette in Cannes.",fly:"Nice (NCE), about 20 min by tram from the start. Direct flights from New York; otherwise one connection in Europe.",start:"Starts on the Promenade des Anglais in Nice and finishes on the Croisette in Cannes (point to point). The regional train back to Nice takes about 30 to 40 min.",stay:"Nice, near the Promenade, within walking distance of the start. Lots of both apartments (Airbnb) and hotels, and November is off season."},
+{w:"eu",mo:"Dec 2027",id:"val",alt:[],why:"Very fast and flat, a good end to the year. Entry is by ballot.",trip:"One of the fastest courses in the world, then paella, the old town and December sun on the beach.",fly:"Valencia (VLC), usually with one connection in Europe, or Madrid then about 2 h by high-speed train.",start:"Starts and finishes at the City of Arts and Sciences.",stay:"Ruzafa or the old centre, about 2 to 3 km from the start, or hotels right by the City of Arts and Sciences. Plenty of apartments and hotels, but race weekend fills months ahead, so it pays to book refundable once the ballot result is in."},
+{w:"gap",mo:"Jan 2028",txt:"Europe has almost no road marathons in January. A good month for skiing and base training before Seville."},
+{w:"eu",mo:"Feb 2028",id:"sev",alt:["mur","mal"],why:"Flat, fast and warm in late winter. It filled all 20,000 places for 2027.",trip:"Orange trees, tapas and around 18 °C in February, in one of Spain's most beautiful old towns.",fly:"Seville (SVQ) with one connection, or fly to Madrid and take the AVE train, about 2 h 30.",start:"Starts and finishes close together near María Luisa Park.",stay:"Santa Cruz or El Arenal in the old town, about 1 to 2 km from the start. Plenty of hotels and apartments."},
+{w:"eu",mo:"Mar 2028",id:"bcn",alt:["rom","loc"],why:"A big, flat city marathon with first-come entry and spring weather.",trip:"Beach, tapas and Gaudí's city in early spring, with direct flights from the US.",fly:"Barcelona (BCN), direct from New York and other US hubs.",start:"Starts and finishes near Plaça d'Espanya, below Montjuïc.",stay:"Eixample or Sant Antoni, walking distance or a short metro ride. Many hotels; holiday flats are more limited because the city restricts tourist rentals."},
+{w:"eu",mo:"Apr 2028",id:"zur",alt:["vie","par","lon","rot","ham"],why:"The home race: very flat along Lake Zurich, with no travel needed.",trip:"Zurich in spring, with the lake, the old town and the Alps on the horizon. Paris, London and Vienna are the bigger-city options the same month.",fly:"Zurich (ZRH), direct from New York, Boston, Chicago, Miami, San Francisco, Los Angeles and Washington.",start:"Starts and finishes at Mythenquai on the lake.",stay:"Enge or the city centre, a walk or short tram ride from Mythenquai. Hotels are pricey; Airbnb exists but is limited."},
+{w:"eu",mo:"May 2028",id:"gen",alt:["pra","cph"],why:"Gently downhill from the countryside into Geneva, finishing on the lake.",trip:"Lake Geneva, the Jet d'Eau and an easy add-on to Lausanne or Chamonix.",fly:"Geneva (GVA), or Zurich then about 2 h 45 by train.",start:"Starts in Chêne-Bourg, a suburb, and finishes at the Pont du Mont-Blanc in the centre (point to point). Tram or race shuttle to the start.",stay:"Central Geneva near the lake or the station, close to the finish. Mostly hotels."},
+{w:"eu",mo:"Jun 2028",id:"sto",alt:["zer"],why:"A summer city marathon with long days. In 2028 it falls on Sat 27 May or Sat 3 Jun.",trip:"Islands, water everywhere and almost 19 hours of daylight.",fly:"Stockholm (ARN), direct from Newark, New York JFK and Chicago.",start:"Starts and finishes at the Olympic Stadium.",stay:"Östermalm, near the stadium. Plenty of hotels; apartments too."}
+];
+const S=[
+{d:"21 Dec 2026",t:"Valencia ballot closes at 10:59 Spanish time.",hot:1},
+{d:"31 Dec 2026",t:"Lindau's €84, Spokane's $110 and Tacoma's $115 prices end."},
+{d:"1 Jan 2027",t:"Snoqualmie Tunnel sign-up opens at 7 am Pacific. It usually fills fast.",hot:1},
+{d:"10 Jan 2027",t:"Vancouver marathon lottery closes."},
+{d:"About 13 Feb",t:"Jungfrau entries open at 8 am, first come, first served (estimated)."},
+{d:"28 Feb 2027",t:"Lausanne's CHF 89 price ends; Yakima goes from $85 to $95."},
+{d:"1 Mar 2027",t:"Washington State Marathon's $165 price ends."},
+{d:"March 2027",t:"Médoc opens (no exact day yet); La Rochelle around 4 March (estimate)."},
+{d:"By 1 Apr 2027",t:"Sign up for Nice-Cannes, which sold out by mid-April last year."},
+{d:"By summer 2027",t:"Sign up for Venice, which is open now and sold out by August last year."},
+{d:"Mid-April 2027",t:"Watch for Barcelona 2028 entries, expected in late April, and Seville 2028 around the same time (estimates from 2026 timing). Seville sold out for 2027.",hot:1},
+{d:"Late Apr 2027",t:"London 2028 ballot expected (around 22 April)."},
+{d:"1 May 2027",t:"Geneva 2028 pre-registration opens around now."},
+{d:"Early Sep 2027",t:"Paris 2028 lottery applications (around 7 September)."},
+{d:"Mid-Sep 2027",t:"Geneva 2028 public sale opens."},
+{d:"Autumn 2027",t:"Berlin 2028 lottery expected. For Berlin 2027, a charity place or an official tour package still works."}
+];
+
+const W=(b)=>`<svg class="ico" viewBox="0 0 48 48" aria-hidden="true">${b}</svg>`;
+const I={
+van:W(`<rect width="48" height="48" rx="12" fill="#cfe8f2"/><path d="M4 34 16 16l8 10 6-8 14 16Z" fill="#3e6e86"/><path d="M16 16l-3 5 3-1 2 2Z" fill="#fff"/><rect x="0" y="34" width="48" height="14" rx="0" fill="#2a8fb4"/><path d="M6 40q4-3 8 0t8 0 8 0 8 0 8 0" stroke="#fff" stroke-width="2" fill="none"/>`),
+spo:W(`<rect width="48" height="48" rx="12" fill="#dff0e0"/><path d="M24 6 14 22h5l-8 11h26l-8-11h5Z" fill="#2f7a46"/><rect x="22" y="33" width="4" height="7" fill="#7a5532"/><path d="M4 44q10-5 20 0t20 0" stroke="#2a8fb4" stroke-width="3" fill="none"/>`),
+tun:W(`<rect width="48" height="48" rx="12" fill="#e6e3dc"/><path d="M4 44V22a20 20 0 0 1 40 0v22Z" fill="#8a8073"/><path d="M11 44V24a13 13 0 0 1 26 0v20Z" fill="#1d1a17"/><path d="M24 30 13 44h22Z" fill="#ffe27a" opacity=".85"/><circle cx="24" cy="29" r="3" fill="#fff6c8"/>`),
+med:W(`<rect width="48" height="48" rx="12" fill="#f3e1e6"/><path d="M15 8h18c0 12-3 17-9 17s-9-5-9-17Z" fill="#fff" stroke="#6b2338" stroke-width="2"/><path d="M15.6 14h16.8c-.8 7-3.4 10-8.4 10s-7.6-3-8.4-10Z" fill="#8e1f3d"/><path d="M24 25v12M17 40h14" stroke="#6b2338" stroke-width="2.5" stroke-linecap="round"/>`),
+jun:W(`<rect width="48" height="48" rx="12" fill="#d9ecfa"/><path d="M2 42 20 12l9 14 5-7 12 23Z" fill="#5d7489"/><path d="M20 12l-5 8 3-1 2 3 3-3 2 1Z" fill="#fff"/><path d="M34 19l-3 4 3 0 2 2Z" fill="#fff"/><path d="M12 31c0-4 3-6 6-6s6 2 6 6l1 4H11Z" fill="#e5b93a"/><circle cx="18" cy="37" r="2" fill="#7a5a10"/><path d="M18 22v3" stroke="#7a5a10" stroke-width="2"/>`),
+ber:W(`<rect width="48" height="48" rx="12" fill="#ece7dc"/><rect x="8" y="14" width="32" height="5" fill="#9b8a6a"/><path d="M6 14h36l-3-4H9Z" fill="#b9a67f"/><g fill="#9b8a6a"><rect x="10" y="19" width="3" height="20"/><rect x="17" y="19" width="3" height="20"/><rect x="28" y="19" width="3" height="20"/><rect x="35" y="19" width="3" height="20"/></g><rect x="7" y="39" width="34" height="3" fill="#7d6e52"/>`),
+lyo:W(`<rect width="48" height="48" rx="12" fill="#f6eadf"/><path d="M14 24a6 6 0 0 1 3-11 7 7 0 0 1 14 0 6 6 0 0 1 3 11Z" fill="#fff" stroke="#5b4636" stroke-width="2"/><rect x="15" y="24" width="18" height="10" rx="1" fill="#fff" stroke="#5b4636" stroke-width="2"/><path d="M20 24v10M28 24v10" stroke="#5b4636" stroke-width="1.5"/>`),
+lin:W(`<rect width="48" height="48" rx="12" fill="#d8eef3"/><path d="M20 14h8l2 26H18Z" fill="#fff" stroke="#3b5563" stroke-width="2"/><rect x="19" y="9" width="10" height="6" fill="#e5392b"/><path d="M29 11l12-4v8Z" fill="#ffe27a" opacity=".9"/><path d="M2 42q6-3 11 0t11 0 11 0 11 0" stroke="#2a8fb4" stroke-width="3" fill="none"/>`),
+pal:W(`<rect width="48" height="48" rx="12" fill="#ffefd2"/><circle cx="36" cy="12" r="6" fill="#f5a623"/><path d="M22 42c1-9 2-16 1-24" stroke="#7a5532" stroke-width="3" fill="none"/><path d="M23 18c-6-4-12-3-15 1 5-1 9 0 15-1Zm0 0c4-6 10-7 14-5-5 0-9 2-14 5Zm0 0c-2-6 0-10 3-12-1 4-2 8-3 12Zm0 0c6 0 10 3 11 7-4-3-7-4-11-7Z" fill="#2f8a4e"/><rect x="0" y="40" width="48" height="8" fill="#f1d39a"/>`),
+lau:W(`<rect width="48" height="48" rx="12" fill="#e7f1df"/><path d="M0 34 14 20l10 9 8-6 16 11v14H0Z" fill="#88a96b"/><g fill="#6d3b78"><circle cx="34" cy="10" r="3"/><circle cx="40" cy="10" r="3"/><circle cx="37" cy="15" r="3"/><circle cx="31" cy="15" r="3"/><circle cx="34" cy="20" r="3"/></g><path d="M36 7l3-4" stroke="#2f7a46" stroke-width="2"/><rect x="0" y="38" width="48" height="10" fill="#4aa3c4"/><path d="M4 43q4-2 8 0t8 0 8 0 8 0 8 0" stroke="#fff" stroke-width="2" fill="none"/>`),
+ven:W(`<rect width="48" height="48" rx="12" fill="#dcecf2"/><path d="M4 30q20 8 40-6-2 10-16 12H14Q6 36 4 30Z" fill="#1d1a17"/><path d="M40 24l3-6" stroke="#1d1a17" stroke-width="2.5"/><path d="M30 28V10" stroke="#7a5532" stroke-width="2"/><circle cx="30" cy="9" r="2" fill="#e5392b"/><path d="M2 42q6-3 11 0t11 0 11 0 11 0" stroke="#2a8fb4" stroke-width="3" fill="none"/>`),
+luc:W(`<rect width="48" height="48" rx="12" fill="#e4eef3"/><path d="M2 26h44" stroke="#7a5532" stroke-width="3"/><path d="M4 24l20-6 20 6" fill="#b5523b"/><g stroke="#7a5532" stroke-width="2"><path d="M8 26v10M16 26v10M32 26v10M40 26v10"/></g><path d="M20 16h8v14h-8Z" fill="#a8916c"/><path d="M19 16l5-6 5 6Z" fill="#b5523b"/><rect x="0" y="36" width="48" height="12" fill="#4aa3c4"/>`),
+nic:W(`<rect width="48" height="48" rx="12" fill="#d6eef8"/><circle cx="38" cy="10" r="5" fill="#f5a623"/><path d="M8 24a16 12 0 0 1 32 0Z" fill="#e5392b"/><path d="M8 24a5.3 4 0 0 1 10.7 0M18.7 24a5.3 4 0 0 1 10.6 0" fill="#fff"/><path d="M24 24v14" stroke="#5b4636" stroke-width="2"/><rect x="0" y="38" width="48" height="10" fill="#2a8fb4"/>`),
+lmg:W(`<rect width="48" height="48" rx="12" fill="#e2eef0"/><path d="M0 26 10 14l8 8 10-12 20 16Z" fill="#8aa0ab"/><path d="M24 14v20h12Z" fill="#fff" stroke="#3b5563" stroke-width="1.5"/><path d="M14 36h24l-4 4H18Z" fill="#b5523b"/><rect x="0" y="40" width="48" height="8" fill="#4aa3c4"/>`),
+flo:W(`<rect width="48" height="48" rx="12" fill="#f6e9dc"/><path d="M12 30a12 13 0 0 1 24 0Z" fill="#c4563d"/><path d="M24 17v13M18 19l2 11M30 19l-2 11" stroke="#fff" stroke-width="1.5"/><rect x="21" y="12" width="6" height="5" fill="#f2e6d0" stroke="#8a6a50"/><path d="M24 12V8" stroke="#8a6a50" stroke-width="2"/><rect x="9" y="30" width="30" height="10" fill="#f2e6d0" stroke="#8a6a50" stroke-width="1.5"/>`),
+lar:W(`<rect width="48" height="48" rx="12" fill="#dfeef2"/><rect x="6" y="14" width="10" height="24" fill="#c9b58e"/><rect x="32" y="18" width="10" height="20" fill="#c9b58e"/><path d="M6 14h10l-5-6Z" fill="#8a7550"/><path d="M32 18h10l-5-5Z" fill="#8a7550"/><path d="M22 30h8l-1-12Z" fill="#fff" stroke="#3b5563"/><rect x="0" y="38" width="48" height="10" fill="#2a8fb4"/>`),
+val:W(`<rect width="48" height="48" rx="12" fill="#fff0d6"/><circle cx="24" cy="27" r="14" fill="#f08a1c"/><circle cx="19" cy="22" r="3" fill="#ffb35c"/><path d="M24 13c3-5 8-6 12-5-2 4-7 6-12 5Z" fill="#2f8a4e"/><path d="M24 13v-4" stroke="#7a5532" stroke-width="2"/>`),
+eug:W(`<rect width="48" height="48" rx="12" fill="#e5efe0"/><rect x="5" y="12" width="38" height="24" rx="12" fill="#c4563d"/><rect x="11" y="18" width="26" height="12" rx="6" fill="#4f8a3a"/><rect x="5" y="12" width="38" height="24" rx="12" fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="2 2"/>`)
+};
+Object.assign(I,{
+wst:W(`<rect width="48" height="48" rx="12" fill="#dbe9f4"/><path d="M24 6v8" stroke="#3b5563" stroke-width="2"/><path d="M14 16h20l-4 4H18Z" fill="#e5392b"/><path d="M22 20h4l3 22h-3l-2-14-2 14h-3Z" fill="#7d8b95"/><rect x="0" y="40" width="48" height="8" fill="#2a8fb4"/>`),
+yak:W(`<rect width="48" height="48" rx="12" fill="#f4e6d2"/><path d="M0 14l14 6 6 16H0Z" fill="#b27a4b"/><path d="M48 12l-14 8-6 16h20Z" fill="#9a6338"/><path d="M20 36q4-6 8 0l-1 12h-6Z" fill="#2a8fb4"/><circle cx="36" cy="8" r="4" fill="#f5a623"/>`),
+tac:W(`<rect width="48" height="48" rx="12" fill="#dbeaf0"/><rect x="10" y="10" width="4" height="28" fill="#4f7a3a"/><rect x="34" y="10" width="4" height="28" fill="#4f7a3a"/><path d="M0 30Q12 12 12 10q0 2 12 18 12-16 12-18 0 2 12 20" stroke="#4f7a3a" stroke-width="2" fill="none"/><rect x="0" y="30" width="48" height="3" fill="#4f7a3a"/><rect x="0" y="38" width="48" height="10" fill="#2a8fb4"/>`),
+oly:W(`<rect width="48" height="48" rx="12" fill="#eef0f2"/><path d="M14 24a10 10 0 0 1 20 0Z" fill="#c9ccd1"/><path d="M24 10v4" stroke="#7d8b95" stroke-width="2"/><rect x="21" y="13" width="6" height="4" fill="#c9ccd1"/><rect x="10" y="24" width="28" height="4" fill="#9aa3ab"/><g fill="#c9ccd1"><rect x="12" y="28" width="3" height="10"/><rect x="18" y="28" width="3" height="10"/><rect x="27" y="28" width="3" height="10"/><rect x="33" y="28" width="3" height="10"/></g><rect x="8" y="38" width="32" height="3" fill="#7d8b95"/>`),
+ftf:W(`<rect width="48" height="48" rx="12" fill="#e6f2dc"/><path d="M10 24l14-12 14 12v16H10Z" fill="#c4563d"/><rect x="20" y="28" width="8" height="12" fill="#fff"/><path d="M20 28l8 12M28 28l-8 12" stroke="#c4563d" stroke-width="1.5"/><path d="M8 24h32" stroke="#fff" stroke-width="2"/><rect x="0" y="40" width="48" height="8" fill="#7aa84f"/>`),
+jaj:W(`<rect width="48" height="48" rx="12" fill="#e2efe2"/><path d="M0 40 14 18l8 10 8-14 18 26Z" fill="#3f6b4a"/><path d="M6 46c8-4 14-10 18-18s10-10 18-10" stroke="#d9c7a3" stroke-width="4" fill="none"/>`),
+sev:W(`<rect width="48" height="48" rx="12" fill="#fff0d6"/><path d="M24 40 8 16a22 22 0 0 1 32 0Z" fill="#e5392b"/><path d="M24 40 13 13M24 40V10M24 40 35 13" stroke="#fff" stroke-width="1.5"/><path d="M24 40 8 16a22 22 0 0 1 32 0Z" fill="none" stroke="#9e1f16" stroke-width="1.5"/><circle cx="24" cy="40" r="2.5" fill="#9e1f16"/>`),
+mal:W(`<rect width="48" height="48" rx="12" fill="#d9eef8"/><circle cx="38" cy="10" r="5" fill="#f5a623"/><path d="M6 28h36q-3 8-10 8H14q-7 0-8-8Z" fill="#f2c230"/><path d="M6 28h36" stroke="#2a6fb4" stroke-width="3"/><circle cx="12" cy="31" r="1.6" fill="#1d1a17"/><rect x="0" y="38" width="48" height="10" fill="#2a8fb4"/>`),
+mur:W(`<rect width="48" height="48" rx="12" fill="#fff0d6"/><circle cx="24" cy="22" r="10" fill="#f5a623"/><g stroke="#f5a623" stroke-width="2.5" stroke-linecap="round"><path d="M24 5v4M24 35v4M7 22h4M37 22h4M12 10l3 3M33 31l3 3M36 10l-3 3M15 31l-3 3"/></g>`),
+bcn:W(`<rect width="48" height="48" rx="12" fill="#fff0d6"/><ellipse cx="24" cy="28" rx="18" ry="10" fill="#1d1a17"/><ellipse cx="24" cy="26" rx="15" ry="7.5" fill="#f2b630"/><g fill="#e5392b"><circle cx="18" cy="25" r="2"/><circle cx="28" cy="27" r="2"/></g><g fill="#3f8a4e"><circle cx="23" cy="23" r="1.5"/><circle cx="31" cy="24" r="1.5"/><circle cx="15" cy="28" r="1.5"/></g><path d="M6 28H1M42 28h5" stroke="#1d1a17" stroke-width="3"/>`),
+rom:W(`<rect width="48" height="48" rx="12" fill="#f6eadf"/><path d="M6 40V16q18-8 36 0v24Z" fill="#d8b98c"/><g fill="#8a6a50"><path d="M10 26a3 3 0 0 1 6 0v5h-6ZM19 26a3 3 0 0 1 6 0v5h-6ZM28 26a3 3 0 0 1 6 0v5h-6ZM37 26a2 3 0 0 1 3 0v5h-3Z"/><path d="M10 37a3 3 0 0 1 6 0v3h-6ZM19 37a3 3 0 0 1 6 0v3h-6ZM28 37a3 3 0 0 1 6 0v3h-6Z"/><rect x="10" y="18" width="4" height="3"/><rect x="18" y="17" width="4" height="3"/><rect x="26" y="17" width="4" height="3"/><rect x="34" y="18" width="4" height="3"/></g>`),
+par:W(`<rect width="48" height="48" rx="12" fill="#e4ecf6"/><path d="M24 4l-2 10h4Z" fill="#6b5a4a"/><path d="M22 14h4l3 12h-10Z" fill="#7d6a58"/><path d="M17 26h14l5 16h-6q-2-8-6-8t-6 8h-6Z" fill="#6b5a4a"/><rect x="16" y="25" width="16" height="2" fill="#4d4034"/>`),
+zur:W(`<rect width="48" height="48" rx="12" fill="#dcecf6"/><path d="M0 22 12 10l8 8 8-10 20 14Z" fill="#9db3c2"/><path d="M12 10l-3 3 3 0 2 2ZM28 8l-3 4 3-1 2 2Z" fill="#fff"/><rect x="0" y="24" width="48" height="24" fill="#4aa3c4"/><path d="M14 36q2-8 8-6-4 2-2 6h12q-2 6-10 6t-8-6Z" fill="#fff"/><path d="M22 30q0-6 4-8" stroke="#fff" stroke-width="2.5" fill="none"/><circle cx="26" cy="22" r="1.6" fill="#e5392b"/>`),
+vie:W(`<rect width="48" height="48" rx="12" fill="#f3e6dd"/><path d="M8 30l30-14 4 14Z" fill="#4a2b1d"/><path d="M8 30h34v8H8Z" fill="#6b3d26"/><path d="M8 33h34" stroke="#c99b62" stroke-width="2"/><path d="M8 30l30-14" stroke="#2e1a10" stroke-width="2"/><circle cx="36" cy="14" r="3" fill="#fff"/>`),
+rot:W(`<rect width="48" height="48" rx="12" fill="#e3edf3"/><path d="M20 22h8l3 18H17Z" fill="#7d6a58"/><g stroke="#3b5563" stroke-width="3" stroke-linecap="round"><path d="M24 20 10 8M24 20l14-12M24 20 12 32M24 20l12 12"/></g><circle cx="24" cy="20" r="2.5" fill="#3b5563"/><rect x="0" y="40" width="48" height="8" fill="#7aa84f"/>`),
+ham:W(`<rect width="48" height="48" rx="12" fill="#dde9f0"/><path d="M6 30h34l-4 8H10Z" fill="#c4563d"/><rect x="14" y="22" width="16" height="8" fill="#fff"/><rect x="18" y="14" width="4" height="8" fill="#1d1a17"/><rect x="0" y="38" width="48" height="10" fill="#2a6f94"/><path d="M38 6v24M38 8h-6" stroke="#f2b630" stroke-width="2"/>`),
+lon:W(`<rect width="48" height="48" rx="12" fill="#e9edf1"/><rect x="8" y="10" width="32" height="26" rx="3" fill="#d6281e"/><g fill="#fff"><rect x="11" y="13" width="6" height="5"/><rect x="19" y="13" width="6" height="5"/><rect x="27" y="13" width="6" height="5"/><rect x="11" y="23" width="6" height="5"/><rect x="19" y="23" width="6" height="5"/><rect x="27" y="23" width="6" height="5"/></g><circle cx="15" cy="37" r="3.5" fill="#1d1a17"/><circle cx="33" cy="37" r="3.5" fill="#1d1a17"/>`),
+gen:W(`<rect width="48" height="48" rx="12" fill="#dcecf6"/><path d="M24 36c-1-10-1-20 0-30 1 10 1 20 0 30Z" fill="#fff" stroke="#9cc3d6"/><path d="M24 8c-6 2-8 8-10 14M24 8c6 2 8 8 10 14" stroke="#fff" stroke-width="2" fill="none" opacity=".9"/><rect x="0" y="36" width="48" height="12" fill="#2a8fb4"/><path d="M0 22 10 16l8 6 6-4" fill="none" stroke="#9db3c2" stroke-width="2"/>`),
+pra:W(`<rect width="48" height="48" rx="12" fill="#efe6ee"/><path d="M12 40V20l4-10 4 10v20ZM28 40V20l4-10 4 10v20Z" fill="#5a4a66"/><rect x="18" y="26" width="12" height="14" fill="#7a6788"/><path d="M22 40v-6a2 2 0 0 1 4 0v6Z" fill="#2e2438"/><circle cx="16" cy="9" r="1.5" fill="#f2b630"/><circle cx="32" cy="9" r="1.5" fill="#f2b630"/>`),
+cph:W(`<rect width="48" height="48" rx="12" fill="#e3eef6"/><circle cx="13" cy="32" r="7" fill="none" stroke="#1d1a17" stroke-width="2.5"/><circle cx="35" cy="32" r="7" fill="none" stroke="#1d1a17" stroke-width="2.5"/><path d="M13 32l8-12h10l4 12M21 20l5 12h-13M31 20l-2-5h-4M19 18h5" stroke="#e5392b" stroke-width="2.5" fill="none" stroke-linejoin="round"/>`),
+sto:W(`<rect width="48" height="48" rx="12" fill="#e2eef8"/><path d="M14 40l2-14q-4-2-4-8 0-6 6-8l2-4 3 4q8 0 10 6l5 2-2 4-4-1q0 4-2 6l2 13h-4l-2-11h-8l-2 11Z" fill="#d6281e"/><circle cx="20" cy="14" r="1.5" fill="#fff"/><path d="M18 22q6 4 12 0" stroke="#f2b630" stroke-width="2" fill="none"/>`),
+loc:W(`<rect width="48" height="48" rx="12" fill="#fff0d6"/><circle cx="24" cy="18" r="8" fill="#f5a623"/><path d="M0 30 12 22l10 6 10-8 16 10v18H0Z" fill="#8aa0ab"/><rect x="0" y="38" width="48" height="10" fill="#4aa3c4"/>`),
+zer:W(`<rect width="48" height="48" rx="12" fill="#dcecf8"/><path d="M6 42 22 6l4 8 4-2 12 30Z" fill="#6c7f8f"/><path d="M22 6l-4 10 4-2 2 3 2-3Z" fill="#fff"/>`)
+});
+
+const by={};R.forEach(r=>by[r.id]=r);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const bq=v=>`<span class="bq${v.startsWith("Yes")?"":" no"}">${esc(v)}</span>`;
+const link=r=>r.url?`<a href="${esc(r.url)}">${esc(r.name)}</a>`:esc(r.name);
+const short=r=>r.name.replace(/ (Marathon|City Marathon|River Canyon Marathon|Marató)$/,"").replace("Light at the End of the Tunnel","Tunnel").replace("BMO Vancouver","Vancouver").replace("Jack and Jill's Downhill","Jack and Jill").replace("Run the Sun Ascona-Locarno","Locarno").replace("TUI Palma","Palma").replace("Marathon du Médoc","Médoc").replace("Marathon de La Rochelle","La Rochelle").replace("Maratón de Murcia","Murcia").replace("SwissCityMarathon","Lucerne").replace("Venicemarathon","Venice").replace("Run in Lyon","Lyon").replace("3-Länder","Lindau");
+const day=r=>/^(Sun|Sat) /.test(r.date)?r.date.replace(/^(Sun|Sat) /,"").replace(/ 20\d\d$/,""):r.date.replace(/ \(.*$/,"").replace(/,.*$/,"");
+const id=m=>m.replace(" ","-");
+for(const w of["pnw","eu"]){
+ const list=P.filter(p=>p.w===w||(p.w==="gap"&&(w==="eu"?p.mo!=="Aug 2027":p.mo==="Aug 2027")));
+ document.getElementById("s-"+w).innerHTML=list.map(p=>{
+  if(!p.id)return `<div class="m off"><b>${esc(p.mo)}</b><span>${p.mo==="Aug 2027"?"Travel month":"Rest month"}</span></div>`;
+  const r=by[p.id];
+  return `<a class="m pick" href="#p-${id(p.mo)}"><b>${esc(p.mo)}</b><span>${esc(short(r))}</span><span class="sico">${I[r.id]}</span></a>`;
+ }).join("");
+ document.getElementById("p-"+w).innerHTML=list.map(p=>{
+  if(!p.id)return `<div class="gap" id="p-${id(p.mo)}"><h3>${esc(p.mo)}</h3><p>${esc(p.txt)}</p></div>`;
+  const r=by[p.id];
+  const alt=p.alt.length?`<div class="alt">Also this month: ${p.alt.map(a=>`${esc(short(by[a]))} (${esc(day(by[a]))})`).join(", ")}</div>`:"";
+  return `<article class="bib" id="p-${id(p.mo)}">
+  <div class="top"><span class="mo">${esc(p.mo)}</span><span class="dt">${esc(r.date)}</span></div>
+  <div class="ttl">${I[r.id]}<h3>${link(r)}</h3></div>
+  <p>${esc(r.where)}. ${esc(p.why)}</p>
+  <p class="trip"><strong>Why it's worth the trip:</strong> ${esc(p.trip)}</p>
+  <dl>
+   <dt>Entry fee</dt><dd>${esc(r.fee)}</dd>
+   <dt>Sign up</dt><dd>${esc(r.entry)}</dd>
+   <dt>Boston</dt><dd>${bq(r.bq)}</dd>
+   <dt>Course</dt><dd>${esc(r.course)}</dd>
+   <dt>Field</dt><dd>${esc(r.field)}</dd>
+   <dt>Getting there</dt><dd>${esc(r.go)}</dd>
+   <dt>Flying in</dt><dd>${esc(p.fly)}</dd>
+   <dt>Start</dt><dd>${esc(p.start)}</dd>
+   <dt>Where to stay</dt><dd>${esc(p.stay)}</dd>
+  </dl>${p.note?`<p class="nb">${esc(p.note)}</p>`:""}${alt}</article>`;
+ }).join("");
+}
+document.getElementById("steps").innerHTML=S.map(s=>`<li${s.hot?' class="hot"':""}><b>${esc(s.d)}</b><span>${esc(s.t)}</span></li>`).join("");
+document.querySelector("#all tbody").innerHTML=R.map(r=>`<tr><td>${esc(r.date)}</td><td><span class="tico">${I[r.id]||""}</span>${link(r)}<br><span style="font-weight:400;color:var(--soft)">${esc(r.where)}</span></td><td>${esc(r.fee)}</td><td>${esc(r.entry)}</td><td>${bq(r.bq)}</td><td>${esc(r.course)}</td><td>${esc(r.field)}</td><td>${esc(r.go)}</td></tr>`).join("");
+}
+</script>
+</body>
+</html>
