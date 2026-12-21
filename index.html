@@ -62,12 +62,27 @@ footer.band{border-top:1px solid var(--line)}
 </style>
 <style>.ttl{display:flex;align-items:center;gap:12px}.ico{width:52px;height:52px;flex:none;display:block}.tico .ico{width:30px;height:30px;float:left;margin:2px 8px 4px 0}.sico{margin-top:auto}.sico .ico{width:34px;height:34px}.trip{color:var(--ink)!important}.nb{background:var(--lakebg);border-radius:8px;padding:8px 10px;font-size:14px;color:var(--ink)!important}.win{margin:34px 0 14px}.win:first-of-type{margin-top:0}.win p{margin:6px 0 0;color:var(--soft)}</style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>
+.dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}
+.dc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.dc h2{font-size:28px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:baseline}
+.dc h2 a{font:600 14px Inter,sans-serif}
+.dc .big{font:800 30px/1.05 "Barlow Condensed",sans-serif}
+.dc .sm{font-size:14px;color:var(--soft)}
+.dc table{width:100%;border-collapse:collapse;font-size:14px}
+.dc td{padding:5px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.dc tr.now td{font-weight:700;background:var(--lakebg)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:15px;margin-top:8px}
+.kv b{font-weight:600}
+.flag{color:#d9480f;font-weight:600}
+.topnav{font-weight:600;margin:0 0 14px;display:flex;gap:16px;flex-wrap:wrap}
+</style>
 </head>
 <body>
 
 <header class="band">
  <div class="wrap">
-  <p style="font-weight:600;margin:0 0 14px"><a href="training.html">Training toward 3:30 →</a></p>
+  <p class="topnav"><a href="#dash">Schedule</a><a href="#dash">Training</a><a href="#dash">Health</a><a href="training.html">Full plan →</a><a href="analysis.html">Analysis →</a><a href="map.html">Map →</a></p>
   <h1>Marathons 2027–28</h1>
   <p class="lead">One suggested race a month: the Pacific Northwest from April to July 2027, then Europe from September 2027 to June 2028. The plan is three or four of them, so pick what fits.</p>
   <p class="checked">Last checked 19 December 2026. Most 2028 dates aren't posted yet, so those are likely dates based on past years. Check the race's own site before you book.</p>
@@ -77,6 +92,59 @@ footer.band{border-top:1px solid var(--line)}
   <div class="strip" id="s-eu"></div>
  </div>
 </header>
+
+<section class="band" id="dash">
+ <div class="wrap">
+  <div class="dash">
+   <div class="dc"><h2>Schedule <a href="training.html">plan →</a></h2><div id="d-today"></div><table id="d-week" style="margin-top:10px"></table><p class="sm" id="d-next" style="margin:10px 0 0"></p></div>
+   <div class="dc"><h2>Training <a href="training.html">details →</a></h2><div id="d-train"></div></div>
+   <div class="dc"><h2>Health <a href="analysis.html">trends →</a></h2><div id="d-health"></div></div>
+  </div>
+ </div>
+</section>
+<script src="plan/plan.js"></script>
+<script src="plan/today.js"></script>
+<script src="analysis/daily.js"></script>
+<script>
+{
+const e=t=>String(t).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const P=PLAN_OUT,T=typeof TODAY!=="undefined"?TODAY:null,DAY=864e5;
+const now=new Date(),iso=d=>d.toISOString().slice(0,10),todayIso=iso(new Date(now.getTime()-now.getTimezoneOffset()*6e4));
+const start=Date.parse(P.start+"T12:00:00Z"),t0=Date.parse(todayIso+"T12:00:00Z");
+const wk=Math.floor((t0-start)/DAY/7)+1,W=P.weeks.find(w=>w.w===wk)||P.weeks[0];
+const race=Date.parse(P.race.date+"T12:00:00Z"),days=Math.round((race-t0)/DAY);
+const dn=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const easy=`easy run, under ${P.easy_hr} bpm`;
+const sess={Mon:W.mon,Tue:W.tue,Wed:W.wed,Thu:W.thu,Fri:easy,Sat:W.sat,Sun:W.sun};
+if(W.w===1){dn.forEach(d=>sess[d]="Tahoe: ski and gym pilates")}
+const ph=W.w<=10?"base":W.w<=18?"build":W.w<=22?"race":"taper";
+const wkStart=Date.parse(W.start+"T12:00:00Z");
+// Schedule
+const fresh=T&&T.date===todayIso;
+document.getElementById("d-today").innerHTML=fresh?`<div class="big">${e(T.today)}</div><p class="sm" style="margin:4px 0 0">${e(T.reason)}${T.pilates?" Pilates: "+e(T.pilates)+".":""}</p>`
+ :`<div class="big">${e(sess[dn[(new Date(t0).getUTCDay()+6)%7]])}</div><p class="sm" style="margin:4px 0 0">Today's morning check hasn't run yet; this is the plan.</p>`;
+document.getElementById("d-week").innerHTML=dn.map((d,i)=>{const di=iso(new Date(wkStart+i*DAY));return`<tr class="${di===todayIso?"now":""}"><td style="width:62px">${d} ${new Date(wkStart+i*DAY).getUTCDate()}</td><td>${e(sess[d])}<br><span class="sm">Pilates: ${e(P.pilates[ph][d])}</span></td></tr>`}).join("");
+document.getElementById("d-next").innerHTML=`Week ${W.w} of ${P.weeks.length}: ${W.mi} mi of running, ${W.cross_h} h cross-training, ${W.strength} heavy pilates. Sign-ups: Snoqualmie Tunnel opens 1 Jan 2027, 7 am Pacific.`;
+// Training
+document.getElementById("d-train").innerHTML=`<div class="big">${days} days to race</div><p class="sm" style="margin:2px 0 0">${e(P.race.name)}, ${new Date(race).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric",timeZone:"UTC"})}</p>
+<div class="kv"><b>Phase</b><span>${e(W.phase)}, week ${W.w} of ${P.weeks.length}</span><b>This week</b><span>${W.mi} mi run, long run ${W.long_mi} mi</span><b>Peak</b><span>${P.peak_mi} mi a week (usual ${P.base_mi})</span>
+<b>Goal</b><span>3:30, marathon pace ${e(P.mp)}</span><b>Garmin now</b><span>3:34:41 predicted</span><b>Easy runs</b><span>under ${P.easy_hr} bpm</span><b>May check</b><span>half marathon in 1:41:02 or faster</span></div>`;
+// Health
+const S=DAILY.series,T0=Date.parse(DAILY.start+"T00:00:00Z");
+const last=k=>{const a=S[k];for(let i=a.length-1;i>=0;i--)if(a[i]!=null)return[a[i],iso(new Date(T0+i*DAY))];return[null,null]};
+const avg=(k,n)=>{const a=S[k].filter(v=>v!=null).slice(-n);return a.length?a.reduce((x,y)=>x+y,0)/a.length:null};
+const[slp,sd]=last("sleep_h"),[hrv,hd]=last("hrv"),[vo,vd]=last("vo2max");
+const n=T&&T.night,fd=d=>d?new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"}):"—";
+const gap=sd?Math.round((t0-Date.parse(sd+"T12:00:00Z"))/DAY):null;
+document.getElementById("d-health").innerHTML=`<div class="big">${T?e(T.status==="normal"?"Recovered":T.status==="no data"?"No sleep data":T.status[0].toUpperCase()+T.status.slice(1)):"—"}</div><p class="sm" style="margin:2px 0 0">Morning check ${T?fd(T.date):"not run"}</p>
+<div class="kv"><b>Last night</b><span>${n?`${n.sleep_h} h, score ${n.score}`:"no sleep recorded"}</span>
+<b>Resting HR</b><span>${T&&T.rhr?T.rhr+" bpm":"—"}${T&&T.rhr_normal?` (normal ${Math.round(T.rhr_normal)})`:""}${T&&T.rhr&&T.rhr_normal&&T.rhr-T.rhr_normal>=4?' <span class="flag">high</span>':""}</span>
+<b>Sleep, 14 nights</b><span>${avg("sleep_h",14)?.toFixed(1)??"—"} h average</span>
+<b>HRV</b><span>${hrv??"—"} ms (${fd(hd)}); 14-night ${avg("hrv",14)?.toFixed(0)??"—"} ms</span>
+<b>VO2max</b><span>${vo??"—"} (${fd(vd)})</span></div>
+${gap>3?`<p class="flag" style="margin:10px 0 0;font-size:14px">No overnight watch data for ${gap} nights (since ${fd(sd)}). Wear it to bed: the daily check and the coach need it.</p>`:""}`;
+}
+</script>
 
 <section class="band alert">
  <div class="wrap">
