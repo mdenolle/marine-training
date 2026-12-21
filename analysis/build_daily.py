@@ -4,7 +4,7 @@ and write analysis/daily.js for analysis.html.
 Inputs (git-ignored, refreshed from Garmin Connect):
   data/garmin_runs_*.csv      one row per run
   data/nightly_recovery.csv   one row per night: sleep_h, rhr, hrv
-  training.html               weekly VO2max (const VO2, aligned with const WK)
+  data/vo2max_weekly.csv      Garmin running VO2max, one value per week
 Run:  ~/anaconda3/bin/python analysis/build_daily.py
 """
 import glob, json, re
@@ -23,10 +23,8 @@ d["acwr"] = d.run_min.rolling(7).sum() / (d.run_min.rolling(28).sum() / 4)  # ac
 n = pd.read_csv("data/nightly_recovery.csv", parse_dates=["date"]).set_index("date")
 d = d.join(n[["sleep_h", "rhr", "hrv"]])
 
-html = open("training.html").read()
-wk = re.findall(r'\["(\d{4}-\d\d-\d\d)",', re.search(r"const WK=\[(.*?)\];", html).group(1))
-vo = json.loads(re.search(r"const VO2=(\[.*?\]);", html).group(1))
-d["vo2max"] = pd.Series(vo, index=pd.to_datetime(wk)).reindex(idx).ffill()
+vo = pd.read_csv("data/vo2max_weekly.csv", parse_dates=["week_start"]).set_index("week_start").vo2max
+d["vo2max"] = vo.reindex(idx).ffill()
 
 # Statistics on nights with recovery data; load predictors lagged to the day before the night
 s = d.copy()

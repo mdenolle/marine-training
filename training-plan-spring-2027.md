@@ -50,6 +50,10 @@ What changed in this plan because of it:
 
 These paces come from the 3:30 goal, not from a test. Check them against the half marathon in early May (gate below).
 
+**Heart-rate cap for easy runs: about 152 bpm.** From the analysis (`analysis.html`): at the same pace, my heart rate on easy runs dropped from about 163 bpm (Sep to Nov 2025) to about 152 bpm (last 3 months). Run easy days by this cap, not by pace.
+
+**Race pacing:** my best marathons were the most even (slowdown 4.0% to 4.1% vs 7.6% to 10.4%). Run the first half at 5:00/km (8:03/mile), no faster, and finish marathon-pace long runs at or faster than their first half.
+
 ## Weekly pattern
 
 You train Mon, Tue, Thu, Fri and Sat (from your Garmin profile), with the long run on Saturday. Sunday is for skiing. Wednesday is your rest day. Pilates stays daily. The bike commute (about 10 km a day) counts as easy recovery and isn't included in the run km.

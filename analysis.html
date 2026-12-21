@@ -33,7 +33,7 @@ th{color:var(--soft);font-weight:600}
 </head>
 <body>
 <header class="band"><div class="wrap">
- <p style="font-weight:600;margin:0 0 12px"><a href="training.html">← Training</a></p>
+ <p style="font-weight:600;margin:0 0 12px"><a href="training.html">← Training</a> · <a href="map.html">Map of my runs</a></p>
  <h1>Training and recovery</h1>
  <p style="max-width:70ch;margin:10px 0 0">All my data on one date line. Move the mouse over the chart, or touch it on a phone, to see every number for that day.</p>
 </div></header>
@@ -132,13 +132,14 @@ draw();
 const st=DAILY.stats,lab={sleep_h:"Sleep",rhr:"Resting HR",hrv:"HRV",run_min_d1:"Run min, day before",run_min_7d:"Run min, last 7 d",pace:"Pace",avg_hr_bpm:"Run heart rate",m_per_beat:"m per heartbeat"};
 // seaborn-style heatmap: lower triangle, diverging blue-white-red, values written in cells
 function rdbu(v){const t=Math.max(-1,Math.min(1,v));const c=t<0?[33,102,172]:[178,24,43];const k=Math.abs(t);return `rgb(${Math.round(247+(c[0]-247)*k)},${Math.round(247+(c[1]-247)*k)},${Math.round(247+(c[2]-247)*k)})`}
-function heat(id,cols,m){const n=cols.length,c=46,L=112,T=6,W=L+n*c+70,H=T+n*c+96;let s=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W*1.15}px;height:auto">`;
+function heat(id,cols,m){const n=cols.length,c=46,L=112,T=6,W=L+n*c+140,H=T+n*c+96;let s=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W*1.15}px;height:auto">`;
  for(let i=0;i<n;i++)for(let j=0;j<=i;j++){const v=m[i][j],x=L+j*c,y=T+i*c;s+=`<rect x="${x}" y="${y}" width="${c-1}" height="${c-1}" fill="${rdbu(v)}"><title>${lab[cols[i]]} vs ${lab[cols[j]]}: ${v.toFixed(2)}</title></rect>`;
   if(i!==j)s+=`<text x="${x+c/2}" y="${y+c/2+4}" text-anchor="middle" style="font:12px Inter;fill:${Math.abs(v)>0.5?"#fff":"#10202a"}">${v.toFixed(2)}</text>`}
  cols.forEach((k,i)=>{s+=`<text x="${L-6}" y="${T+i*c+c/2+4}" text-anchor="end" style="font:12px Inter;fill:var(--ink)">${lab[k]}</text>`;
   s+=`<text transform="translate(${L+i*c+c/2},${T+n*c+8}) rotate(45)" style="font:12px Inter;fill:var(--ink)">${lab[k]}</text>`});
  const bx=L+n*c+22;for(let k=0;k<40;k++){const v=1-k/19.5;s+=`<rect x="${bx}" y="${T+k*(n*c/40)}" width="12" height="${n*c/40+0.5}" fill="${rdbu(v)}"/>`}
- [[1,0],[0,.5],[-1,1]].forEach(([v,f])=>s+=`<text x="${bx+16}" y="${T+f*n*c+4}" style="font:11px Inter;fill:var(--soft)">${v}</text>`);
+ [[1,0,"+1  rise together"],[0.5,.25,"+0.5"],[0,.5,"0  no link"],[-0.5,.75,"−0.5"],[-1,1,"−1  opposite"]].forEach(([v,f,t])=>s+=`<line x1="${bx+12}" x2="${bx+16}" y1="${T+f*n*c}" y2="${T+f*n*c}" stroke="var(--soft)"/><text x="${bx+19}" y="${T+f*n*c+4}" style="font:11px Inter;fill:var(--ink)">${t}</text>`);
+ s+=`<text x="${bx}" y="${T+n*c+20}" style="font:600 11px Inter;fill:var(--ink)">Correlation (r)</text>`;
  document.getElementById(id).innerHTML=s+`</svg>`}
 heat("hm1",st.corr.cols,st.corr.m);heat("hm2",st.perf.corr.cols,st.perf.corr.m);
 document.getElementById("np").textContent=st.perf.n;

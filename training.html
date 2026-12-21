@@ -41,7 +41,7 @@ th{font-weight:600;color:var(--soft);font-size:14px}
 
 <header class="band">
  <div class="wrap">
-  <p class="nav"><a href="index.html">← Races 2027–28</a> · <a href="analysis.html">Analysis: all series on one time axis →</a></p>
+  <p class="nav"><a href="index.html">← Races 2027–28</a> · <a href="analysis.html">Analysis: all series on one time axis →</a> · <a href="map.html">Map of my runs →</a></p>
   <h1>Training toward 3:30</h1>
   <p class="lead">Goal race: Light at the End of the Tunnel, Snoqualmie Pass, Sunday 6 June 2027. Running only; skiing, cycling, pilates and strength aren't counted here.</p>
  </div>
@@ -57,6 +57,18 @@ th{font-weight:600;color:var(--soft);font-size:14px}
    <div class="tile"><b>48.2</b><span>Running VO2max (Garmin), 20 Dec 2026</span></div>
    <div class="tile"><b>2,537 km</b><span>Run in the last 18 months, 235 runs</span></div>
   </div>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap">
+  <h2>What my data says for the plan</h2>
+  <p class="note" style="margin:-4px 0 14px">Pulled from the <a href="analysis.html">analysis</a>, so these numbers update when the data does.</p>
+  <div class="tiles" id="fit"></div>
+  <div class="tablewrap" style="margin-top:16px"><table>
+   <thead><tr><th>Finding</th><th>What I change</th></tr></thead>
+   <tbody id="rules"></tbody>
+  </table></div>
  </div>
 </section>
 
@@ -126,8 +138,12 @@ th{font-weight:600;color:var(--soft);font-size:14px}
 </section>
 
 <script src="log.js"></script>
+<script src="analysis/daily.js"></script>
 <script>
-const WK=[["2025-06-16",6.0],["2025-06-23",44.6],["2025-06-30",47.6],["2025-07-07",6.0],["2025-07-14",29.5],["2025-07-21",78.9],["2025-07-28",0],["2025-08-04",26.9],["2025-08-11",16.0],["2025-08-18",0],["2025-08-25",43.4],["2025-09-01",48.8],["2025-09-08",19.6],["2025-09-15",15.8],["2025-09-22",5.9],["2025-09-29",46.4],["2025-10-06",50.5],["2025-10-13",43.7],["2025-10-20",63.3],["2025-10-27",39.5],["2025-11-03",52.0],["2025-11-10",54.7],["2025-11-17",34.7],["2025-11-24",52.7],["2025-12-01",11.4],["2025-12-08",6.1],["2025-12-15",13.4],["2025-12-22",15.1],["2025-12-29",17.8],["2026-01-05",29.8],["2026-01-12",34.2],["2026-01-19",21.8],["2026-01-26",13.9],["2026-02-02",41.9],["2026-02-09",31.6],["2026-02-16",22.5],["2026-02-23",8.5],["2026-03-02",42.0],["2026-03-09",6.1],["2026-03-16",0],["2026-03-23",0],["2026-03-30",46.6],["2026-04-06",44.3],["2026-04-13",14.0],["2026-04-20",46.7],["2026-04-27",55.5],["2026-05-04",20.6],["2026-05-11",50.5],["2026-05-18",52.5],["2026-05-25",51.0],["2026-06-01",44.2],["2026-06-08",48.6],["2026-06-15",12.8],["2026-06-22",56.5],["2026-06-29",23.9],["2026-07-06",57.7],["2026-07-13",12.6],["2026-07-20",6.6],["2026-07-27",24.2],["2026-08-03",8.1],["2026-08-10",42.3],["2026-08-17",42.7],["2026-08-24",44.9],["2026-08-31",42.1],["2026-09-07",67.6],["2026-09-14",52.9],["2026-09-21",36.4],["2026-09-28",59.4],["2026-10-05",18.3],["2026-10-12",10.2],["2026-10-19",19.5],["2026-10-26",45.1],["2026-11-02",57.6],["2026-11-09",6.4],["2026-11-16",53.2],["2026-11-23",55.5],["2026-11-30",21.2],["2026-12-07",27.2],["2026-12-14",14.9]];
+const DS=DAILY.series,D0=Date.parse(DAILY.start+"T00:00:00Z"),dayStr=i=>new Date(D0+i*864e5).toISOString().slice(0,10);
+// weekly km and weekly VO2max, Monday weeks, from the analysis table
+const WK=[],VO2=[];{const first=Date.parse("2025-06-16T00:00:00Z");for(let t=first;t<=Date.parse("2026-12-14T00:00:00Z");t+=7*864e5){let km=0,vo=null;for(let k=0;k<7;k++){const i=Math.round((t+k*864e5-D0)/864e5);if(i<0||i>=DS.run_km.length)continue;km+=DS.run_km[i]||0;if(vo==null&&DS.vo2max[i]!=null)vo=DS.vo2max[i]}WK.push([new Date(t).toISOString().slice(0,10),Math.round(km*10)/10]);VO2.push(vo)}}
+const NIGHTS=DS.sleep_h.map((h,i)=>h==null?null:[dayStr(i),h,DS.rhr[i],DS.hrv[i]]).filter(Boolean);
 const PLAN=[8,38,40,34,42,44,46,38,46,48,50,52,55,45,56,58,60,48,60,55,64,60,48,67];
 const RACES=[["2025-11-30","First marathon",42.25,"3:51"],["2026-06-13","Second marathon",42.73,"3:53"],["2026-10-04","Marathon",42.53,"3:42"],["2026-11-29","Seattle Marathon",42.41,"3:38"]];
 const MW=new Set(["2025-11-24","2026-06-08","2026-09-28","2026-11-23"]);
@@ -148,8 +164,7 @@ document.getElementById("chart").innerHTML=s;
 const pace=(km,t)=>{const[h,m]=t.split(":").map(Number),sec=(h*60+m)*60/km;return`${Math.floor(sec/60)}:${String(Math.round(sec%60)).padStart(2,"0")}/km`};
 document.getElementById("races").innerHTML=RACES.map(([d,n,k,t])=>`<tr><td>${new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"})}</td><td>${n}</td><td>${t}</td><td>${pace(42.195,t)}</td></tr>`).join("")+`<tr><td>6 Jun 2027</td><td><strong>Light at the End of the Tunnel (goal)</strong></td><td><strong>3:30</strong></td><td>4:58/km</td></tr>`;
 
-const VO2=[45.0, 45.0, 46.4, 47.4, 47.5, 46.9, 46.0, 46.0, 46.2, 46.3, 45.5, 46.8, 46.9, 47.8, 47.9, 48.3, 48.2, 48.0, 48.0, 47.7, 47.5, 48.2, 47.6, 47.3, 46.9, 46.4, 46.8, 45.8, 46.6, 46.4, 47.3, 47.2, 47.2, 46.9, 47.3, 47.4, 47.4, 48.5, 48.3, 48.0, 48.0, 47.4, 47.0, 48.0, 48.0, 48.0, 47.8, 48.3, 48.7, 48.6, 48.6, 48.4, 48.3, 49.7, 49.7, 49.4, 49.4, 50.0, 50.4, 49.4, 48.2, 47.5, 47.2, 46.4, 46.8, 47.3, 48.0, 48.3, 48.8, 48.5, 48.4, 48.8, 48.3, 48.6, 48.5, 48.5, 48.1, 48.1, 47.9];
-{const W=1000,H=240,L=34,B=26,T=10,lo=44,hi=52,n=VO2.length,x=i=>L+(W-L-10)*i/(n-1),y=v=>T+(H-T-B)*(hi-v)/(hi-lo);
+{for(let i=0;i<VO2.length;i++)if(VO2[i]==null)VO2[i]=VO2.find(v=>v!=null);const W=1000,H=240,L=34,B=26,T=10,lo=44,hi=52,n=VO2.length,x=i=>L+(W-L-10)*i/(n-1),y=v=>T+(H-T-B)*(hi-v)/(hi-lo);
 let s=`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Running VO2max, weekly, June 2025 to December 2026">`;
 for(const g of[44,46,48,50,52])s+=`<line x1="${L}" x2="${W}" y1="${y(g)}" y2="${y(g)}" stroke="var(--line)"/><text x="${L-6}" y="${y(g)+4}" text-anchor="end">${g}</text>`;
 WK.forEach(([d],i)=>{if(MW.has(d))s+=`<line x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${H-B}" stroke="var(--red)" stroke-dasharray="3 3"/>`;
@@ -158,7 +173,6 @@ s+=`<polyline fill="none" stroke="var(--lake)" stroke-width="2.5" stroke-linejoi
 VO2.forEach((v,i)=>s+=`<circle cx="${x(i)}" cy="${y(v)}" r="6" fill="transparent"><title>Week of ${WK[i][0]}: ${v}</title></circle>`);
 s+=`</svg>`;document.getElementById("vo2").innerHTML=s;}
 
-const NIGHTS=[["2026-09-22",7.9,53,31],["2026-09-23",8.9,54,30],["2026-09-24",8.73,53,30],["2026-09-25",6.75,54,28],["2026-09-26",8.53,54,27],["2026-09-27",7.42,55,28],["2026-09-29",7.93,49,33],["2026-09-30",8.33,54,27],["2026-10-01",7.03,53,28],["2026-10-02",8.82,50,32],["2026-10-04",7.62,55,26],["2026-10-05",7.95,52,27],["2026-10-06",7.32,52,41],["2026-10-07",7.15,50,36],["2026-10-08",7.85,55,29],["2026-10-10",7.93,56,25],["2026-10-11",8.05,55,27],["2026-10-12",7.37,53,26],["2026-10-13",6.9,55,25],["2026-10-14",7.53,53,35],["2026-10-15",7.9,54,28],["2026-10-16",3.44,57,23],["2026-10-21",7.03,51,34],["2026-10-22",8.68,52,38],["2026-10-25",8.2,54,29],["2026-10-26",7.7,51,35],["2026-10-27",6.33,54,27],["2026-10-28",7.1,54,25],["2026-10-29",7.7,51,33],["2026-10-30",6.05,53,29],["2026-10-31",8.1,54,24],["2026-11-01",3.32,57,27],["2026-11-02",6.48,56,27],["2026-11-03",6.43,53,28],["2026-11-04",6.77,55,27],["2026-11-05",7.28,55,28],["2026-11-06",6.18,55,24],["2026-11-08",8.92,53,27],["2026-11-09",7.67,52,28],["2026-11-10",8.12,51,30],["2026-11-13",7.72,52,30],["2026-11-14",7.53,56,27],["2026-11-15",8.33,53,23],["2026-11-16",6.78,52,33],["2026-11-18",6.58,52,30],["2026-11-20",7.05,55,32],["2026-11-21",4.93,56,25],["2026-11-22",6.82,55,22],["2026-11-23",7.25,54,30],["2026-11-24",6.35,54,29],["2026-11-26",7.93,52,30],["2026-11-27",5.5,57,20]];
 {const avg=(i,a)=>(a.reduce((t,n)=>t+n[i],0)/a.length);
  const last=NIGHTS.slice(-14);
  document.getElementById("rtiles").innerHTML=[["Sleep, 14-night avg",avg(1,last).toFixed(1)+" h"],["Resting HR, 14-night avg",avg(2,last).toFixed(0)+" bpm"],["HRV, 14-night avg",avg(3,last).toFixed(0)+" ms"],["Nights recorded",NIGHTS.length+" of 90"]].map(([a,b])=>`<div class="tile"><b>${b}</b><span>${a}</span></div>`).join("");
@@ -181,6 +195,25 @@ const NIGHTS=[["2026-09-22",7.9,53,31],["2026-09-23",8.9,54,30],["2026-09-24",8.
  const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
  document.getElementById("log").innerHTML=LOG.length?LOG.map(e=>`<tr><td>${esc(e.d)}${e.to?" – "+esc(e.to):""}</td><td>${esc(e.type)}</td><td>${esc(e.level??"")}</td><td>${esc(e.text||"")}</td></tr>`).join(""):`<tr><td colspan="4" style="font-weight:400;color:var(--soft)">Nothing logged yet.</td></tr>`;
 }
+
+{const st=DAILY.stats,M=st.monthly,last=M.slice(-3),prev=M.filter(m=>m[0]>="2025-09"&&m[0]<="2025-11");
+ const av=(a,k)=>a.reduce((t,m)=>t+m[k],0)/a.length,hrNow=Math.round(av(last,3)),hrThen=Math.round(av(prev,3)),ecoGain=Math.round(100*(av(last,1)/av(prev,1)-1));
+ const H=st.halves,best=H.reduce((a,b)=>a.fade_pct<b.fade_pct?a:b),sn=st.short_nights,rs=st.ols.find(o=>o.y==="rhr");
+ const mm=v=>`${Math.floor(v)}:${String(Math.round(v%1*60)).padStart(2,"0")}`;
+ document.getElementById("fit").innerHTML=[
+  [`${hrThen} → ${hrNow} bpm`,"Heart rate on easy runs, same pace, autumn 2025 → last 3 months"],
+  [`+${ecoGain}%`,"Distance per heartbeat, same comparison"],
+  [`${best.fade_pct}%`,`Smallest second-half slowdown (${best.race}, ${best.time})`],
+  [`${rs.terms[0][1].toFixed(2)}`,"Effect of sleep on resting heart rate (standardized; negative = more sleep, lower HR)"]
+ ].map(([a,b])=>`<div class="tile"><b>${a}</b><span>${b}</span></div>`).join("");
+ const easyCap=hrNow;
+ document.getElementById("rules").innerHTML=[
+  [`My aerobic base keeps improving: easy runs now cost about ${hrThen-hrNow} fewer beats a minute than a year ago, while Garmin's VO2max barely moved.`,`Keep most running easy and cap easy runs at about ${easyCap} bpm, not by pace. More easy volume is what has been working.`],
+  [`My best marathons were the most even (slowdown ${H.map(h=>h.fade_pct+"%").join(", ")}). None was a negative split.`,`Marathon-pace long runs finish at or faster than the first half. On race day, run the first half at 5:00/km (8:03/mile), no faster.`],
+  [`Sleep drives my recovery numbers; the running I did in the days before barely does. After nights under 6.5 h, my next run's heart rate averaged ${sn.hr[0]} vs ${sn.hr[1]} bpm (only ${sn.n_short} short nights, so a weak signal).`,`After a night under 6 h, or resting HR 4+ bpm above normal: swap that day's hard session for an easy run. Keep the long run, move it a day if needed.`],
+  [`Overnight data stops on 27 Nov 2026.`,`Wear the watch at night so these rules can run on fresh numbers.`]
+ ].map(([a,b])=>`<tr><td style="font-weight:400">${a}</td><td>${b}</td></tr>`).join("");
+ const v=DS.vo2max.filter(x=>x!=null).pop();document.querySelectorAll(".tile b").forEach(b=>{if(b.textContent==="48.2")b.textContent=v});}
 </script>
 </body>
 </html>
