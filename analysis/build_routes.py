@@ -1,8 +1,8 @@
 """Turn Garmin GPX files into analysis/routes.js for map.html.
 
-Privacy: every point within 500 m of ANY run's start or finish is removed, anywhere
-along any route (a privacy zone around home and other start points), so start and
-finish locations are not published even when a route passes them mid-run.
+Privacy: each run loses every point within 500 m of its own start and finish. Points
+used as a start or finish by 3+ runs (home, work, usual trailheads) become shared zones,
+removed from every route, so they stay hidden even when another run passes them.
 Routes are thinned to about one point every 40 m and rounded to 4 decimals (~10 m).
 
 Inputs (git-ignored): data/gpx/<activity_id>.gpx, data/garmin_runs_*.csv
@@ -43,7 +43,12 @@ for f in sorted(glob.glob("data/gpx/*.gpx")):
         tracks[f] = read_gpx(f)
     except ET.ParseError:
         print("skip unreadable", f)
-ZONES = [p for pts, _ in tracks.values() if len(pts) >= 10 for p in (pts[0], pts[-1])]
+ENDS = [p for pts, _ in tracks.values() if len(pts) >= 10 for p in (pts[0], pts[-1])]
+# Shared zones: start/finish points used by at least MIN_SHARED runs (home, work, a usual
+# trailhead). A one-off start, e.g. a park parking lot, only hides that run's own ends;
+# otherwise one start near a park would erase the park from every route through it.
+MIN_SHARED = 3
+ZONES = [z for z in ENDS if sum(hav(z, o) < TRIM_M for o in ENDS) >= MIN_SHARED]
 # grid index of zone centres for fast lookup (cells ~0.01 deg)
 grid = {}
 for z in ZONES:
@@ -79,7 +84,7 @@ for f, (pts, day) in tracks.items():
     # segments outside every privacy zone; a gap starts a new segment
     segs, cur, last = [], [], -1e9
     for p, c in zip(pts, cum):
-        if in_zone(p):
+        if in_zone(p) or hav(p, pts[0]) < TRIM_M or hav(p, pts[-1]) < TRIM_M:
             if len(cur) > 1: segs.append(cur)
             cur, last = [], -1e9
             continue
