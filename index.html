@@ -59,7 +59,7 @@ td:first-child{font-weight:600}
 .note{font-size:14px;color:var(--soft);max-width:80ch}
 footer.band{border-top:1px solid var(--line)}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--soft);font-weight:400}.stack td:empty{display:none}}
-</style>
+section[id]{scroll-margin-top:calc(var(--navh,44px) + 8px)}</style>
 <style>.ttl{display:flex;align-items:center;gap:12px}.ico{width:52px;height:52px;flex:none;display:block}.tico .ico{width:30px;height:30px;float:left;margin:2px 8px 4px 0}.sico{margin-top:auto}.sico .ico{width:34px;height:34px}.trip{color:var(--ink)!important}.nb{background:var(--lakebg);border-radius:8px;padding:8px 10px;font-size:14px;color:var(--ink)!important}.win{margin:34px 0 14px}.win:first-of-type{margin-top:0}.win p{margin:6px 0 0;color:var(--soft)}</style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <style>
@@ -79,10 +79,10 @@ footer.band{border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
+<script src="nav.js"></script>
 
 <header class="band">
  <div class="wrap">
-  <p class="topnav"><a href="#dash">Schedule</a><a href="#dash">Training</a><a href="#dash">Health</a><a href="training.html">Full plan →</a><a href="analysis.html">Analysis →</a><a href="map.html">Map →</a></p>
   <h1>Marathons 2027–28</h1>
   <p class="lead">One suggested race a month: the Pacific Northwest from April to July 2027, then Europe from September 2027 to June 2028. The plan is three or four of them, so pick what fits.</p>
   <p class="checked">Last checked 19 December 2026. Most 2028 dates aren't posted yet, so those are likely dates based on past years. Check the race's own site before you book.</p>
@@ -160,7 +160,7 @@ ${gap>3?`<p class="flag" style="margin:10px 0 0;font-size:14px">No overnight wat
  </div>
 </section>
 
-<section class="band">
+<section class="band" id="races">
  <div class="wrap">
   <h2>The picks, month by month</h2>
   <p class="note" style="margin:-4px 0 16px">Lodging notes describe the general picture. Most rentals and hotel rates for these race weekends aren't listed yet, so actual availability will only show closer to the date.</p>

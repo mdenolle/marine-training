@@ -47,26 +47,26 @@ th{font-weight:600;color:var(--soft);font-size:14px}
 .sc .ax{stroke:var(--line)}
 .sc text{fill:var(--soft);font:12px Inter,sans-serif}
 .coach{font-family:ui-monospace,Menlo,monospace;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;white-space:pre}
-.secnav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px)}
+.secnav{position:sticky;top:var(--navh,42px);z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px)}
 .secnav .wrap{display:flex;gap:6px 16px;flex-wrap:wrap;font:600 14px Inter,sans-serif}
 .secnav a{text-decoration:none;white-space:nowrap}
 .secnav .sep{flex:1}
-section[id],h3[id]{scroll-margin-top:56px}
+section[id],h3[id]{scroll-margin-top:calc(var(--navh,42px) + 52px)}
 .ic{margin-right:4px}
 .mi{font-weight:600;white-space:nowrap}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin:6px 0 10px}
 </style>
 </head>
 <body>
+<script src="nav.js"></script>
 
 <header class="band">
  <div class="wrap">
-  <p class="nav"><a href="index.html">← Races 2027–28</a> · <a href="analysis.html">Analysis: all series on one time axis →</a> · <a href="map.html">Map of my runs →</a></p>
   <h1>Training toward 3:30</h1>
   <p class="lead">Goal race: Light at the End of the Tunnel, Snoqualmie Pass, Sunday 6 June 2027. The plan below is computed from my own data, and adjusted each morning from last night's sleep and resting heart rate.</p>
  </div>
 </header>
-<nav class="secnav"><div class="wrap"><a href="#today-s">☀️ Today</a><a href="#week">📅 This week</a><a href="#predictors">📈 Predictors</a><a href="#coach">😴 Sleep coach</a><a href="#weeks-h">🗓️ Week by week</a><a href="#pilates-h">🧘 Pilates</a><a href="#plan">🧮 From the analysis</a><span class="sep"></span><a href="index.html">🏁 Races</a><a href="analysis.html">📊 Analysis</a><a href="map.html">🗺️ Map</a></div></nav>
+<nav class="secnav"><div class="wrap"><a href="#today-s">☀️ Today</a><a href="#week">📅 This week</a><a href="#predictors">📈 Predictors</a><a href="#coach">😴 Sleep coach</a><a href="#weeks-h">🗓️ Week by week</a><a href="#pilates-h">🧘 Pilates</a><a href="#plan">🧮 From the analysis</a></div></nav>
 
 <section class="band">
  <div class="wrap">
