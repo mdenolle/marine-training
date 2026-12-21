@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training toward 3:30</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1b22);--ink:light-dark(#10202a,#eef4f6);--soft:light-dark(#4b5d66,#a9bcc4);--lake:light-dark(#1f6f86,#4fb3cc);--lakebg:light-dark(#e4f1f5,#132c36);--red:#e5392b;--line:light-dark(#d5e2e7,#25414d);--card:light-dark(#ffffff,#10252e)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+h1,h2{font-family:"Barlow Condensed",Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,7vw,64px);font-weight:800}
+h2{font-size:clamp(30px,4vw,40px);font-weight:800;margin-bottom:12px}
+a{color:var(--lake)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--lake);color:#fff}
+header a{color:#fff}
+.nav{font-weight:600;margin:0 0 14px}
+.lead{font-size:clamp(18px,2.2vw,21px);max-width:62ch;margin:12px 0 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.tile b{display:block;font:800 34px/1 "Barlow Condensed",sans-serif}
+.tile span{font-size:14px;color:var(--soft)}
+.tile.goal b{color:var(--red)}
+.chart{width:100%;height:auto;display:block}
+.chart text{fill:var(--soft);font:12px Inter,sans-serif}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin:8px 0 0}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--soft);font-size:14px}
+.note{font-size:14px;color:var(--soft);max-width:80ch}
+.alt{background:var(--lakebg)}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap">
+  <p class="nav"><a href="index.html">← Races 2027–28</a></p>
+  <h1>Training toward 3:30</h1>
+  <p class="lead">Goal race: Light at the End of the Tunnel, Snoqualmie Pass, Sunday 6 June 2027. Running only; skiing, cycling, pilates and strength aren't counted here.</p>
+ </div>
+</header>
+
+<section class="band">
+ <div class="wrap">
+  <div class="tiles">
+   <div class="tile goal"><b>3:30</b><span>June goal, 4:58/km</span></div>
+   <div class="tile"><b>3:38</b><span>Seattle Marathon, 29 Nov 2026</span></div>
+   <div class="tile"><b>3:34:41</b><span>Garmin marathon prediction, 20 Dec 2026</span></div>
+   <div class="tile"><b>1:43:18</b><span>Garmin half prediction, 20 Dec 2026</span></div>
+   <div class="tile"><b>48</b><span>Running VO2max (Garmin)</span></div>
+   <div class="tile"><b>2,537 km</b><span>Run in the last 18 months, 235 runs</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap">
+  <h2>Weekly running distance</h2>
+  <div id="chart"></div>
+  <p class="key"><span><i style="background:var(--lake)"></i>Run, km per week (Garmin)</span><span><i style="background:transparent;border:2px solid var(--red)"></i>Planned</span><span><i style="background:var(--red)"></i>Marathon week</span></p>
+  <p class="note">Weeks start on Monday. Low weeks are mostly travel and ski weeks, and recovery after races.</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Marathons so far</h2>
+  <div class="tablewrap"><table>
+   <thead><tr><th>Date</th><th>Race</th><th>Time</th><th>Pace</th></tr></thead>
+   <tbody id="races"></tbody>
+  </table></div>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap">
+  <h2>The plan</h2>
+  <div class="tablewrap"><table>
+   <thead><tr><th>Phase</th><th>Dates</th><th>Run km per week</th><th>Main work</th></tr></thead>
+   <tbody>
+    <tr><td>Base and ski</td><td>21 Dec – 28 Feb</td><td>40 → 58</td><td>Long run up to 26 km, hills, short threshold; skiing on Sundays</td></tr>
+    <tr><td>Build</td><td>1 Mar – 25 Apr</td><td>60 → 75</td><td>Intervals, threshold, long runs finishing at marathon pace</td></tr>
+    <tr><td>Race-specific</td><td>26 Apr – 23 May</td><td>70 → 80</td><td>32 to 34 km long runs on gravel; half marathon check in early May</td></tr>
+    <tr><td>Taper</td><td>24 May – 6 Jun</td><td>58 → 30</td><td>Race on 6 June</td></tr>
+   </tbody>
+  </table></div>
+  <p class="note" style="margin-top:12px">Data from Garmin Connect and Strava, 20 June 2025 to 20 December 2026. Updated by hand.</p>
+ </div>
+</section>
+
+<script>
+const WK=[["2025-06-16",6.0],["2025-06-23",44.6],["2025-06-30",47.6],["2025-07-07",6.0],["2025-07-14",29.5],["2025-07-21",78.9],["2025-07-28",0],["2025-08-04",26.9],["2025-08-11",16.0],["2025-08-18",0],["2025-08-25",43.4],["2025-09-01",48.8],["2025-09-08",19.6],["2025-09-15",15.8],["2025-09-22",5.9],["2025-09-29",46.4],["2025-10-06",50.5],["2025-10-13",43.7],["2025-10-20",63.3],["2025-10-27",39.5],["2025-11-03",52.0],["2025-11-10",54.7],["2025-11-17",34.7],["2025-11-24",52.7],["2025-12-01",11.4],["2025-12-08",6.1],["2025-12-15",13.4],["2025-12-22",15.1],["2025-12-29",17.8],["2026-01-05",29.8],["2026-01-12",34.2],["2026-01-19",21.8],["2026-01-26",13.9],["2026-02-02",41.9],["2026-02-09",31.6],["2026-02-16",22.5],["2026-02-23",8.5],["2026-03-02",42.0],["2026-03-09",6.1],["2026-03-16",0],["2026-03-23",0],["2026-03-30",46.6],["2026-04-06",44.3],["2026-04-13",14.0],["2026-04-20",46.7],["2026-04-27",55.5],["2026-05-04",20.6],["2026-05-11",50.5],["2026-05-18",52.5],["2026-05-25",51.0],["2026-06-01",44.2],["2026-06-08",48.6],["2026-06-15",12.8],["2026-06-22",56.5],["2026-06-29",23.9],["2026-07-06",57.7],["2026-07-13",12.6],["2026-07-20",6.6],["2026-07-27",24.2],["2026-08-03",8.1],["2026-08-10",42.3],["2026-08-17",42.7],["2026-08-24",44.9],["2026-08-31",42.1],["2026-09-07",67.6],["2026-09-14",52.9],["2026-09-21",36.4],["2026-09-28",59.4],["2026-10-05",18.3],["2026-10-12",10.2],["2026-10-19",19.5],["2026-10-26",45.1],["2026-11-02",57.6],["2026-11-09",6.4],["2026-11-16",53.2],["2026-11-23",55.5],["2026-11-30",21.2],["2026-12-07",27.2],["2026-12-14",14.9]];
+const PLAN=[8,38,48,42,50,52,55,46,55,58,60,64,68,56,70,72,75,60,75,70,80,76,58,72];
+const RACES=[["2025-11-30","First marathon",42.25,"3:51"],["2026-06-13","Second marathon",42.73,"3:53"],["2026-10-04","Marathon",42.53,"3:42"],["2026-11-29","Seattle Marathon",42.41,"3:38"]];
+const MW=new Set(["2025-11-24","2026-06-08","2026-09-28","2026-11-23"]);
+const add=(s,n)=>{const d=new Date(s+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+const rows=WK.map(([d,k])=>({d,k,p:false,m:MW.has(d)}));
+PLAN.forEach((k,i)=>rows.push({d:add("2026-12-21",7*i),k,p:true,m:i===PLAN.length-1}));
+const W=1000,H=300,L=34,B=26,T=10,n=rows.length,bw=(W-L)/n,max=90;
+const y=v=>T+(H-T-B)*(1-v/max);
+let s=`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Weekly running km, June 2025 to June 2027, with the planned build">`;
+for(const g of[0,20,40,60,80])s+=`<line x1="${L}" x2="${W}" y1="${y(g)}" y2="${y(g)}" stroke="var(--line)"/><text x="${L-6}" y="${y(g)+4}" text-anchor="end">${g}</text>`;
+rows.forEach((r,i)=>{const x=L+i*bw+1,h=y(0)-y(r.k),w=Math.max(bw-2,1);
+ const fill=r.m?"var(--red)":r.p?"none":"var(--lake)",st=r.p&&!r.m?' stroke="var(--red)" stroke-width="1.5"':"";
+ s+=`<rect x="${x}" y="${y(r.k)}" width="${w}" height="${h}" fill="${fill}"${st} rx="1"><title>Week of ${r.d}: ${r.k} km${r.p?" (planned)":""}</title></rect>`;
+ if(r.d.slice(8)<="07"&&["01","04","07","10"].includes(r.d.slice(5,7)))s+=`<text x="${x}" y="${H-8}">${new Date(r.d+"T12:00:00Z").toLocaleString("en",{month:"short",year:"2-digit",timeZone:"UTC"})}</text>`;
+});
+s+=`<text x="${W-4}" y="${T+12}" text-anchor="end" fill="var(--red)">6 Jun 2027</text></svg>`;
+document.getElementById("chart").innerHTML=s;
+const pace=(km,t)=>{const[h,m]=t.split(":").map(Number),sec=(h*60+m)*60/km;return`${Math.floor(sec/60)}:${String(Math.round(sec%60)).padStart(2,"0")}/km`};
+document.getElementById("races").innerHTML=RACES.map(([d,n,k,t])=>`<tr><td>${new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"})}</td><td>${n}</td><td>${t}</td><td>${pace(42.195,t)}</td></tr>`).join("")+`<tr><td>6 Jun 2027</td><td><strong>Light at the End of the Tunnel (goal)</strong></td><td><strong>3:30</strong></td><td>4:58/km</td></tr>`;
+</script>
+</body>
+</html>
