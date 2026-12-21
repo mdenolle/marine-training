@@ -41,7 +41,7 @@ th{font-weight:600;color:var(--soft);font-size:14px}
 
 <header class="band">
  <div class="wrap">
-  <p class="nav"><a href="index.html">← Races 2027–28</a></p>
+  <p class="nav"><a href="index.html">← Races 2027–28</a> · <a href="analysis.html">Analysis: all series on one time axis →</a></p>
   <h1>Training toward 3:30</h1>
   <p class="lead">Goal race: Light at the End of the Tunnel, Snoqualmie Pass, Sunday 6 June 2027. Running only; skiing, cycling, pilates and strength aren't counted here.</p>
  </div>
@@ -78,6 +78,27 @@ th{font-weight:600;color:var(--soft);font-size:14px}
  </div>
 </section>
 
+<section class="band alt">
+ <div class="wrap">
+  <h2>Recovery: sleep, resting heart rate, HRV</h2>
+  <p class="note" style="margin:-4px 0 12px">Overnight values from the Garmin watch, one dot per night. <strong id="lastnight"></strong></p>
+  <div class="tiles" id="rtiles" style="margin-bottom:16px"></div>
+  <div id="rec"></div>
+  <p class="note">Rules of thumb: resting heart rate about 5 bpm above its normal, or HRV well below its normal for 2 or more nights, means take the next hard day easy. Short nights count the same way.</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Illness, injury and workload log</h2>
+  <div class="tablewrap"><table>
+   <thead><tr><th>Date</th><th>Type</th><th>Level (1–5)</th><th>Note</th></tr></thead>
+   <tbody id="log"></tbody>
+  </table></div>
+  <p class="note" style="margin-top:12px">Kept in <code>log.js</code> in this repo. Levels: 1 minor, 3 changed the training, 5 stopped training.</p>
+ </div>
+</section>
+
 <section class="band">
  <div class="wrap">
   <h2>Marathons so far</h2>
@@ -104,6 +125,7 @@ th{font-weight:600;color:var(--soft);font-size:14px}
  </div>
 </section>
 
+<script src="log.js"></script>
 <script>
 const WK=[["2025-06-16",6.0],["2025-06-23",44.6],["2025-06-30",47.6],["2025-07-07",6.0],["2025-07-14",29.5],["2025-07-21",78.9],["2025-07-28",0],["2025-08-04",26.9],["2025-08-11",16.0],["2025-08-18",0],["2025-08-25",43.4],["2025-09-01",48.8],["2025-09-08",19.6],["2025-09-15",15.8],["2025-09-22",5.9],["2025-09-29",46.4],["2025-10-06",50.5],["2025-10-13",43.7],["2025-10-20",63.3],["2025-10-27",39.5],["2025-11-03",52.0],["2025-11-10",54.7],["2025-11-17",34.7],["2025-11-24",52.7],["2025-12-01",11.4],["2025-12-08",6.1],["2025-12-15",13.4],["2025-12-22",15.1],["2025-12-29",17.8],["2026-01-05",29.8],["2026-01-12",34.2],["2026-01-19",21.8],["2026-01-26",13.9],["2026-02-02",41.9],["2026-02-09",31.6],["2026-02-16",22.5],["2026-02-23",8.5],["2026-03-02",42.0],["2026-03-09",6.1],["2026-03-16",0],["2026-03-23",0],["2026-03-30",46.6],["2026-04-06",44.3],["2026-04-13",14.0],["2026-04-20",46.7],["2026-04-27",55.5],["2026-05-04",20.6],["2026-05-11",50.5],["2026-05-18",52.5],["2026-05-25",51.0],["2026-06-01",44.2],["2026-06-08",48.6],["2026-06-15",12.8],["2026-06-22",56.5],["2026-06-29",23.9],["2026-07-06",57.7],["2026-07-13",12.6],["2026-07-20",6.6],["2026-07-27",24.2],["2026-08-03",8.1],["2026-08-10",42.3],["2026-08-17",42.7],["2026-08-24",44.9],["2026-08-31",42.1],["2026-09-07",67.6],["2026-09-14",52.9],["2026-09-21",36.4],["2026-09-28",59.4],["2026-10-05",18.3],["2026-10-12",10.2],["2026-10-19",19.5],["2026-10-26",45.1],["2026-11-02",57.6],["2026-11-09",6.4],["2026-11-16",53.2],["2026-11-23",55.5],["2026-11-30",21.2],["2026-12-07",27.2],["2026-12-14",14.9]];
 const PLAN=[8,38,40,34,42,44,46,38,46,48,50,52,55,45,56,58,60,48,60,55,64,60,48,67];
@@ -135,6 +157,30 @@ WK.forEach(([d],i)=>{if(MW.has(d))s+=`<line x1="${x(i)}" x2="${x(i)}" y1="${T}" 
 s+=`<polyline fill="none" stroke="var(--lake)" stroke-width="2.5" stroke-linejoin="round" points="${VO2.map((v,i)=>x(i)+","+y(v)).join(" ")}"/>`;
 VO2.forEach((v,i)=>s+=`<circle cx="${x(i)}" cy="${y(v)}" r="6" fill="transparent"><title>Week of ${WK[i][0]}: ${v}</title></circle>`);
 s+=`</svg>`;document.getElementById("vo2").innerHTML=s;}
+
+const NIGHTS=[["2026-09-22",7.9,53,31],["2026-09-23",8.9,54,30],["2026-09-24",8.73,53,30],["2026-09-25",6.75,54,28],["2026-09-26",8.53,54,27],["2026-09-27",7.42,55,28],["2026-09-29",7.93,49,33],["2026-09-30",8.33,54,27],["2026-10-01",7.03,53,28],["2026-10-02",8.82,50,32],["2026-10-04",7.62,55,26],["2026-10-05",7.95,52,27],["2026-10-06",7.32,52,41],["2026-10-07",7.15,50,36],["2026-10-08",7.85,55,29],["2026-10-10",7.93,56,25],["2026-10-11",8.05,55,27],["2026-10-12",7.37,53,26],["2026-10-13",6.9,55,25],["2026-10-14",7.53,53,35],["2026-10-15",7.9,54,28],["2026-10-16",3.44,57,23],["2026-10-21",7.03,51,34],["2026-10-22",8.68,52,38],["2026-10-25",8.2,54,29],["2026-10-26",7.7,51,35],["2026-10-27",6.33,54,27],["2026-10-28",7.1,54,25],["2026-10-29",7.7,51,33],["2026-10-30",6.05,53,29],["2026-10-31",8.1,54,24],["2026-11-01",3.32,57,27],["2026-11-02",6.48,56,27],["2026-11-03",6.43,53,28],["2026-11-04",6.77,55,27],["2026-11-05",7.28,55,28],["2026-11-06",6.18,55,24],["2026-11-08",8.92,53,27],["2026-11-09",7.67,52,28],["2026-11-10",8.12,51,30],["2026-11-13",7.72,52,30],["2026-11-14",7.53,56,27],["2026-11-15",8.33,53,23],["2026-11-16",6.78,52,33],["2026-11-18",6.58,52,30],["2026-11-20",7.05,55,32],["2026-11-21",4.93,56,25],["2026-11-22",6.82,55,22],["2026-11-23",7.25,54,30],["2026-11-24",6.35,54,29],["2026-11-26",7.93,52,30],["2026-11-27",5.5,57,20]];
+{const avg=(i,a)=>(a.reduce((t,n)=>t+n[i],0)/a.length);
+ const last=NIGHTS.slice(-14);
+ document.getElementById("rtiles").innerHTML=[["Sleep, 14-night avg",avg(1,last).toFixed(1)+" h"],["Resting HR, 14-night avg",avg(2,last).toFixed(0)+" bpm"],["HRV, 14-night avg",avg(3,last).toFixed(0)+" ms"],["Nights recorded",NIGHTS.length+" of 90"]].map(([a,b])=>`<div class="tile"><b>${b}</b><span>${a}</span></div>`).join("");
+ const ld=NIGHTS[NIGHTS.length-1][0],gap=Math.round((Date.parse("2026-12-20")-Date.parse(ld))/864e5);
+ if(gap>3)document.getElementById("lastnight").textContent=`No overnight data since ${ld}: wear the watch at night to fill this in.`;
+ const t0=Date.parse(NIGHTS[0][0]),t1=Date.parse("2026-12-20");
+ const panels=[["Sleep (h)",1,3,10,[4,6,8,10]],["Resting HR (bpm)",2,46,60,[48,52,56,60]],["HRV (ms)",3,18,44,[20,30,40]]];
+ const W=1000,PH=130,L=40,R=10;let s="";
+ panels.forEach(([lab,k,lo,hi,ticks],pi)=>{const y=v=>8+(PH-24)*(hi-v)/(hi-lo),x=d=>L+(W-L-R)*(Date.parse(d)-t0)/(t1-t0);
+  s+=`<svg class="chart" viewBox="0 0 ${W} ${PH}" role="img" aria-label="${lab} per night">`;
+  ticks.forEach(g=>s+=`<line x1="${L}" x2="${W-R}" y1="${y(g)}" y2="${y(g)}" stroke="var(--line)"/><text x="${L-6}" y="${y(g)+4}" text-anchor="end">${g}</text>`);
+  s+=`<text x="${L+4}" y="16" style="font-weight:600;fill:var(--ink)">${lab}</text>`;
+  for(const e of LOG){const a=x(e.d),b=x(e.to||e.d);s+=`<rect x="${a}" y="8" width="${Math.max(b-a,4)}" height="${PH-24}" fill="var(--red)" opacity=".12"/>`}
+  ["2026-10-04","2026-11-29"].forEach(d=>s+=`<line x1="${x(d)}" x2="${x(d)}" y1="8" y2="${PH-16}" stroke="var(--red)" stroke-dasharray="3 3"/>`);
+  s+=`<polyline fill="none" stroke="var(--lake)" stroke-opacity=".45" points="${NIGHTS.map(n=>x(n[0])+","+y(n[k])).join(" ")}"/>`;
+  NIGHTS.forEach(n=>s+=`<circle cx="${x(n[0])}" cy="${y(n[k])}" r="3.5" fill="var(--lake)"><title>${n[0]}: ${n[k]}</title></circle>`);
+  if(pi===2)["2026-10-01","2026-11-01","2026-12-01"].forEach(d=>s+=`<text x="${x(d)}" y="${PH-2}">${new Date(d+"T12:00:00Z").toLocaleString("en",{month:"short",timeZone:"UTC"})}</text>`);
+  s+=`</svg>`;});
+ document.getElementById("rec").innerHTML=s;
+ const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+ document.getElementById("log").innerHTML=LOG.length?LOG.map(e=>`<tr><td>${esc(e.d)}${e.to?" – "+esc(e.to):""}</td><td>${esc(e.type)}</td><td>${esc(e.level??"")}</td><td>${esc(e.text||"")}</td></tr>`).join(""):`<tr><td colspan="4" style="font-weight:400;color:var(--soft)">Nothing logged yet.</td></tr>`;
+}
 </script>
 </body>
 </html>
