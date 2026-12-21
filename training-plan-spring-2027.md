@@ -44,11 +44,11 @@ Run miles per week; cross-training hours exclude daily pilates and the bike comm
 | 16 | 2027-04-05 | Build | 32 | bike or skate ski 45 min, or easy run | 4 × 1.0 mi at 7:25/mi | rest | 2 × 20 min at 7:45/mi | easy run | 15 mi, last 10 mi at 8:00/mi | easy bike or ski 60-90 min | 2× | 3.5 |
 | 17 | 2027-04-12 | Build | 32 | bike or skate ski 45 min, or easy run | 6 × 0.6 mi at 7:20/mi | rest | 3 × 15 min at 7:45/mi | easy run | 15 mi, last 11 mi at 8:00/mi | easy bike or ski 60-90 min | 2× | 3.5 |
 | 18 | 2027-04-19 | Build | 27 | bike or skate ski 45 min, or easy run | strides | rest | 20 min at 7:45/mi | easy run | 13.5 mi easy | easy bike or ski 60-90 min | 2× | 3.5 |
-| 19 | 2027-04-26 | Race-specific | 34 | easy run or bike 45 min | 6 × 0.6 mi at 7:20/mi | rest | 3 × 15 min at 7:45/mi | easy run | 20 mi, last 8.5 mi at 8:00/mi | easy bike 45-60 min or rest | 2× | 2 |
-| 20 | 2027-05-03 | Race-specific | 34 | easy run or bike 45 min | easy | rest | easy | easy run | HALF MARATHON CHECK | easy bike 45-60 min or rest | 2× | 2 |
-| 21 | 2027-05-10 | Race-specific | 35 | easy run or bike 45 min | 5 × 1.0 mi at 7:20/mi | rest | 2 × 20 min at 7:40/mi | easy run | 20 mi, last 10 mi at 8:00/mi | easy bike 45-60 min or rest | 2× | 2 |
-| 22 | 2027-05-17 | Race-specific | 33 | easy run or bike 45 min | 4 × 1.0 mi at 7:20/mi | rest | 2 × 20 min at 7:40/mi | easy run | 15.5 mi, last 7.5 mi at 8:00/mi | easy bike 45-60 min or rest | 2× | 2 |
-| 23 | 2027-05-24 | Taper | 26 | easy run | 4 × 0.6 mi at 7:20/mi | rest | 20 min at 7:40/mi | easy run | 8.5 mi with 5 mi at 8:00/mi | easy bike 30-45 min | 1× | 1 |
+| 19 | 2027-04-26 | Race-specific | 34 | easy run 2.5 mi, or bike 45 min | 6 × 0.6 mi at 7:20/mi | rest | 3 × 15 min at 7:45/mi | easy run | 20 mi, last 8.5 mi at 8:00/mi | easy bike 45-60 min or rest | 2× | 2 |
+| 20 | 2027-05-03 | Race-specific | 34 | easy run 4 mi, or bike 45 min | easy | rest | easy | easy run | HALF MARATHON CHECK | easy bike 45-60 min or rest | 2× | 2 |
+| 21 | 2027-05-10 | Race-specific | 35 | easy run 3 mi, or bike 45 min | 5 × 1.0 mi at 7:20/mi | rest | 2 × 20 min at 7:40/mi | easy run | 20 mi, last 10 mi at 8:00/mi | easy bike 45-60 min or rest | 2× | 2 |
+| 22 | 2027-05-17 | Race-specific | 33 | easy run 3.5 mi, or bike 45 min | 4 × 1.0 mi at 7:20/mi | rest | 2 × 20 min at 7:40/mi | easy run | 15.5 mi, last 7.5 mi at 8:00/mi | easy bike 45-60 min or rest | 2× | 2 |
+| 23 | 2027-05-24 | Taper | 26 | easy run 2.5 mi, or bike 45 min | 4 × 0.6 mi at 7:20/mi | rest | 20 min at 7:40/mi | easy run | 8.5 mi with 5 mi at 8:00/mi | easy bike 30-45 min | 1× | 1 |
 | 24 | 2027-05-31 | Taper | 14 | easy run | 3 × 1.0 mi at 8:00/mi | rest | 3.5 mi easy + strides | easy run | RACE | rest | 0× | 1 |
 
 ## Every week

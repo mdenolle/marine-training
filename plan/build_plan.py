@@ -174,10 +174,24 @@ weeks = []
 for w in range(1, n_weeks + 1):
     tue, thu, sat = sessions(w)
     mon, wed, sun, strength, xh = cross(w)
+    # Split the week's running miles over the run days. Saturday is the long run (or the race /
+    # half-marathon check); Monday is a run only from week 19 on.
+    wk_mi = km[w] / MI
+    sat_mi = 26.2 if w == 24 else 13.1 if w == 20 else long_run(w) / MI
+    rest = max(0.0, wk_mi - sat_mi)
+    split = {"tue": .38, "thu": .34, "fri": .28} if w < 19 else {"mon": .2, "tue": .3, "thu": .28, "fri": .22}
+    if w == 1: split, rest = {}, 0.0
+    if w == 24: split = {"tue": .4, "thu": .35, "fri": .25}
+    day_mi = {d: round(rest * f * 2) / 2 for d, f in split.items()}
+    if w == 24: day_mi = {"mon": 3.0, "tue": 5.0, "thu": 4.0, "fri": 2.0}      # race week: short and sharp
+    if w == 20:   # half-marathon check week: Tue and Thu are easy
+        tue = thu = "easy"
+    if w >= 19 and w != 24 and "mon" in day_mi:
+        mon = f"easy run {day_mi['mon']:g} mi, or bike 45 min"
     weeks.append({"w": w, "start": str((start + pd.Timedelta(weeks=w - 1)).date()), "phase": phase(w),
                   "km": km[w], "mi": round(km[w] / MI), "long": long_run(w), "long_mi": round(long_run(w) / MI, 1),
                   "mon": mon, "tue": miles(tue), "wed": wed, "thu": miles(thu), "sat": miles(sat), "sun": sun,
-                  "strength": strength, "cross_h": xh, "pil": pil_phase(w),
+                  "strength": strength, "cross_h": xh, "pil": pil_phase(w), "day_mi": day_mi, "sat_mi": round(sat_mi, 1),
                   "note": C["fixed_weeks"].get(str(w), {}).get("note", "")})
 
 final12 = sum(km[w] for w in range(13, 25)) / 12

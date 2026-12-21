@@ -47,6 +47,14 @@ th{font-weight:600;color:var(--soft);font-size:14px}
 .sc .ax{stroke:var(--line)}
 .sc text{fill:var(--soft);font:12px Inter,sans-serif}
 .coach{font-family:ui-monospace,Menlo,monospace;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;white-space:pre}
+.secnav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px)}
+.secnav .wrap{display:flex;gap:6px 16px;flex-wrap:wrap;font:600 14px Inter,sans-serif}
+.secnav a{text-decoration:none;white-space:nowrap}
+.secnav .sep{flex:1}
+section[id],h3[id]{scroll-margin-top:56px}
+.ic{margin-right:4px}
+.mi{font-weight:600;white-space:nowrap}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin:6px 0 10px}
 </style>
 </head>
 <body>
@@ -58,6 +66,7 @@ th{font-weight:600;color:var(--soft);font-size:14px}
   <p class="lead">Goal race: Light at the End of the Tunnel, Snoqualmie Pass, Sunday 6 June 2027. The plan below is computed from my own data, and adjusted each morning from last night's sleep and resting heart rate.</p>
  </div>
 </header>
+<nav class="secnav"><div class="wrap"><a href="#today-s">☀️ Today</a><a href="#week">📅 This week</a><a href="#predictors">📈 Predictors</a><a href="#coach">😴 Sleep coach</a><a href="#weeks-h">🗓️ Week by week</a><a href="#pilates-h">🧘 Pilates</a><a href="#plan">🧮 From the analysis</a><span class="sep"></span><a href="index.html">🏁 Races</a><a href="analysis.html">📊 Analysis</a><a href="map.html">🗺️ Map</a></div></nav>
 
 <section class="band">
  <div class="wrap">
@@ -70,14 +79,16 @@ th{font-weight:600;color:var(--soft);font-size:14px}
  </div>
 </section>
 
-<section class="band alt">
+<section id="today-s" class="band alt">
  <div class="wrap">
   <h2>Today</h2>
   <div class="today" id="today"></div>
+  <h3 id="week" style="margin:22px 0 6px">This week</h3>
+  <div class="tablewrap"><table><tbody id="thisweek"></tbody></table></div>
  </div>
 </section>
 
-<section class="band">
+<section id="predictors" class="band">
  <div class="wrap">
   <h2>What predicts my running</h2>
   <p class="note" style="margin:-4px 0 16px">The strongest links found in 18 months of Garmin data. Each dot is a run or a night; the orange line is the straight-line fit. Full time series are on the <a href="analysis.html">analysis page</a>.</p>
@@ -85,7 +96,7 @@ th{font-weight:600;color:var(--soft);font-size:14px}
  </div>
 </section>
 
-<section class="band alt">
+<section id="coach" class="band alt">
  <div class="wrap">
   <h2>The sleep coach</h2>
   <p class="note" style="margin:-4px 0 12px">Built on the two sleep links above. It answers in both directions; run it with <code>plan/coach.py</code>. Accuracy is about ±8 bpm, so read it as a guide.</p>
@@ -101,7 +112,7 @@ Hilly, 100 ft/mile:   about 10:05/mi
  </div>
 </section>
 
-<section class="band">
+<section id="plan" class="band">
  <div class="wrap">
   <h2>The plan, built from the analysis</h2>
   <p class="note" style="margin:-4px 0 14px">The script <code>plan/build_plan.py</code> reads the analysis first, takes the numbers below from it, then lays out the weeks. Cross-training carries part of the aerobic load, so running grows less than it would alone.</p>
@@ -110,14 +121,15 @@ Hilly, 100 ft/mile:   about 10:05/mi
    <thead><tr><th>Input</th><th>Value</th><th>From</th><th>Used for</th></tr></thead>
    <tbody id="derived"></tbody>
   </table></div>
-  <h3 style="margin:22px 0 6px">Week by week</h3>
+  <h3 id="weeks-h" style="margin:22px 0 6px">Week by week</h3>
+  <p class="legend"><span>🏃‍♀️ run</span><span>🎿 cross-country or skate ski</span><span>⛷️ downhill</span><span>🏔️ uphill (skinning)</span><span>🚲 bike</span><span>🧘 pilates</span><span>😴 rest</span></p>
   <p class="note" id="planhead"></p>
   <div class="tablewrap"><table>
-   <thead><tr><th>Wk</th><th>Starts</th><th>Run mi</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Sat</th><th>Sun</th><th>Strength</th><th>Cross h</th></tr></thead>
+   <thead><tr><th>Wk</th><th>Starts</th><th>Run mi</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th><th>Strength</th><th>Cross h</th></tr></thead>
    <tbody id="weeks"></tbody>
   </table></div>
-  <p class="note" style="margin-top:12px">Friday is an easy run every week. The bike commute (~10 mi a day) is on top and not counted in the hours.</p>
-  <h3 style="margin:22px 0 6px">Pilates by day: Eleni Fit, 15–25 lb dumbbells and bands</h3>
+  <p class="note" style="margin-top:12px">The bike commute (~10 mi a day) is on top and not counted in the hours.</p>
+  <h3 id="pilates-h" style="margin:22px 0 6px">🧘 Pilates by day: Eleni Fit, 15–25 lb dumbbells and bands</h3>
   <p class="note">Daily, 20–30 min, picked by video type. These sessions are the strength work (the "Strength" column counts the heavy ones). Heavy legs go after the hard run on the same day; never the day before the long run; jumping barre or HIIT only in the base phase.</p>
   <div class="tablewrap"><table>
    <thead><tr><th>Day</th><th>Base (wk 1–10)</th><th>Build (11–18)</th><th>Race-specific (19–22)</th><th>Taper (23–24)</th></tr></thead>
@@ -131,6 +143,14 @@ Hilly, 100 ft/mile:   about 10:05/mi
 <script src="analysis/headlines.js"></script>
 <script>
 const e=t=>String(t).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const ICON=t=>{t=String(t).toLowerCase();const o=[];
+ if(/xc|cross-country|skate|nordic/.test(t))o.push("🎿");if(/downhill/.test(t))o.push("⛷️");if(/uphill|skin/.test(t))o.push("🏔️");
+ if(/^ski|ski[,:]| ski$|skiing/.test(t)&&!o.length)o.push("⛷️");
+ if(/bike/.test(t))o.push("🚲");if(/pilates/.test(t))o.push("🧘");if(/^rest|or rest$/.test(t)&&!o.length)o.push("😴");
+const tt=t.replace(/\(replaces the easy run\)/,"");const ski=o.some(x=>"🎿⛷️🏔️🚲".includes(x));
+ if((ski?/\brun\b/:/\brun\b|stride|hill|×|min at|race|half|check|easy|\d mi/).test(tt)&&!/^rest/.test(tt))o.unshift("🏃‍♀️");
+ return o.length?`<span class="ic">${[...new Set(o)].join("")}</span>`:""};
+const MI=(w,d)=>w.day_mi&&w.day_mi[d]?` <span class="mi">· ${w.day_mi[d]} mi</span>`:"";
 const fd=d=>new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
 { // Today
  const el=document.getElementById("today");
@@ -162,8 +182,14 @@ const fd=d=>new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",m
  const P=PLAN_OUT;
  document.getElementById("derived").innerHTML=P.derived.map(r=>`<tr>${r.map(c=>`<td>${e(c)}</td>`).join("")}</tr>`).join("");
  document.getElementById("planhead").textContent=`Peak ${P.peak_mi} mi of running, the final 12 weeks averaging ${P.final12_mi} mi against my usual ${P.base_mi} mi. Easy runs under ${P.easy_hr} bpm. Marathon pace ${P.mp}.`;
+ {const now=new Date(),ti=new Date(now.getTime()-now.getTimezoneOffset()*6e4).toISOString().slice(0,10),DAY=864e5;
+  const wk=Math.floor((Date.parse(ti)-Date.parse(P.start))/DAY/7)+1,W=P.weeks.find(x=>x.w===wk)||P.weeks[0],ph=W.w<=10?"base":W.w<=18?"build":W.w<=22?"race":"taper";
+  const dn=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],ses={Mon:W.mon,Tue:W.tue,Wed:W.wed,Thu:W.thu,Fri:"easy run",Sat:W.sat,Sun:W.sun};
+  if(W.w===1)dn.forEach(d=>ses[d]=d==="Mon"?"travel to Tahoe":"Tahoe: downhill and uphill skiing, gym pilates");
+  document.getElementById("thisweek").innerHTML=dn.map((d,i)=>{const di=new Date(Date.parse(W.start)+i*DAY).toISOString().slice(0,10),m=d==="Sat"&&W.sat_mi&&W.w>1?` <span class="mi">· ${W.sat_mi} mi</span>`:MI(W,d.toLowerCase());
+   return `<tr${di===ti?' style="background:var(--lakebg);font-weight:600"':""}><td style="width:90px">${d} ${fd(di)}</td><td>${ICON(ses[d])}${e(ses[d])}${m}</td><td>${ICON("pilates")}${e(P.pilates[ph][d])}</td></tr>`}).join("");}
  document.getElementById("pil").innerHTML=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d=>`<tr><td><b>${d}</b></td>${["base","build","race","taper"].map(k=>`<td>${e(P.pilates[k][d])}</td>`).join("")}</tr>`).join("");
- document.getElementById("weeks").innerHTML=P.weeks.map(w=>`<tr${/RACE|CHECK/.test(w.sat)?' style="color:var(--red)"':""}><td>${w.w}</td><td>${fd(w.start)}</td><td><b>${w.mi}</b></td><td>${e(w.mon)}</td><td>${e(w.tue)}</td><td>${e(w.wed)}</td><td>${e(w.thu)}</td><td>${e(w.sat)}${w.note?`<br><span class="note">${e(w.note)}</span>`:""}</td><td>${e(w.sun)}</td><td>${w.strength}×</td><td>${w.cross_h}</td></tr>`).join("");
+ document.getElementById("weeks").innerHTML=P.weeks.map(w=>`<tr${/RACE|CHECK/.test(w.sat)?' style="color:var(--red)"':""}><td>${w.w}</td><td>${fd(w.start)}</td><td><b>${w.mi}</b></td><td>${ICON(w.mon)}${e(w.mon)}</td><td>${ICON(w.tue)}${e(w.tue)}${MI(w,"tue")}</td><td>${ICON(w.wed)}${e(w.wed)}</td><td>${ICON(w.thu)}${e(w.thu)}${MI(w,"thu")}</td><td>${w.w===1?"—":ICON("easy run")+"easy"+MI(w,"fri")}</td><td>${ICON(w.sat)}${e(w.sat)}${w.sat_mi&&!/\d+(\.\d)? mi/.test(w.sat.split(",")[0])?` <span class="mi">· ${w.sat_mi} mi</span>`:""}${w.note?`<br><span class="note">${e(w.note)}</span>`:""}</td><td>${ICON(w.sun)}${e(w.sun)}</td><td>${w.strength}×</td><td>${w.cross_h}</td></tr>`).join("");
 }
 </script>
 </body>
