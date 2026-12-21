@@ -153,6 +153,23 @@ def cross(w):
     if w <= 22: return ("easy run or bike 45 min", "rest", "easy bike 45-60 min or rest", 2, 2)
     return ("easy run", "rest", "rest" if w == 24 else "easy bike 30-45 min", 1 if w == 23 else 0, 1)
 
+# Daily pilates: Eleni Fit (YouTube), with 15-25 lb dumbbells and resistance bands.
+# Chosen by video type around the runs. Heavy legs go on hard-run days (after the run), so easy
+# days stay easy; never heavy legs the day before the long run; jumping barre-HIIT only in base.
+PILATES = {
+ "base":  {"Mon": "standing or full-body, light dumbbells", "Tue": "lower body and glutes, heavy (20-25 lb), after the run",
+           "Wed": "core with band: dead bugs, side planks, bridges", "Thu": "lower body or barre (jumps OK), after the run",
+           "Fri": "upper body and core, 15 lb", "Sat": "mobility or stretch flow after the long run", "Sun": "upper body and core, or rest if skiing all day"},
+ "build": {"Mon": "standing or full-body, light", "Tue": "lower body and glutes, heavy, after the run",
+           "Wed": "core with band", "Thu": "upper body and core (legs are working on Tue and Sat)",
+           "Fri": "core and hips, no heavy legs", "Sat": "mobility after the long run", "Sun": "lower body, moderate, or full-body"},
+ "race":  {"Mon": "mobility", "Tue": "lower body, moderate (15 lb), after the run", "Wed": "core with band",
+           "Thu": "upper body and core", "Fri": "short core and hips", "Sat": "mobility after the long run", "Sun": "full-body light"},
+ "taper": {"Mon": "mobility", "Tue": "core and upper body, light", "Wed": "core with band", "Thu": "mobility",
+           "Fri": "short core", "Sat": "mobility", "Sun": "mobility; race week: stretch only from Thursday"},
+}
+def pil_phase(w): return "base" if w <= 10 else "build" if w <= 18 else "race" if w <= 22 else "taper"
+
 weeks = []
 for w in range(1, n_weeks + 1):
     tue, thu, sat = sessions(w)
@@ -160,7 +177,7 @@ for w in range(1, n_weeks + 1):
     weeks.append({"w": w, "start": str((start + pd.Timedelta(weeks=w - 1)).date()), "phase": phase(w),
                   "km": km[w], "mi": round(km[w] / MI), "long": long_run(w), "long_mi": round(long_run(w) / MI, 1),
                   "mon": mon, "tue": miles(tue), "wed": wed, "thu": miles(thu), "sat": miles(sat), "sun": sun,
-                  "strength": strength, "cross_h": xh,
+                  "strength": strength, "cross_h": xh, "pil": pil_phase(w),
                   "note": C["fixed_weeks"].get(str(w), {}).get("note", "")})
 
 final12 = sum(km[w] for w in range(13, 25)) / 12
@@ -181,7 +198,7 @@ derived = [
 ]
 
 derived = [[miles(c).replace("30-25 mi", "19-25 mi").replace("5-15.5 mi", "3-15 mi") for c in r] for r in derived]
-out = {"race": C["race"], "start": C["start"], "derived": derived, "weeks": weeks,
+out = {"pilates": PILATES, "race": C["race"], "start": C["start"], "derived": derived, "weeks": weeks,
        "easy_hr": hr_now, "mp": pace(mp), "peak": peak, "base_km": round(base_km), "final12": round(final12), "base_mi": round(base_km / MI), "final12_mi": round(final12 / MI), "peak_mi": round(peak / MI)}
 open("plan/plan.js", "w").write("const PLAN_OUT=" + json.dumps(out, separators=(",", ":")) + ";\n")
 
@@ -197,9 +214,12 @@ md += [f"| {x['w']} | {x['start']} | {x['phase']} | {x['mi']} | {x['mon']} | {x[
 md += ["", "## Every week", "",
        f"- Easy runs (Mon, Fri, and the rest of Tue): under {hr_now} bpm, whatever the pace.",
        "- Cross-training replaces running volume, not quality: the Tue, Thu and Sat sessions stay. Skiing counts as aerobic time, not as a long run.",
-       "- Daily pilates; strength 2 to 3 times a week until March, then 2 (Tue and Fri), 1 light session in week 23, none in race week.",
+       "- Daily pilates: Eleni Fit on YouTube, 20-30 min, with 15-25 lb dumbbells and bands. These sessions are also the strength work. Pick the video type by day (table below).",
        "- After a night under 6 h, or resting heart rate 4+ bpm above normal: swap that day's hard session for an easy run. Keep the long run; move it a day if needed.",
        "- On race day, run the first half at " + pace(mp) + ", no faster. The watch loses GPS in the tunnel: pace by effort there.", ""]
+md += ["## Pilates by day (Eleni Fit video type)", "", "| Day | Base (wk 1-10) | Build (11-18) | Race-specific (19-22) | Taper (23-24) |", "|---|---|---|---|---|"]
+md += [f"| {d} | " + " | ".join(PILATES[k][d] for k in ["base", "build", "race", "taper"]) + " |" for d in ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]]
+md += ["", "Heavy leg sessions go after the hard run on the same day, so easy days stay easy. Never heavy legs the day before the long run. Jumping barre or HIIT videos only in the base phase. Before a poor-sleep day's session (see the daily check), swap to core or mobility.", ""]
 open("training-plan-spring-2027.md", "w").write("\n".join(md))
 
 print(f"base {base_km:.1f} km/wk, gaps {gap_weeks:.1f}, peak {peak}, final-12 avg {final12:.1f}, easy HR {hr_now} (was {hr_then})")

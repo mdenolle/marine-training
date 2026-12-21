@@ -116,7 +116,13 @@ Hilly, 100 ft/mile:   about 10:05/mi
    <thead><tr><th>Wk</th><th>Starts</th><th>Run mi</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Sat</th><th>Sun</th><th>Strength</th><th>Cross h</th></tr></thead>
    <tbody id="weeks"></tbody>
   </table></div>
-  <p class="note" style="margin-top:12px">Friday is an easy run every week. Pilates daily and the bike commute (~10 mi a day) are on top and not counted in the hours.</p>
+  <p class="note" style="margin-top:12px">Friday is an easy run every week. The bike commute (~10 mi a day) is on top and not counted in the hours.</p>
+  <h3 style="margin:22px 0 6px">Pilates by day: Eleni Fit, 15–25 lb dumbbells and bands</h3>
+  <p class="note">Daily, 20–30 min, picked by video type. These sessions are the strength work (the "Strength" column counts the heavy ones). Heavy legs go after the hard run on the same day; never the day before the long run; jumping barre or HIIT only in the base phase.</p>
+  <div class="tablewrap"><table>
+   <thead><tr><th>Day</th><th>Base (wk 1–10)</th><th>Build (11–18)</th><th>Race-specific (19–22)</th><th>Taper (23–24)</th></tr></thead>
+   <tbody id="pil"></tbody>
+  </table></div>
  </div>
 </section>
 
@@ -132,7 +138,7 @@ const fd=d=>new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",m
  else{const T=TODAY,n=T.night;
   el.className="today"+(T.action==="replace"||/poor/.test(T.status)?" warn":"");
   el.innerHTML=`<b>${e(T.today)}</b><p style="margin:6px 0 0">${e(T.reason)}${T.action==="replace"?` Planned was: ${e(T.planned)}.`:""}</p>
-  <p class="note" style="margin:6px 0 0">${fd(T.date)} · week ${T.week} · ${n?`sleep ${n.sleep_h} h, score ${n.score}`:"no sleep record"} · resting HR ${T.rhr??"—"}${T.rhr_normal?` (normal ${T.rhr_normal})`:""}</p>`;}
+  ${T.pilates?`<p style="margin:6px 0 0">Pilates (Eleni Fit): ${e(T.pilates)}</p>`:""}<p class="note" style="margin:6px 0 0">${fd(T.date)} · week ${T.week} · ${n?`sleep ${n.sleep_h} h, score ${n.score}`:"no sleep record"} · resting HR ${T.rhr??"—"}${T.rhr_normal?` (normal ${T.rhr_normal})`:""}</p>`;}
 }
 { // Scatters
  const W=520,H=300,L=52,R=14,Tp=14,B=42;
@@ -156,6 +162,7 @@ const fd=d=>new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",m
  const P=PLAN_OUT;
  document.getElementById("derived").innerHTML=P.derived.map(r=>`<tr>${r.map(c=>`<td>${e(c)}</td>`).join("")}</tr>`).join("");
  document.getElementById("planhead").textContent=`Peak ${P.peak_mi} mi of running, the final 12 weeks averaging ${P.final12_mi} mi against my usual ${P.base_mi} mi. Easy runs under ${P.easy_hr} bpm. Marathon pace ${P.mp}.`;
+ document.getElementById("pil").innerHTML=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d=>`<tr><td><b>${d}</b></td>${["base","build","race","taper"].map(k=>`<td>${e(P.pilates[k][d])}</td>`).join("")}</tr>`).join("");
  document.getElementById("weeks").innerHTML=P.weeks.map(w=>`<tr${/RACE|CHECK/.test(w.sat)?' style="color:var(--red)"':""}><td>${w.w}</td><td>${fd(w.start)}</td><td><b>${w.mi}</b></td><td>${e(w.mon)}</td><td>${e(w.tue)}</td><td>${e(w.wed)}</td><td>${e(w.thu)}</td><td>${e(w.sat)}${w.note?`<br><span class="note">${e(w.note)}</span>`:""}</td><td>${e(w.sun)}</td><td>${w.strength}×</td><td>${w.cross_h}</td></tr>`).join("");
 }
 </script>

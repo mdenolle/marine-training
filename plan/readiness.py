@@ -78,11 +78,15 @@ elif why:
 else:
     reason = "Recovered: train as planned."
 
-out = {"date": str(TODAY), "week": wk, "day": dow, "status": status, "planned": planned, "today": adjusted,
+ph = "base" if wk <= 10 else "build" if wk <= 18 else "race" if wk <= 22 else "taper"
+pilates = P["pilates"][ph][dow] if "pilates" in P else ""
+if why and pilates and ("lower" in pilates or "barre" in pilates or "full-body" in pilates):
+    pilates = "core with band or mobility (poor night: no heavy legs)"
+out = {"pilates": pilates, "date": str(TODAY), "week": wk, "day": dow, "status": status, "planned": planned, "today": adjusted,
        "reason": reason, "action": action,
        "night": None if n is None else {k: (None if pd.isna(n[k]) else float(n[k])) for k in ["sleep_h", "score", "deep_h", "rem_h", "hrv"] if k in n},
        "rhr": None if rhr is None else float(rhr), "rhr_normal": None if base is None else float(base)}
 open("plan/today.js", "w").write("const TODAY=" + json.dumps(out, separators=(",", ":")) + ";\n")
-row = pd.DataFrame([dict({k: v for k, v in out.items() if k != "night"}, **(out["night"] or {}))])
+row = pd.DataFrame([dict({k: v for k, v in out.items() if k not in ("night", "pilates")}, **(out["night"] or {}))])
 row.to_csv("data/readiness_log.csv", mode="a", header=not os.path.exists("data/readiness_log.csv"), index=False)
 print(json.dumps(out, indent=1))

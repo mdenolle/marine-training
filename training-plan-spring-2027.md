@@ -55,6 +55,20 @@ Run miles per week; cross-training hours exclude daily pilates and the bike comm
 
 - Easy runs (Mon, Fri, and the rest of Tue): under 152 bpm, whatever the pace.
 - Cross-training replaces running volume, not quality: the Tue, Thu and Sat sessions stay. Skiing counts as aerobic time, not as a long run.
-- Daily pilates; strength 2 to 3 times a week until March, then 2 (Tue and Fri), 1 light session in week 23, none in race week.
+- Daily pilates: Eleni Fit on YouTube, 20-30 min, with 15-25 lb dumbbells and bands. These sessions are also the strength work. Pick the video type by day (table below).
 - After a night under 6 h, or resting heart rate 4+ bpm above normal: swap that day's hard session for an easy run. Keep the long run; move it a day if needed.
 - On race day, run the first half at 8:00/mi, no faster. The watch loses GPS in the tunnel: pace by effort there.
+
+## Pilates by day (Eleni Fit video type)
+
+| Day | Base (wk 1-10) | Build (11-18) | Race-specific (19-22) | Taper (23-24) |
+|---|---|---|---|---|
+| Mon | standing or full-body, light dumbbells | standing or full-body, light | mobility | mobility |
+| Tue | lower body and glutes, heavy (20-25 lb), after the run | lower body and glutes, heavy, after the run | lower body, moderate (15 lb), after the run | core and upper body, light |
+| Wed | core with band: dead bugs, side planks, bridges | core with band | core with band | core with band |
+| Thu | lower body or barre (jumps OK), after the run | upper body and core (legs are working on Tue and Sat) | upper body and core | mobility |
+| Fri | upper body and core, 15 lb | core and hips, no heavy legs | short core and hips | short core |
+| Sat | mobility or stretch flow after the long run | mobility after the long run | mobility after the long run | mobility |
+| Sun | upper body and core, or rest if skiing all day | lower body, moderate, or full-body | full-body light | mobility; race week: stretch only from Thursday |
+
+Heavy leg sessions go after the hard run on the same day, so easy days stay easy. Never heavy legs the day before the long run. Jumping barre or HIIT videos only in the base phase. Before a poor-sleep day's session (see the daily check), swap to core or mobility.
