@@ -13,7 +13,7 @@ Outputs
   training-plan-spring-2027.md     the written plan
 Run:  ~/anaconda3/bin/python plan/build_plan.py
 """
-import json
+import json, re
 import pandas as pd
 
 C = json.load(open("plan/constraints.json"))
@@ -26,8 +26,16 @@ def secs(t):
     return p[0] * 3600 + p[1] * 60 + p[2] if len(p) == 3 else p[0] * 60 + p[1]
 
 
-def pace(sec_per_km):
-    return f"{int(sec_per_km // 60)}:{int(round(sec_per_km % 60)):02d}"
+MI = 1.609344
+def pace(sec_per_km):                      # shown as min/mile, rounded to 5 s
+    t = round(sec_per_km * MI / 5) * 5
+    return f"{int(t // 60)}:{int(t % 60):02d}/mi"
+
+def miles(text):                           # every "<n> km" in a string -> miles
+    def f(m):
+        v = float(m.group(1)) / MI
+        return (f"{v:.1f}" if v < 3 else f"{round(v * 2) / 2:g}") + " mi"
+    return re.sub(r"(\d+(?:\.\d+)?) km", f, text)
 
 
 # ---------------- 1. What the analysis says ----------------
@@ -44,7 +52,7 @@ M = S["monthly"]                                                             # [
 recent, year_ago = M[-3:], [m for m in M if "2025-09" <= m[0] <= "2025-11"]
 hr_now = round(sum(m[3] for m in recent) / 3)
 hr_then = round(sum(m[3] for m in year_ago) / len(year_ago))
-easy_pace_now = sum(m[2] for m in recent) / 3 * 60                           # s/km
+easy_pace_now = sum(m[2] for m in recent) / 3 * 60                           # s
 economy_gain = sum(m[1] for m in recent) / 3 / (sum(m[1] for m in year_ago) / len(year_ago)) - 1
 
 H = S["halves"]
@@ -65,7 +73,7 @@ int_goal = mp * tenk_now / (pred_mar / 42.195)
 half_gate = goal_s * secs(P["half"]) / pred_mar
 
 # ---------------- 2. Volume: derived from the blocks ----------------
-GROWTH = 1.5          # final-12-week average vs history; the survey's chosen step
+GROWTH = 1.35         # final-12-week average vs history; lower because skiing, bike and strength carry part of the aerobic load
 target_avg = base_km * GROWTH
 peak = round(target_avg * 1.14)
 n_weeks = 24
@@ -135,32 +143,46 @@ def sessions(w):
     thr = ["3 × 10 min", "2 × 15 min", "3 × 12 min", "", "3 × 12 min", "2 × 20 min", "3 × 15 min", "", "3 × 15 min", "", "2 × 20 min", "2 × 20 min"][w - 11]
     return (f"{reps} at {i}", f"{thr} at {t}", f"{L} km, last {mpkm} km at {m}")
 
+# Cross-training: skiing in winter, bike and skate later; strength and pilates throughout.
+# Hours exclude daily pilates (~3 h/week) and the bike commute (~10 mi/day), which never change.
+def cross(w):
+    if w == 1:  return ("Tahoe: downhill and uphill skiing most days, gym pilates", "—", "ski", 3, 10)
+    if w <= 12: return ("XC ski, skate or bike 45-60 min (replaces the easy run)", "rest or easy XC ski",
+                        "ski: XC or skate ~13 mi 2-3 Sundays a month, downhill or uphill the others", 3, 5)
+    if w <= 18: return ("bike or skate ski 45 min, or easy run", "rest", "easy bike or ski 60-90 min", 2, 3.5)
+    if w <= 22: return ("easy run or bike 45 min", "rest", "easy bike 45-60 min or rest", 2, 2)
+    return ("easy run", "rest", "rest" if w == 24 else "easy bike 30-45 min", 1 if w == 23 else 0, 1)
+
 weeks = []
 for w in range(1, n_weeks + 1):
     tue, thu, sat = sessions(w)
+    mon, wed, sun, strength, xh = cross(w)
     weeks.append({"w": w, "start": str((start + pd.Timedelta(weeks=w - 1)).date()), "phase": phase(w),
-                  "km": km[w], "long": long_run(w), "tue": tue, "thu": thu, "sat": sat,
+                  "km": km[w], "mi": round(km[w] / MI), "long": long_run(w), "long_mi": round(long_run(w) / MI, 1),
+                  "mon": mon, "tue": miles(tue), "wed": wed, "thu": miles(thu), "sat": miles(sat), "sun": sun,
+                  "strength": strength, "cross_h": xh,
                   "note": C["fixed_weeks"].get(str(w), {}).get("note", "")})
 
 final12 = sum(km[w] for w in range(13, 25)) / 12
 
 derived = [
-    ["Usual weekly km before a marathon", f"{base_km:.0f} km", "average of the 12 weeks before each of my 4 marathons", "starting volume and the base for growth"],
-    ["Weeks under 25 km per block", f"{gap_weeks:.1f}", "same 4 blocks", "no week under 25 km after Tahoe"],
-    ["Peak week", f"{peak} km", f"{GROWTH} × usual volume, final 12 weeks average {final12:.0f} km", "volume target"],
-    ["Longest training runs", f"{LONG_MAX} km, {sum(n30)/len(n30):.1f} per block", "runs of 30-40 km in the 12 weeks before each marathon", f"{len(LONGEST_WEEKS)} runs of {LONG_MAX} km (weeks {sorted(LONGEST_WEEKS)}), one more than usual"],
-    ["Easy heart rate now", f"{hr_now} bpm (was {hr_then})", f"monthly medians, road runs 5-25 km, at about {pace(easy_pace_now)}/km", f"easy-run cap {hr_now} bpm, set by heart rate not pace"],
+    ["Usual weekly mileage before a marathon", f"{base_km / MI:.0f} mi", "average of the 12 weeks before each of my 4 marathons", "starting volume and the base for growth"],
+    ["Weeks under 15 mi per block", f"{gap_weeks:.1f}", "same 4 blocks", "no week under 15 mi after Tahoe"],
+    ["Peak week", f"{peak / MI:.0f} mi", f"{GROWTH} × usual volume, final 12 weeks average {final12 / MI:.0f} mi", "volume target"],
+    ["Longest training runs", f"{LONG_MAX / MI:.0f} mi, {sum(n30)/len(n30):.1f} per block", "runs of 30-40 km in the 12 weeks before each marathon", f"{len(LONGEST_WEEKS)} runs of {LONG_MAX} km (weeks {sorted(LONGEST_WEEKS)}), one more than usual"],
+    ["Easy heart rate now", f"{hr_now} bpm (was {hr_then})", f"monthly medians, road runs 5-25 km, at about {pace(easy_pace_now)}", f"easy-run cap {hr_now} bpm, set by heart rate not pace"],
     ["Running economy", f"+{economy_gain*100:.0f}% per heartbeat", "last 3 months vs Sep-Nov 2025", "more easy volume is what has worked"],
-    ["Most even marathon", f"{fade_best}% slowdown ({best['race']}, {best['time']})", "watch mile laps, 4 races", f"first half at {pace(mp)}/km, no faster"],
+    ["Most even marathon", f"{fade_best}% slowdown ({best['race']}, {best['time']})", "watch mile laps, 4 races", f"first half at {pace(mp)}, no faster"],
     ["Sleep → resting HR", f"{sleep_beta:+.2f} (load {load_beta:+.2f})", "standardized regression, 52 nights", "after a night under 6 h or resting HR +4 bpm: hard day becomes easy"],
     ["Garmin marathon prediction", P["marathon"], "Garmin, 20 Dec 2026", f"goal is {gap_to_goal//60:.0f} min {gap_to_goal%60:.0f} s faster"],
-    ["Threshold pace", f"{pace(half_now)} → {pace(thr_goal)}/km", "predicted half pace now → same ratio at goal fitness", "Thursday sessions"],
-    ["Interval pace", f"{pace(tenk_now)} → {pace(int_goal)}/km", "predicted 10K pace now → goal fitness", "Tuesday sessions"],
+    ["Threshold pace", f"{pace(half_now)} → {pace(thr_goal)}", "predicted half pace now → same ratio at goal fitness", "Thursday sessions"],
+    ["Interval pace", f"{pace(tenk_now)} → {pace(int_goal)}", "predicted 10K pace now → goal fitness", "Tuesday sessions"],
     ["Half marathon gate", f"{int(half_gate//3600)}:{int(half_gate%3600//60):02d}:{int(half_gate%60):02d}", "goal × (predicted half / predicted marathon)", "early-May half at or under this → race for 3:30"],
 ]
 
+derived = [[miles(c).replace("30-25 mi", "19-25 mi").replace("5-15.5 mi", "3-15 mi") for c in r] for r in derived]
 out = {"race": C["race"], "start": C["start"], "derived": derived, "weeks": weeks,
-       "easy_hr": hr_now, "mp": pace(mp), "peak": peak, "base_km": round(base_km), "final12": round(final12)}
+       "easy_hr": hr_now, "mp": pace(mp), "peak": peak, "base_km": round(base_km), "final12": round(final12), "base_mi": round(base_km / MI), "final12_mi": round(final12 / MI), "peak_mi": round(peak / MI)}
 open("plan/plan.js", "w").write("const PLAN_OUT=" + json.dumps(out, separators=(",", ":")) + ";\n")
 
 # ---------------- 4. Written plan ----------------
@@ -169,17 +191,18 @@ md = [f"# Spring 2027 plan: {C['race']['name']}, {C['race']['goal'][:4]}", "",
       f"Generated by `plan/build_plan.py` from the analysis (`analysis/build_daily.py`). Edit `plan/constraints.json` and rerun; don't edit this file by hand.", "",
       "## What the analysis gives the plan", "", "| Input | Value | From | Used for |", "|---|---|---|---|"]
 md += [f"| {a} | {b} | {c} | {d} |" for a, b, c, d in derived]
-md += ["", "## Weeks", "", "| Week | Starts | Phase | Run km | Tuesday | Thursday | Saturday |", "|---|---|---|---|---|---|---|"]
-md += [f"| {x['w']} | {x['start']} | {x['phase']} | {x['km']} | {x['tue']} | {x['thu']} | {x['sat']}{' (' + x['note'] + ')' if x['note'] else ''} |" for x in weeks]
+md += ["", "## Weeks", "", "Run miles per week; cross-training hours exclude daily pilates and the bike commute.", "",
+       "| Week | Starts | Phase | Run mi | Mon | Tue | Wed | Thu | Fri | Sat | Sun | Strength | Cross h |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+md += [f"| {x['w']} | {x['start']} | {x['phase']} | {x['mi']} | {x['mon']} | {x['tue']} | {x['wed']} | {x['thu']} | {'—' if x['w'] == 1 else 'easy run'} | {x['sat']}{' (' + x['note'] + ')' if x['note'] else ''} | {x['sun']} | {x['strength']}× | {x['cross_h']} |" for x in weeks]
 md += ["", "## Every week", "",
        f"- Easy runs (Mon, Fri, and the rest of Tue): under {hr_now} bpm, whatever the pace.",
-       "- Sunday: ski in winter; easy run or rest from April.",
+       "- Cross-training replaces running volume, not quality: the Tue, Thu and Sat sessions stay. Skiing counts as aerobic time, not as a long run.",
        "- Daily pilates; strength 2 to 3 times a week until March, then 2 (Tue and Fri), 1 light session in week 23, none in race week.",
        "- After a night under 6 h, or resting heart rate 4+ bpm above normal: swap that day's hard session for an easy run. Keep the long run; move it a day if needed.",
-       "- On race day, run the first half at " + pace(mp) + "/km, no faster. The watch loses GPS in the tunnel: pace by effort there.", ""]
+       "- On race day, run the first half at " + pace(mp) + ", no faster. The watch loses GPS in the tunnel: pace by effort there.", ""]
 open("training-plan-spring-2027.md", "w").write("\n".join(md))
 
 print(f"base {base_km:.1f} km/wk, gaps {gap_weeks:.1f}, peak {peak}, final-12 avg {final12:.1f}, easy HR {hr_now} (was {hr_then})")
-print("km:", [km[w] for w in range(1, 25)])
+print("mi:", [round(km[w] / MI) for w in range(1, 25)])
 print("long:", [long_run(w) for w in range(1, 25)])
 for d in derived: print(" ", d[0], "=", d[1])

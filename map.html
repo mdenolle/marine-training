@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1b22);--ink:light-dark(#10202a,#eef4f6);--soft:light-dark(#4b5d66,#a9bcc4);--lake:light-dark(#1f6f86,#4fb3cc);--line:light-dark(#d5e2e7,#25414d);--card:light-dark(#ffffff,#10252e)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1b22);--ink:light-dark(#10202a,#eef4f6);--soft:light-dark(#4b5d66,#a9bcc4);--lake:light-dark(#2b8aa3,#4fb3cc);--line:light-dark(#d5e2e7,#25414d);--card:light-dark(#ffffff,#10252e)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
 h1{font:800 clamp(36px,6vw,56px)/1.05 "Barlow Condensed",Inter,sans-serif;margin:0}
@@ -36,18 +36,21 @@ header.band{background:var(--lake);color:#fff}header a{color:#fff}
  <div class="bar" id="kd"></div>
  <div class="bar" id="pl"></div>
  <div id="map"></div>
- <p class="key"><span><i style="background:#e5392b"></i>Marathon</span><span><i style="background:#e07a1f"></i>Long run (19 km or more)</span><span><i style="background:#1f6f86"></i>Other runs</span><span><b style="color:#7b1fa2">⛷</b> Downhill</span><span><b style="color:#2e7d32">⛰</b> Uphill (skinning)</span><span><b style="color:#0277bd">⇋</b> Cross-country and skate</span></p>
- <p class="note">For privacy, every point within 500 m of any run's start or finish is removed, so home and other start points don't show. Short loops near home disappear completely. Ski days are one point per day at the ski area. Treadmill runs have no GPS and aren't on the map. Routes are simplified to a point about every 40 m.</p>
+ <p class="key"><span><i style="background:#e5392b"></i>Marathon</span><span><i style="background:#f59a45"></i>Long run (12 miles or more)</span><span><i style="background:#2b8aa3"></i>Other runs</span><span><b style="color:#7b1fa2">⛷</b> Downhill</span><span><b style="color:#2e7d32">⛰</b> Uphill (skinning)</span><span><b style="color:#0277bd">⇋</b> Cross-country and skate</span></p>
+ <p class="note">For privacy, the area around home is dimmed and routes are removed inside it; everything else is shown as recorded. Ski days are one point per day at the ski area. Treadmill runs have no GPS and aren't on the map. Routes are simplified to a point about every 40 m.</p>
 </div></section>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="analysis/routes.js"></script>
 <script src="analysis/ski.js"></script>
 <script>
-const COL={race:"#e5392b",long:"#e07a1f",run:"#1f6f86"},W={race:4.5,long:3.2,run:2.6},OP={race:.95,long:.75,run:.6};
+// Home privacy: points near home are removed from the data; this circle dims the area.
+const dimLayer=()=>L.circle(DIM.c,{radius:DIM.r,stroke:false,fillColor:"#5b6b73",fillOpacity:.55,interactive:false});
+const COL={race:"#e5392b",long:"#f59a45",run:"#2b8aa3"},W={race:4.5,long:3.2,run:2.6},OP={race:.95,long:.75,run:.6};
 const SK={downhill:["⛷","#7b1fa2","Downhill"],uphill:["⛰","#2e7d32","Uphill"],xc:["⇋","#0277bd","Cross-country / skate"]};
 const map=L.map("map",{preferCanvas:true,worldCopyJump:true});
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,className:"tiles",attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
 const lines=L.layerGroup().addTo(map),dots=L.layerGroup().addTo(map),ski=L.layerGroup().addTo(map);
+dimLayer().addTo(map);
 let year="all",kinds=new Set(["race","long","run","ski"]);
 const flat=r=>r.c.flat();
 const places={};ROUTES.forEach(r=>{const k=r.pl[0];(places[k]=places[k]||{name:k,country:r.pl[1],runs:[],km:0}).runs.push(r);places[k].km+=r.km});
@@ -66,14 +69,14 @@ document.getElementById("pl").onclick=e=>{const p=e.target.dataset.p;if(!p)retur
 const fmt=d=>new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
 function draw(){lines.clearLayers();dots.clearLayers();ski.clearLayers();
  const sel=ROUTES.filter(r=>(year==="all"||r.d.startsWith(year))&&kinds.has(r.k));
- ["run","long","race"].forEach(k=>sel.filter(r=>r.k===k).forEach(r=>L.polyline(r.c,{color:COL[k],weight:W[k],opacity:OP[k],kind:k}).bindPopup(`<b>${r.name||(k==="long"?"Long run":"Run")}</b><br>${r.pl[0]}<br>${fmt(r.d)} · ${r.km} km`).addTo(lines)));
+ ["run","long","race"].forEach(k=>sel.filter(r=>r.k===k).forEach(r=>L.polyline(r.c,{color:COL[k],weight:W[k],opacity:OP[k],kind:k}).bindPopup(`<b>${r.name||(k==="long"?"Long run":"Run")}</b><br>${r.pl[0]}<br>${fmt(r.d)} · ${(r.km/1.609344).toFixed(1)} mi`).addTo(lines)));
  PL.forEach(p=>{const n=p.runs.filter(r=>sel.includes(r)).length;if(!n)return;
   L.circleMarker(p.c,{radius:5+Math.sqrt(n)*2.2,color:"#fff",weight:1.5,fillColor:"#e5392b",fillOpacity:.85}).bindTooltip(`${p.name}, ${p.country}: ${n} run${n>1?"s":""}`).on("click",()=>map.fitBounds(p.b,{padding:[20,20],maxZoom:14})).addTo(dots)});
  const sk=kinds.has("ski")?SKI.filter(x=>year==="all"||x.d.startsWith(year)):[];
  sk.forEach((x,i)=>{const [g,c,t]=SK[x.t];const off=[x.p[0]+0.0015*Math.sin(i*2.4),x.p[1]+0.002*Math.cos(i*2.4)];
-  L.marker(off,{icon:L.divIcon({className:"",html:`<div style="background:${c};color:#fff;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:15px;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3)">${g}</div>`,iconSize:[26,26]})}).bindPopup(`<b>${x.name}</b><br>${t} · ${x.area}<br>${fmt(x.d)} · ${x.km} km`).addTo(ski)});
+  L.marker(off,{icon:L.divIcon({className:"",html:`<div style="background:${c};color:#fff;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:15px;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3)">${g}</div>`,iconSize:[26,26]})}).bindPopup(`<b>${x.name}</b><br>${t} · ${x.area}<br>${fmt(x.d)} · ${(x.km/1.609344).toFixed(1)} mi`).addTo(ski)});
  if(map.getZoom()<9)lines.eachLayer(l=>l.setStyle({opacity:0}));else map.removeLayer(dots);
- document.getElementById("count").textContent=`${sel.length} runs, ${Math.round(sel.reduce((t,r)=>t+r.km,0)).toLocaleString()} km${sk.length?`, ${sk.length} ski days`:""}`}
+ document.getElementById("count").textContent=`${sel.length} runs, ${Math.round(sel.reduce((t,r)=>t+r.km,0)/1.609344).toLocaleString()} mi${sk.length?`, ${sk.length} ski days`:""}`}
 map.on("zoomend",()=>{const show=map.getZoom()>=9;lines.eachLayer(l=>l.setStyle({opacity:show?OP[l.options.kind]:0}));show?map.removeLayer(dots):map.addLayer(dots)});
 map.fitBounds(L.latLngBounds(PL.map(q=>q.c)),{padding:[30,30]});
 draw();

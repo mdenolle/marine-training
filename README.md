@@ -125,7 +125,7 @@ You need at least one past marathon with a 12-week build in the run file; with n
 ## 7. Privacy before you publish
 
 - Only `analysis/*.js`, `plan/plan.js` and the HTML pages are published; raw files stay in `data/`.
-- The map removes every point within 500 m of each run's own start and finish. Places where 3 or more runs start or finish (home, work) are removed from every route (`TRIM_M`, `MIN_SHARED` in `build_routes.py`). Raise `TRIM_M` if you live somewhere sparse; lower `MIN_SHARED` to 2 for stricter hiding.
+- The map hides only the area around home: points within `HOME_R` (300 m) of home are removed from the published routes, and the page dims a larger circle shifted off-centre so it doesn't mark the house. Set `GUESS` in `build_routes.py` near your own home; home is then taken from where your runs start and finish, so the address itself is never stored.
 - `analysis/daily.js` publishes your daily sleep, resting heart rate and HRV. Delete those columns in `build_daily.py` if you don't want them public.
 
 This is a personal planning tool, not medical or coaching advice.

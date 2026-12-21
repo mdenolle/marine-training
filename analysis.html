@@ -6,7 +6,7 @@
 <title>Training and recovery analysis</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1b22);--ink:light-dark(#10202a,#eef4f6);--soft:light-dark(#4b5d66,#a9bcc4);--lake:light-dark(#1f6f86,#4fb3cc);--lakebg:light-dark(#e4f1f5,#132c36);--red:#e5392b;--line:light-dark(#d5e2e7,#25414d);--card:light-dark(#ffffff,#10252e)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1b22);--ink:light-dark(#10202a,#eef4f6);--soft:light-dark(#4b5d66,#a9bcc4);--lake:light-dark(#2b8aa3,#6cc6dc);--lakebg:light-dark(#e4f1f5,#132c36);--red:#e5392b;--line:light-dark(#d5e2e7,#25414d);--card:light-dark(#ffffff,#10252e)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
 h1,h2{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:800;line-height:1.05;margin:0}
@@ -41,12 +41,12 @@ th{color:var(--soft);font-weight:600}
 <section class="band"><div class="wrap">
  <div class="bar" id="rng"></div>
  <div id="ts"><div id="tip"></div></div>
- <p class="note">Red dashed lines are marathons. Red shading marks days in my illness, injury and workload log. Sleep, resting heart rate and HRV only exist for nights I wore the watch (22 Sep to 27 Nov 2026 so far). Pace, heart rate and metres per heartbeat are for road runs of 5 to 25 km, races left out. Metres per heartbeat is distance divided by total heartbeats: higher means running costs my heart less. Load ratio compares the last 7 days of running with the average week of the last 28 days; above 1.5 means I ramped up fast.</p>
+ <p class="note">Red dashed lines are marathons. Red shading marks days in my illness, injury and workload log. Sleep, resting heart rate and HRV only exist for nights I wore the watch (22 Sep to 27 Nov 2026 so far). Pace, heart rate and metres per heartbeat are for road runs of 3 to 15 miles, races left out. Metres per heartbeat is distance divided by total heartbeats: higher means running costs my heart less. Load ratio compares the last 7 days of running with the average week of the last 28 days; above 1.5 means I ramped up fast.</p>
 </div></section>
 
 <section class="band" style="background:var(--lakebg)"><div class="wrap">
  <h2>How my running changed in 18 months</h2>
- <p class="note" style="max-width:85ch">Monthly medians for road runs of 5 to 25 km. At about the same pace, my heart rate dropped by about 12 beats a minute between autumn 2025 and autumn 2026. Each heartbeat now carries me about 3% further. Garmin's VO2max barely moved over the same time, and it doesn't track this change at all (r = <span id="evr"></span> month to month). That gain is running economy and aerobic base, not VO2max.</p>
+ <p class="note" style="max-width:85ch">Monthly medians for road runs of 3 to 15 miles. At about the same pace, my heart rate dropped by about 12 beats a minute between autumn 2025 and autumn 2026. Each heartbeat now carries me about 3% further. Garmin's VO2max barely moved over the same time, and it doesn't track this change at all (r = <span id="evr"></span> month to month). That gain is running economy and aerobic base, not VO2max.</p>
  <div id="mchart"></div>
  <table id="mtab"></table>
 </div></section>
@@ -74,19 +74,20 @@ th{color:var(--soft);font-weight:600}
 <script src="log.js"></script>
 <script src="analysis/daily.js"></script>
 <script>
-const S=DAILY.series,T0=Date.parse(DAILY.start+"T00:00:00Z"),N=S.run_km.length,DAY=864e5;
+const S=DAILY.series;{const MI=1.609344,cv=(k,f)=>{if(S[k])S[k]=S[k].map(v=>v==null?null:+(v*f).toFixed(3))};cv("run_km",1/MI);cv("run_km_7d",1/MI);cv("pace",MI);cv("m_per_beat",3.28084)}
+const T0=Date.parse(DAILY.start+"T00:00:00Z"),N=S.run_km.length,DAY=864e5;
 const dateOf=i=>new Date(T0+i*DAY).toISOString().slice(0,10);
 const RACES=["2025-11-30","2026-06-13","2026-10-04","2026-11-29"];
 const P=[
- {k:"run_km",lab:"Run km per day",kind:"bar",c:"#1f6f86",lo:0,hi:45,ticks:[0,20,40],u:" km"},
- {k:"run_km_7d",lab:"Run km, last 7 days",kind:"line",c:"#2a9d8f",lo:0,hi:90,ticks:[0,40,80],u:" km"},
+ {k:"run_km",lab:"Run miles per day",kind:"bar",c:"#2b8aa3",lo:0,hi:28,ticks:[0,10,20],u:" mi"},
+ {k:"run_km_7d",lab:"Run miles, last 7 days",kind:"line",c:"#4cbfb1",lo:0,hi:56,ticks:[0,25,50],u:" mi"},
  {k:"acwr",lab:"Load ratio (7 d / 28 d)",kind:"line",c:"#607d8b",lo:0,hi:2.5,ticks:[0,1,2],u:"",band:[0.8,1.5]},
- {k:"pace",lab:"Pace (min/km, lower is faster)",kind:"line",c:"#e07a1f",gap:10,lo:4.6,hi:6.6,ticks:[5,5.5,6,6.5],u:" min/km"},
+ {k:"pace",lab:"Pace (min/mile, lower is faster)",kind:"line",c:"#f59a45",gap:10,lo:7.4,hi:10.6,ticks:[8,9,10],u:" min/mi"},
  {k:"run_hr",lab:"Average heart rate on runs (bpm)",kind:"line",c:"#c2185b",gap:10,lo:130,hi:180,ticks:[140,160,180],u:" bpm"},
- {k:"m_per_beat",lab:"Metres per heartbeat",kind:"line",c:"#2e7d32",gap:10,lo:0.95,hi:1.4,ticks:[1,1.1,1.2,1.3],u:" m"},
+ {k:"m_per_beat",lab:"Feet per heartbeat",kind:"line",c:"#2e7d32",gap:10,lo:3.1,hi:4.6,ticks:[3.5,4,4.5],u:" ft"},
  {k:"sleep_h",lab:"Sleep (h)",kind:"line",c:"#3f51b5",gap:4,lo:3,hi:10,ticks:[4,6,8,10],u:" h"},
  {k:"rhr",lab:"Resting HR (bpm)",kind:"line",c:"#b5651d",gap:4,lo:47,hi:59,ticks:[48,52,56],u:" bpm"},
- {k:"hrv",lab:"HRV (ms)",kind:"line",c:"#00897b",gap:4,lo:18,hi:44,ticks:[20,30,40],u:" ms"},
+ {k:"hrv",lab:"HRV (ms)",kind:"line",c:"#26b3a3",gap:4,lo:18,hi:44,ticks:[20,30,40],u:" ms"},
  {k:"vo2max",lab:"VO2max",kind:"line",c:"#7b1fa2",lo:44,hi:51,ticks:[45,48,51],u:""}];
 const W=1000,L=46,R=12,PH=80,G=10,TOP=6,H=TOP+P.length*(PH+G)+22;
 let a=0,b=N-1;
@@ -148,17 +149,17 @@ document.getElementById("ols").innerHTML=`<tr><th>Outcome</th><th>R²</th><th>Sl
 // monthly economy
 document.getElementById("evr").textContent=st.econ_vs_vo2_r.toFixed(2);
 const M=st.monthly,fmt=p=>`${Math.floor(p)}:${String(Math.round(p%1*60)).padStart(2,"0")}`;
-document.getElementById("mtab").innerHTML=`<tr><th>Month</th><th>Runs</th><th>Pace (min/km)</th><th>Heart rate (bpm)</th><th>m per heartbeat</th><th>VO2max</th></tr>`+M.map(([m,e,p,h,v,k])=>`<tr><td>${m}</td><td>${k}</td><td>${fmt(p)}</td><td>${h}</td><td>${e.toFixed(2)}</td><td>${v}</td></tr>`).join("");
+document.getElementById("mtab").innerHTML=`<tr><th>Month</th><th>Runs</th><th>Pace (min/mile)</th><th>Heart rate (bpm)</th><th>Feet per heartbeat</th><th>VO2max</th></tr>`+M.map(([m,e,p,h,v,k])=>`<tr><td>${m}</td><td>${k}</td><td>${fmt(p*1.609344)}</td><td>${h}</td><td>${(e*3.28084).toFixed(2)}</td><td>${v}</td></tr>`).join("");
 {const W=1000,H=200,L=46,R=46,T=12,B=24,n=M.length,x=i=>L+(W-L-R)*i/(n-1),yh=v=>T+(H-T-B)*(170-v)/(170-145),ye=v=>T+(H-T-B)*(1.22-v)/(1.22-1.08);
  let s=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">`;
  [145,155,165].forEach(g=>s+=`<line x1="${L}" x2="${W-R}" y1="${yh(g)}" y2="${yh(g)}" stroke="var(--line)" stroke-dasharray="2 4"/><text x="${L-6}" y="${yh(g)+4}" text-anchor="end" style="font:12px Inter;fill:var(--red)">${g}</text>`);
- [1.1,1.15,1.2].forEach(g=>s+=`<text x="${W-R+6}" y="${ye(g)+4}" style="font:12px Inter;fill:var(--lake)">${g}</text>`);
+ [1.1,1.15,1.2].forEach(g=>s+=`<text x="${W-R+6}" y="${ye(g)+4}" style="font:12px Inter;fill:var(--lake)">${(g*3.28084).toFixed(2)}</text>`);
  s+=`<polyline fill="none" stroke="var(--red)" stroke-width="2" points="${M.map((m,i)=>x(i)+","+yh(m[3])).join(" ")}"/><polyline fill="none" stroke="var(--lake)" stroke-width="2" points="${M.map((m,i)=>x(i)+","+ye(m[1])).join(" ")}"/>`;
- M.forEach((m,i)=>{s+=`<circle cx="${x(i)}" cy="${yh(m[3])}" r="3.5" fill="var(--red)"><title>${m[0]}: ${m[3]} bpm</title></circle><circle cx="${x(i)}" cy="${ye(m[1])}" r="3.5" fill="var(--lake)"><title>${m[0]}: ${m[1]} m per beat</title></circle>`;if(i%3===0)s+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle" style="font:12px Inter;fill:var(--soft)">${m[0]}</text>`});
- s+=`<text x="${L}" y="10" style="font:600 12px Inter;fill:var(--red)">Heart rate on runs (bpm)</text><text x="${W-R}" y="10" text-anchor="end" style="font:600 12px Inter;fill:var(--lake)">Metres per heartbeat</text></svg>`;
+ M.forEach((m,i)=>{s+=`<circle cx="${x(i)}" cy="${yh(m[3])}" r="3.5" fill="var(--red)"><title>${m[0]}: ${m[3]} bpm</title></circle><circle cx="${x(i)}" cy="${ye(m[1])}" r="3.5" fill="var(--lake)"><title>${m[0]}: ${(m[1]*3.28084).toFixed(2)} ft per beat</title></circle>`;if(i%3===0)s+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle" style="font:12px Inter;fill:var(--soft)">${m[0]}</text>`});
+ s+=`<text x="${L}" y="10" style="font:600 12px Inter;fill:var(--red)">Heart rate on runs (bpm)</text><text x="${W-R}" y="10" text-anchor="end" style="font:600 12px Inter;fill:var(--lake)">Feet per heartbeat</text></svg>`;
  document.getElementById("mchart").innerHTML=s}
 // marathon halves
-const HV=st.halves,col=["var(--red)","#e08a1e","#7a8b94","#9aa9b0"],mm=v=>`${Math.floor(v)}:${String(Math.round(v%1*60)).padStart(2,"0")}`;
+const HV=st.halves,col=["var(--red)","#f5a74a","#7a8b94","#9aa9b0"],mm=v=>`${Math.floor(v)}:${String(Math.round(v%1*60)).padStart(2,"0")}`;
 {const W=1000,H=230,L=46,R=150,T=10,B=26,x=i=>L+(W-L-R)*i/25,y=v=>T+(H-T-B)*(v-450)/(690-450);let s=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">`;
  [480,540,600,660].forEach(g=>s+=`<line x1="${L}" x2="${W-R}" y1="${y(g)}" y2="${y(g)}" stroke="var(--line)" stroke-dasharray="2 4"/><text x="${L-6}" y="${y(g)+4}" text-anchor="end" style="font:12px Inter;fill:var(--soft)">${mm(g/60)}</text>`);
  s+=`<line x1="${x(12.5)}" x2="${x(12.5)}" y1="${T}" y2="${H-B}" stroke="var(--soft)" stroke-dasharray="4 3"/><text x="${x(12.5)+4}" y="${H-B-4}" style="font:11px Inter;fill:var(--soft)">halfway</text>`;

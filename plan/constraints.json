@@ -1,6 +1,6 @@
 {
   "race": {"name": "Light at the End of the Tunnel", "date": "2027-06-06", "goal": "3:30:00",
-           "course": "gravel rail trail, about 300 m net downhill, 3.7 km unlit tunnel"},
+           "course": "gravel rail trail, about 1,000 ft net downhill, 2.3 mi unlit tunnel"},
   "start": "2026-12-21",
   "fixed_weeks": {"1": {"km": 8, "note": "Tahoe 22-26 Dec: ski and pilates, no running"},
                   "2": {"km": 38, "note": "back from Tahoe; already on the Garmin calendar"}},
