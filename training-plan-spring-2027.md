@@ -13,7 +13,31 @@ Plan: 24 weeks, Mon 21 Dec 2026 to race day.
 | Peak build months | 200 to 220 km | Garmin, Oct 2025 and Sep/Nov 2026 |
 | Longest training runs | 32 km, once or twice per block | Strava |
 
-3:30 means 4:58/km (8:00/mi), 7 to 8 minutes faster than Seattle. Your one new lever is volume. Until now, build months topped out near 50 km a week. This plan peaks at 75 to 80 km.
+3:30 means 4:58/km (8:00/mi), 7 to 8 minutes faster than Seattle.
+
+## 18-month survey: the 12 weeks before each marathon
+
+Computed from the Garmin run export (`data/garmin_runs_2025-06-20_2026-12-20.csv`, 235 runs). Each block is the 84 days before race day.
+
+| Race | Result | Avg km/week | Peak week | Weeks under 25 km | Runs of 24 km or more |
+|---|---|---|---|---|---|
+| 30 Nov 2025, first marathon | 3:51 | 36 | 68 | 4 | 32, 29, 28 |
+| 13 Jun 2026, second marathon | 3:53 | 36 | 58 | 2 | 32, 28, 25 |
+| 4 Oct 2026 | 3:42 | 35 | 67 | 5 | 32, 26 |
+| 29 Nov 2026, Seattle | 3:38 | 37 | 81* | 5 | 32, 32, 26 (+ the 4 Oct marathon) |
+
+\* that week includes the 4 Oct marathon.
+
+What it says:
+- **Average volume never moved.** All four blocks averaged 35 to 37 km a week, alongside your daily pilates and 2 to 3 strength sessions. The gain from 3:53 to 3:38 came with racing two marathons eight weeks apart, which made the Seattle block a 20-week build in effect.
+- **Gaps, not peaks, are the limit.** Every block had big weeks (58 to 68 km) and also 2 to 5 weeks under 25 km, mostly travel and ski weeks. The cheapest gain is to remove the gap weeks, not to raise the peak.
+- **Long runs are already right.** One or two 32 km runs per block; keep that.
+
+What changed in this plan because of it:
+- Peak volume is 64 km, not 80. The final 12 weeks average about 56 km, roughly 1.5 times your history, instead of 1.9 times.
+- No week under 25 km after Tahoe. On travel or ski-heavy weeks, keep two short runs and the long run, and drop the rest.
+- Strength and pilates carry the hamstring, glute and stabilizer work that lets the running rise safely. They aren't replaced, and they don't replace the running.
+- Treat 3:30 as the stretch goal and 3:33 to 3:35 as the base goal. The early-May half decides between them.
 
 ## Target paces
 
@@ -54,27 +78,27 @@ Rules for ski days:
 |---|---|---|---|---|
 | 1 | 21 Dec | 8 + Tahoe skiing (22–26 Dec, no running) | — | — |
 | 2 | 28 Dec | 38 (back from Tahoe) | 16 km | 6 × 60 s hill |
-| 3 | 4 Jan | 48 | 19 km | 35 min steady |
-| 4 | 11 Jan | 42 (down week) | 16 km | strides only |
-| 5 | 18 Jan | 50 | 21 km | 8 × 60 s hill |
-| 6 | 25 Jan | 52 | 22 km | 3 × 8 min threshold |
-| 7 | 1 Feb | 55 | 24 km | 10 × 60 s hill |
-| 8 | 8 Feb | 46 (down week) | 18 km | 3 × 8 min threshold |
-| 9 | 15 Feb | 55 | 24 km | 3 × 10 min threshold |
-| 10 | 22 Feb | 58 | 26 km | 2 × 15 min threshold |
+| 3 | 4 Jan | 40 | 19 km | 35 min steady |
+| 4 | 11 Jan | 34 (down week) | 16 km | strides only |
+| 5 | 18 Jan | 42 | 21 km | 8 × 60 s hill |
+| 6 | 25 Jan | 44 | 22 km | 3 × 8 min threshold |
+| 7 | 1 Feb | 46 | 24 km | 10 × 60 s hill |
+| 8 | 8 Feb | 38 (down week) | 18 km | 3 × 8 min threshold |
+| 9 | 15 Feb | 46 | 24 km | 3 × 10 min threshold |
+| 10 | 22 Feb | 48 | 26 km | 2 × 15 min threshold |
 
 ### Phase 2: build (weeks 11 to 18, 1 Mar to 25 Apr)
 
 | Week | Starts | Run km | Tuesday | Thursday | Saturday long run |
 |---|---|---|---|---|---|
-| 11 | 1 Mar | 60 | 6 × 800 m | 3 × 10 min T | 26 km easy |
-| 12 | 8 Mar | 64 | 5 × 1 km | 2 × 15 min T | 28 km, last 6 km MP |
-| 13 | 15 Mar | 68 | 6 × 1 km | 3 × 12 min T | 29 km, last 8 km MP |
-| 14 | 22 Mar | 56 (down week) | strides | 20 min T | 22 km easy |
-| 15 | 29 Mar | 70 | 5 × 1.2 km | 3 × 12 min T | 30 km, last 10 km MP |
-| 16 | 5 Apr | 72 | 4 × 1.6 km | 2 × 20 min T | 32 km easy, rolling |
-| 17 | 12 Apr | 75 | 6 × 1 km | 3 × 15 min T | 30 km, 2 × 8 km MP |
-| 18 | 19 Apr | 60 (down week) | strides | 25 min T | 24 km easy |
+| 11 | 1 Mar | 50 | 6 × 800 m | 3 × 10 min T | 26 km easy |
+| 12 | 8 Mar | 52 | 5 × 1 km | 2 × 15 min T | 28 km, last 6 km MP |
+| 13 | 15 Mar | 55 | 6 × 1 km | 3 × 12 min T | 29 km, last 8 km MP |
+| 14 | 22 Mar | 45 (down week) | strides | 20 min T | 22 km easy |
+| 15 | 29 Mar | 56 | 5 × 1.2 km | 3 × 12 min T | 30 km, last 10 km MP |
+| 16 | 5 Apr | 58 | 4 × 1.6 km | 2 × 20 min T | 32 km easy, rolling |
+| 17 | 12 Apr | 60 | 6 × 1 km | 3 × 15 min T | 30 km, 2 × 8 km MP |
+| 18 | 19 Apr | 48 (down week) | strides | 25 min T | 24 km easy |
 
 Recover 2 to 3 minutes between intervals; jog 1 to 2 minutes between threshold blocks.
 
@@ -82,17 +106,17 @@ Recover 2 to 3 minutes between intervals; jog 1 to 2 minutes between threshold b
 
 | Week | Starts | Run km | Key sessions |
 |---|---|---|---|
-| 19 | 26 Apr | 75 | Thu 3 × 15 min T; Sat 32 km with last 14 km MP |
-| 20 | 3 May | 70 | **Gate: half marathon race or time trial**; easy otherwise |
-| 21 | 10 May | 80 | Tue 5 × 1.6 km; Sat 34 km with 18 km MP on gravel, ideally on the Iron Horse trail downhill section |
-| 22 | 17 May | 76 | Thu 2 × 20 min T; Sat 29 km with 12 km MP |
+| 19 | 26 Apr | 60 | Thu 3 × 15 min T; Sat 32 km with last 14 km MP |
+| 20 | 3 May | 55 | **Gate: half marathon race or time trial**; easy otherwise |
+| 21 | 10 May | 64 | Tue 5 × 1.6 km; Sat 32 km with 16 km MP on gravel, ideally on the Iron Horse trail downhill section |
+| 22 | 17 May | 60 | Thu 2 × 20 min T; Sat 29 km with 12 km MP |
 
 ### Phase 4: taper (weeks 23 and 24, 24 May to 6 Jun)
 
 | Week | Starts | Run km | Key sessions |
 |---|---|---|---|
-| 23 | 24 May | 58 | Tue 4 × 1 km; Sat 21 km with 8 km MP |
-| 24 | 31 May | 30 + race | Tue 3 × 1.6 km MP; Thu 6 km with strides; Sun race |
+| 23 | 24 May | 48 | Tue 4 × 1 km; Sat 21 km with 8 km MP |
+| 24 | 31 May | 25 + race | Tue 3 × 1.6 km MP; Thu 6 km with strides; Sun race |
 
 ## The gate in early May
 
