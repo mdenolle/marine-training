@@ -54,7 +54,7 @@ th{font-weight:600;color:var(--soft);font-size:14px}
    <div class="tile"><b>3:38</b><span>Seattle Marathon, 29 Nov 2026</span></div>
    <div class="tile"><b>3:34:41</b><span>Garmin marathon prediction, 20 Dec 2026</span></div>
    <div class="tile"><b>1:43:18</b><span>Garmin half prediction, 20 Dec 2026</span></div>
-   <div class="tile"><b>48</b><span>Running VO2max (Garmin)</span></div>
+   <div class="tile"><b>48.2</b><span>Running VO2max (Garmin), 20 Dec 2026</span></div>
    <div class="tile"><b>2,537 km</b><span>Run in the last 18 months, 235 runs</span></div>
   </div>
  </div>
@@ -66,6 +66,15 @@ th{font-weight:600;color:var(--soft);font-size:14px}
   <div id="chart"></div>
   <p class="key"><span><i style="background:var(--lake)"></i>Run, km per week (Garmin)</span><span><i style="background:transparent;border:2px solid var(--red)"></i>Planned</span><span><i style="background:var(--red)"></i>Marathon week</span></p>
   <p class="note">Weeks start on Monday. Low weeks are mostly travel and ski weeks, and recovery after races.</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Running VO2max</h2>
+  <div id="vo2"></div>
+  <p class="key"><span><i style="background:var(--lake)"></i>Garmin running VO2max estimate, sampled weekly</span><span><i style="background:var(--red)"></i>Marathon</span></p>
+  <p class="note">Garmin's estimate in ml/kg/min. It moves with heat, terrain and recent training, so treat changes under about 1 point as noise. Range over 18 months: 45.0 (June 2025) to 50.4 (July 2026).</p>
  </div>
 </section>
 
@@ -116,6 +125,16 @@ s+=`<text x="${W-4}" y="${T+12}" text-anchor="end" fill="var(--red)">6 Jun 2027<
 document.getElementById("chart").innerHTML=s;
 const pace=(km,t)=>{const[h,m]=t.split(":").map(Number),sec=(h*60+m)*60/km;return`${Math.floor(sec/60)}:${String(Math.round(sec%60)).padStart(2,"0")}/km`};
 document.getElementById("races").innerHTML=RACES.map(([d,n,k,t])=>`<tr><td>${new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"})}</td><td>${n}</td><td>${t}</td><td>${pace(42.195,t)}</td></tr>`).join("")+`<tr><td>6 Jun 2027</td><td><strong>Light at the End of the Tunnel (goal)</strong></td><td><strong>3:30</strong></td><td>4:58/km</td></tr>`;
+
+const VO2=[45.0, 45.0, 46.4, 47.4, 47.5, 46.9, 46.0, 46.0, 46.2, 46.3, 45.5, 46.8, 46.9, 47.8, 47.9, 48.3, 48.2, 48.0, 48.0, 47.7, 47.5, 48.2, 47.6, 47.3, 46.9, 46.4, 46.8, 45.8, 46.6, 46.4, 47.3, 47.2, 47.2, 46.9, 47.3, 47.4, 47.4, 48.5, 48.3, 48.0, 48.0, 47.4, 47.0, 48.0, 48.0, 48.0, 47.8, 48.3, 48.7, 48.6, 48.6, 48.4, 48.3, 49.7, 49.7, 49.4, 49.4, 50.0, 50.4, 49.4, 48.2, 47.5, 47.2, 46.4, 46.8, 47.3, 48.0, 48.3, 48.8, 48.5, 48.4, 48.8, 48.3, 48.6, 48.5, 48.5, 48.1, 48.1, 47.9];
+{const W=1000,H=240,L=34,B=26,T=10,lo=44,hi=52,n=VO2.length,x=i=>L+(W-L-10)*i/(n-1),y=v=>T+(H-T-B)*(hi-v)/(hi-lo);
+let s=`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Running VO2max, weekly, June 2025 to December 2026">`;
+for(const g of[44,46,48,50,52])s+=`<line x1="${L}" x2="${W}" y1="${y(g)}" y2="${y(g)}" stroke="var(--line)"/><text x="${L-6}" y="${y(g)+4}" text-anchor="end">${g}</text>`;
+WK.forEach(([d],i)=>{if(MW.has(d))s+=`<line x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${H-B}" stroke="var(--red)" stroke-dasharray="3 3"/>`;
+ if(d.slice(8)<="07"&&["01","04","07","10"].includes(d.slice(5,7)))s+=`<text x="${x(i)}" y="${H-8}">${new Date(d+"T12:00:00Z").toLocaleString("en",{month:"short",year:"2-digit",timeZone:"UTC"})}</text>`;});
+s+=`<polyline fill="none" stroke="var(--lake)" stroke-width="2.5" stroke-linejoin="round" points="${VO2.map((v,i)=>x(i)+","+y(v)).join(" ")}"/>`;
+VO2.forEach((v,i)=>s+=`<circle cx="${x(i)}" cy="${y(v)}" r="6" fill="transparent"><title>Week of ${WK[i][0]}: ${v}</title></circle>`);
+s+=`</svg>`;document.getElementById("vo2").innerHTML=s;}
 </script>
 </body>
 </html>
