@@ -1,0 +1,1 @@
+const TODAY={"date":"2026-12-21","week":1,"day":"Mon","status":"poor night","planned":"Tahoe 22-26 Dec: ski and pilates, no running","today":"Tahoe 22-26 Dec: ski and pilates, no running","reason":"Poor night: resting HR 62 vs normal 54.","action":"none","night":null,"rhr":62.0,"rhr_normal":53.5};
