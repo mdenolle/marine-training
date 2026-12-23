@@ -1,4 +1,4 @@
-// Ski days from Strava (Dec 2025 to Apr 2026). One point per day at the ski area, not a full track.
+// Ski days from Strava (Dec 2025 onward). One point per day at the ski area, not a full track.
 // t: "downhill" (resort), "uphill" (backcountry / skinning), "xc" (classic or skate)
 const SKI=[
  {d:"2025-12-30",t:"downhill",km:21.2,name:"Total fun skiing with Alex",p:[47.401,-121.408],area:"Summit Central"},
@@ -13,4 +13,5 @@ const SKI=[
  {d:"2026-03-15",t:"downhill",km:8.0,name:"Girls day!",p:[47.423,-121.423],area:"Summit West"},
  {d:"2026-04-05",t:"downhill",km:11.6,name:"Afternoon ski",p:[47.443,-121.434],area:"Alpental"},
  {d:"2026-04-12",t:"downhill",km:5.3,name:"Afternoon downhill with Harry Potter",p:[47.434,-121.435],area:"Alpental"},
+ {d:"2026-12-23",t:"uphill",km:4.4,name:"Waterhouse 2026!",p:[38.796,-119.976],area:"Waterhouse Peak (Luther Pass, Tahoe)"},
 ];
