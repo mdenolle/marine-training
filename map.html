@@ -37,20 +37,18 @@ header.band{background:var(--lake);color:#fff}header a{color:#fff}
  <div class="bar" id="pl"></div>
  <div id="map"></div>
  <p class="key"><span><i style="background:#e5392b"></i>Marathon</span><span><i style="background:#f59a45"></i>Long run (12 miles or more)</span><span><i style="background:#2b8aa3"></i>Other runs</span><span><b style="color:#7b1fa2">⛷</b> Downhill</span><span><b style="color:#2e7d32">⛰</b> Uphill (skinning)</span><span><b style="color:#0277bd">⇋</b> Cross-country and skate</span></p>
- <p class="note">For privacy, the area around home is dimmed and routes are removed inside it; everything else is shown as recorded. Ski days are one point per day at the ski area. Treadmill runs have no GPS and aren't on the map. Routes are simplified to a point about every 40 m.</p>
+ <p class="note">For privacy, routes are removed within a short distance of home; everything else is shown as recorded. Ski days are one point per day at the ski area. Treadmill runs have no GPS and aren't on the map. Routes are simplified to a point about every 40 m.</p>
 </div></section>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="analysis/routes.js"></script>
 <script src="analysis/ski.js"></script>
 <script>
-// Home privacy: points near home are removed from the data; this circle dims the area.
-const dimLayer=()=>L.circle(DIM.c,{radius:DIM.r,stroke:false,fillColor:"#5b6b73",fillOpacity:.55,interactive:false});
+// Home privacy: points near home are removed from the data, and nothing on the map marks the gap.
 const COL={race:"#e5392b",long:"#f59a45",run:"#2b8aa3"},W={race:4.5,long:3.2,run:2.6},OP={race:.95,long:.75,run:.6};
 const SK={downhill:["⛷","#7b1fa2","Downhill"],uphill:["⛰","#2e7d32","Uphill"],xc:["⇋","#0277bd","Cross-country / skate"]};
 const map=L.map("map",{preferCanvas:true,worldCopyJump:true});
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,className:"tiles",attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
 const lines=L.layerGroup().addTo(map),dots=L.layerGroup().addTo(map),ski=L.layerGroup().addTo(map);
-dimLayer().addTo(map);
 let year="all",kinds=new Set(["race","long","run","ski"]);
 const flat=r=>r.c.flat();
 const places={};ROUTES.forEach(r=>{const k=r.pl[0];(places[k]=places[k]||{name:k,country:r.pl[1],runs:[],km:0}).runs.push(r);places[k].km+=r.km});

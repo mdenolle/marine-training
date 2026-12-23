@@ -1,6 +1,7 @@
 """Turn Garmin GPX files into analysis/routes.js for map.html.
 
 Privacy: only the home area is hidden (see HOME below); all other routes are continuous.
+The home seed coordinate lives in data/home.json (git-ignored) and is never published.
 Routes are thinned to about one point every 40 m and rounded to 4 decimals (~10 m).
 
 Inputs (git-ignored): data/gpx/<activity_id>.gpx, data/garmin_runs_*.csv
@@ -40,19 +41,17 @@ for f in sorted(glob.glob("data/gpx/*.gpx")):
         tracks[f] = read_gpx(f)
     except ET.ParseError:
         print("skip unreadable", f)
-# Privacy: one home zone only. Home = median of the run starts/finishes near a private seed point and
-# (street redacted) (the address itself is never stored). Points within HOME_R of home are
-# removed; everything else stays continuous. map.html dims a larger circle, shifted off-centre
-# so its middle doesn't mark the house.
+# Privacy: one home zone only. Home = median of the run starts/finishes near a seed point read
+# from data/home.json, which is git-ignored, so no coordinate near home enters a tracked file.
+# Points within HOME_R of home are removed and nothing marks where the gap is: the map draws no
+# circle, and neither the home point nor the seed is published.
 import statistics as _st
-GUESS = (REDACTED)
+_seed = json.load(open("data/home.json"))
+GUESS = tuple(_seed["guess"])
 ENDS = [p for pts, _ in tracks.values() if len(pts) >= 10 for p in (pts[0], pts[-1])]
-_near = [p for p in ENDS if hav(p, GUESS) < 400]
+_near = [p for p in ENDS if hav(p, GUESS) < _seed.get("guess_radius_m", 400)]
 HOME = (_st.median(p[0] for p in _near), _st.median(p[1] for p in _near))
 HOME_R = 300
-DIM_R = 550
-DIM_C = (round(HOME[0] + REDACTED, 4), round(HOME[1] - REDACTED, 4))   # ~150 m off home, still covers the zone
-assert hav(HOME, DIM_C) + HOME_R < DIM_R
 def in_zone(p):
     return hav(p, HOME) < HOME_R
 
@@ -93,7 +92,7 @@ for f, (pts, day) in tracks.items():
                    "pl": PLACES.get((round(pts[0][0]), round(pts[0][1])), ("Elsewhere", "?"))})
 
 routes.sort(key=lambda r: r["d"])
-open("analysis/routes.js", "w").write("const ROUTES=" + json.dumps(routes, separators=(",", ":")) + ";\nconst DIM=" + json.dumps({"c": DIM_C, "r": DIM_R}) + ";\n")
+open("analysis/routes.js", "w").write("const ROUTES=" + json.dumps(routes, separators=(",", ":")) + ";\n")
 n_pts = sum(len(sg) for r in routes for sg in r["c"])
 print(f"{len(routes)} routes, {n_pts} points, {os.path.getsize('analysis/routes.js')/1e6:.2f} MB;",
       {k: sum(r['k'] == k for r in routes) for k in ("race", "long", "run")})
