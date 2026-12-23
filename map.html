@@ -65,6 +65,8 @@ document.getElementById("kd").onclick=e=>{const k=e.target.dataset.k;if(!k)retur
 document.getElementById("pl").onclick=e=>{const p=e.target.dataset.p;if(!p)return;document.querySelectorAll("#pl button").forEach(b=>b.classList.toggle("on",b===e.target));
  if(p==="__world")map.fitBounds(L.latLngBounds(PL.map(q=>q.c)),{padding:[30,30]});else map.fitBounds(places[p].b,{padding:[20,20],maxZoom:14})};
 const fmt=d=>new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+// Ski vert: self-powered on skin and cross-country days, lift-served at a resort. Say which.
+const vlab=x=>x.vert==null?"":` · ${x.vert.toLocaleString()} m ${x.t==="downhill"?"lift-served":"climbed"}`;
 function draw(){lines.clearLayers();dots.clearLayers();ski.clearLayers();
  const sel=ROUTES.filter(r=>(year==="all"||r.d.startsWith(year))&&kinds.has(r.k));
  ["run","long","race"].forEach(k=>sel.filter(r=>r.k===k).forEach(r=>L.polyline(r.c,{color:COL[k],weight:W[k],opacity:OP[k],kind:k}).bindPopup(`<b>${r.name||(k==="long"?"Long run":"Run")}</b><br>${r.pl[0]}<br>${fmt(r.d)} · ${(r.km/1.609344).toFixed(1)} mi`).addTo(lines)));
@@ -72,7 +74,7 @@ function draw(){lines.clearLayers();dots.clearLayers();ski.clearLayers();
   L.circleMarker(p.c,{radius:5+Math.sqrt(n)*2.2,color:"#fff",weight:1.5,fillColor:"#e5392b",fillOpacity:.85}).bindTooltip(`${p.name}, ${p.country}: ${n} run${n>1?"s":""}`).on("click",()=>map.fitBounds(p.b,{padding:[20,20],maxZoom:14})).addTo(dots)});
  const sk=kinds.has("ski")?SKI.filter(x=>year==="all"||x.d.startsWith(year)):[];
  sk.forEach((x,i)=>{const [g,c,t]=SK[x.t];const off=[x.p[0]+0.0015*Math.sin(i*2.4),x.p[1]+0.002*Math.cos(i*2.4)];
-  L.marker(off,{icon:L.divIcon({className:"",html:`<div style="background:${c};color:#fff;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:15px;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3)">${g}</div>`,iconSize:[26,26]})}).bindPopup(`<b>${x.name}</b><br>${t} · ${x.area}<br>${fmt(x.d)} · ${(x.km/1.609344).toFixed(1)} mi`).addTo(ski)});
+  L.marker(off,{icon:L.divIcon({className:"",html:`<div style="background:${c};color:#fff;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:15px;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3)">${g}</div>`,iconSize:[26,26]})}).bindPopup(`<b>${x.name}</b><br>${t} · ${x.area}<br>${fmt(x.d)} · ${(x.km/1.609344).toFixed(1)} mi${vlab(x)}`).addTo(ski)});
  if(map.getZoom()<9)lines.eachLayer(l=>l.setStyle({opacity:0}));else map.removeLayer(dots);
  document.getElementById("count").textContent=`${sel.length} runs, ${Math.round(sel.reduce((t,r)=>t+r.km,0)/1.609344).toLocaleString()} mi${sk.length?`, ${sk.length} ski days`:""}`}
 map.on("zoomend",()=>{const show=map.getZoom()>=9;lines.eachLayer(l=>l.setStyle({opacity:show?OP[l.options.kind]:0}));show?map.removeLayer(dots):map.addLayer(dots)});
