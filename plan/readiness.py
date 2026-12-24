@@ -88,5 +88,9 @@ out = {"pilates": pilates, "date": str(TODAY), "week": wk, "day": dow, "status":
        "rhr": None if rhr is None else float(rhr), "rhr_normal": None if base is None else float(base)}
 open("plan/today.js", "w").write("const TODAY=" + json.dumps(out, separators=(",", ":")) + ";\n")
 row = pd.DataFrame([dict({k: v for k, v in out.items() if k not in ("night", "pilates")}, **(out["night"] or {}))])
-row.to_csv("data/readiness_log.csv", mode="a", header=not os.path.exists("data/readiness_log.csv"), index=False)
+LOG = "data/readiness_log.csv"   # the agent runs several times a day: keep one row per date, last run wins
+if os.path.exists(LOG):
+    old = pd.read_csv(LOG)
+    row = pd.concat([old[old["date"].astype(str) != str(TODAY)], row], ignore_index=True)
+row.to_csv(LOG, index=False)
 print(json.dumps(out, indent=1))
