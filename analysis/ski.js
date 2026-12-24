@@ -15,5 +15,9 @@ const SKI=[
  {d:"2026-03-15",t:"downhill",km:8.0,vert:580,name:"Girls day!",p:[47.423,-121.423],area:"Summit West"},
  {d:"2026-04-05",t:"downhill",km:11.6,vert:1511,name:"Afternoon ski",p:[47.443,-121.434],area:"Alpental"},
  {d:"2026-04-12",t:"downhill",km:5.3,vert:398,name:"Afternoon downhill with Harry Potter",p:[47.434,-121.435],area:"Alpental"},
+ {d:"2026-12-21",t:"downhill",km:11.2,vert:963,name:"Skiing with the girls",p:[38.800,-120.081],area:"Sierra-at-Tahoe"},
+ {d:"2026-12-21",t:"downhill",km:9.8,vert:965,name:"Afternoon at Sierra at Tahoe",p:[38.796,-120.063],area:"Sierra-at-Tahoe"},
+ {d:"2026-12-22",t:"downhill",km:12.9,vert:1403,name:"Morning ski",p:[38.795,-120.081],area:"Sierra-at-Tahoe"},
+ {d:"2026-12-22",t:"downhill",km:11.3,vert:963,name:"Family skiing",p:[38.801,-120.079],area:"Sierra-at-Tahoe"},
  {d:"2026-12-23",t:"uphill",km:4.4,vert:530,name:"Waterhouse 2026!",p:[38.796,-119.976],area:"Waterhouse Peak (Luther Pass, Tahoe)"},
 ];
