@@ -15,7 +15,10 @@ runs = pd.read_csv(sorted(glob.glob("data/garmin_runs_*.csv"))[-1], parse_dates=
 runs["date"] = runs.start_time.dt.normalize()
 day = runs.groupby("date").agg(run_km=("distance_km", "sum"), run_min=("duration_min", "sum"))
 
-idx = pd.date_range("2025-06-20", "2026-12-20", freq="D")
+# End the axis at today, not at a date frozen in the source. A hard-coded 2026-12-20 here
+# left the published analysis page showing stale data for ten days. Note that nothing runs
+# this script automatically: run_daily_check.sh only runs plan/readiness.py.
+idx = pd.date_range("2025-06-20", pd.Timestamp.today().normalize(), freq="D")
 d = day.reindex(idx).fillna(0.0)
 d["run_km_7d"] = d.run_km.rolling(7, min_periods=1).sum()
 d["acwr"] = d.run_min.rolling(7).sum() / (d.run_min.rolling(28).sum() / 4)  # acute:chronic load
@@ -91,7 +94,8 @@ rd = r.dropna(subset=["avg_hr_bpm"]).groupby("date").agg(run_hr=("avg_hr_bpm", "
 d = d.join(rd)
 
 def col(c, nd=1):
-    return [None if pd.isna(v) else round(float(v), nd) for v in d[c]]
+    # + 0.0 turns the -0.0 that rolling-sum residue leaves on zero-run days into 0.0
+    return [None if pd.isna(v) else round(float(v), nd) + 0.0 for v in d[c]]
 
 out = {"start": str(idx[0].date()), "series": {c: col(c, 2 if c in ("acwr", "pace", "m_per_beat") else 1) for c in
        ["run_km", "run_km_7d", "acwr", "pace", "run_hr", "m_per_beat", "sleep_h", "rhr", "hrv", "vo2max"]}, "stats": stats}
