@@ -41,7 +41,7 @@ th{color:var(--soft);font-weight:600}
 <section class="band"><div class="wrap">
  <div class="bar" id="rng"></div>
  <div id="ts"><div id="tip"></div></div>
- <p class="note">Red dashed lines are marathons. Red shading marks days in my illness, injury and workload log. Sleep, resting heart rate and HRV only exist for nights I wore the watch (22 Sep to 27 Nov 2026 so far). Pace, heart rate and metres per heartbeat are for road runs of 3 to 15 miles, races left out. Metres per heartbeat is distance divided by total heartbeats: higher means running costs my heart less. Load ratio compares the last 7 days of running with the average week of the last 28 days; above 1.5 means I ramped up fast.</p>
+ <p class="note">Red dashed lines are marathons. Red shading marks days in my illness, injury and workload log. Sleep, resting heart rate and HRV only exist for nights I wore the watch, from 22 Sep 2026 on, with a gap from 28 Nov to 24 Dec when the watch stopped recording sleep. Ski hours put resort days, skinning and cross-country into one bar, because hours are the only thing the three have in common; hover for that day's ski distance and climb. Ski climb is in metres, as on the map, while running distances here are in miles. Pace, heart rate and metres per heartbeat are for road runs of 3 to 15 miles, races left out. Metres per heartbeat is distance divided by total heartbeats: higher means running costs my heart less. Load ratio compares the last 7 days of running with the average week of the last 28 days; above 1.5 means I ramped up fast.</p>
 </div></section>
 
 <section class="band" style="background:var(--lakebg)"><div class="wrap">
@@ -74,12 +74,13 @@ th{color:var(--soft);font-weight:600}
 <script src="log.js"></script>
 <script src="analysis/daily.js"></script>
 <script>
-const S=DAILY.series;{const MI=1.609344,cv=(k,f)=>{if(S[k])S[k]=S[k].map(v=>v==null?null:+(v*f).toFixed(3))};cv("run_km",1/MI);cv("run_km_7d",1/MI);cv("pace",MI);cv("m_per_beat",3.28084)}
+const S=DAILY.series;{const MI=1.609344,cv=(k,f)=>{if(S[k])S[k]=S[k].map(v=>v==null?null:+(v*f).toFixed(3))};cv("run_km",1/MI);cv("run_km_7d",1/MI);cv("pace",MI);cv("m_per_beat",3.28084);cv("ski_km",1/MI)}
 const T0=Date.parse(DAILY.start+"T00:00:00Z"),N=S.run_km.length,DAY=864e5;
 const dateOf=i=>new Date(T0+i*DAY).toISOString().slice(0,10);
 const RACES=["2025-11-30","2026-06-13","2026-10-04","2026-11-29"];
 const P=[
  {k:"run_km",lab:"Run miles per day",kind:"bar",c:"#2b8aa3",lo:0,hi:28,ticks:[0,10,20],u:" mi"},
+ {k:"ski_h",lab:"Ski hours per day (uphill, downhill, flat)",kind:"bar",c:"#5c6bc0",lo:0,hi:6,ticks:[0,2,4,6],u:" h"},
  {k:"run_km_7d",lab:"Run miles, last 7 days",kind:"line",c:"#4cbfb1",lo:0,hi:56,ticks:[0,25,50],u:" mi"},
  {k:"acwr",lab:"Load ratio (7 d / 28 d)",kind:"line",c:"#607d8b",lo:0,hi:2.5,ticks:[0,1,2],u:"",band:[0.8,1.5]},
  {k:"pace",lab:"Pace (min/mile, lower is faster)",kind:"line",c:"#f59a45",gap:10,lo:7.4,hi:10.6,ticks:[8,9,10],u:" min/mi"},
@@ -89,7 +90,7 @@ const P=[
  {k:"rhr",lab:"Resting HR (bpm)",kind:"line",c:"#b5651d",gap:4,lo:47,hi:59,ticks:[48,52,56],u:" bpm"},
  {k:"hrv",lab:"HRV (ms)",kind:"line",c:"#26b3a3",gap:4,lo:18,hi:44,ticks:[20,30,40],u:" ms"},
  {k:"vo2max",lab:"VO2max",kind:"line",c:"#7b1fa2",lo:44,hi:51,ticks:[45,48,51],u:""}];
-const W=1000,L=46,R=12,PH=80,G=10,TOP=6,H=TOP+P.length*(PH+G)+22;
+const W=1000,L=46,R=36,PH=80,G=10,TOP=6,H=TOP+P.length*(PH+G)+22;
 let a=0,b=N-1;
 const ranges=[["18 months",0],["Since Sep 2026",(Date.parse("2026-09-15")-T0)/DAY],["Since Nov 2026",(Date.parse("2026-11-01")-T0)/DAY]];
 document.getElementById("rng").innerHTML=ranges.map(([t,i],j)=>`<button data-i="${i}"${j?"":' class="on"'}>${t}</button>`).join("");
@@ -100,7 +101,7 @@ function draw(){
  P.forEach((p,pi)=>{const y0=TOP+pi*(PH+G),y=v=>y0+PH*(p.hi-Math.min(Math.max(v,p.lo),p.hi))/(p.hi-p.lo);
   s+=`<rect x="${L}" y="${y0}" width="${W-L-R}" height="${PH}" fill="none" stroke="var(--line)"/>`;
   if(p.band)s+=`<rect x="${L}" y="${y(p.band[1])}" width="${W-L-R}" height="${y(p.band[0])-y(p.band[1])}" fill="var(--lake)" opacity=".08"/>`;
-  p.ticks.forEach(t=>s+=`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)" stroke-dasharray="2 4"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end">${t}</text>`);
+  p.ticks.forEach(t=>s+=`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)" stroke-dasharray="2 4"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end">${t}</text><text x="${W-R+6}" y="${y(t)+4}" text-anchor="start">${t}</text>`);
   s+=`<text x="${L+6}" y="${y0+14}" style="font-weight:600;fill:${p.c}">${p.lab}</text>`;
   for(const e of (typeof LOG!=="undefined"?LOG:[])){const i1=(Date.parse(e.d)-T0)/DAY,i2=(Date.parse(e.to||e.d)-T0)/DAY;if(i2<a)continue;s+=`<rect x="${X(Math.max(i1,a))}" y="${y0}" width="${Math.max(X(i2+1)-X(Math.max(i1,a)),3)}" height="${PH}" fill="var(--red)" opacity=".13"/>`}
   RACES.forEach(r=>{const i=(Date.parse(r)-T0)/DAY;if(i>=a)s+=`<line x1="${X(i)}" x2="${X(i)}" y1="${y0}" y2="${y0+PH}" stroke="var(--red)" stroke-dasharray="3 3"/>`});
@@ -121,7 +122,8 @@ function draw(){
   let h=`<b>${new Date(dateOf(i)+"T12:00:00Z").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric",timeZone:"UTC"})}</b>`;
   P.forEach((p,pi)=>{const v=S[p.k][i],m=document.getElementById("m"+pi),y0=TOP+pi*(PH+G);
    if(v==null||(p.kind==="bar"&&!v)){m.setAttribute("visibility","hidden")}else{m.setAttribute("cx",x);m.setAttribute("cy",y0+PH*(p.hi-Math.min(Math.max(v,p.lo),p.hi))/(p.hi-p.lo));m.setAttribute("visibility","visible")}
-   h+=`<span style="color:${p.c}">●</span> <span>${p.lab.replace(/ \(.*\)/,"")}:</span> ${v==null?"–":v+p.u}<br>`});
+   h+=`<span style="color:${p.c}">●</span> <span>${p.lab.replace(/ \(.*\)/,"")}:</span> ${v==null?"–":v+p.u}<br>`;
+   if(p.k==="ski_h"&&v)h+=`<span style="color:${p.c}">●</span> <span>Ski distance and climb:</span> ${S.ski_km[i].toFixed(1)} mi, ${Math.round(S.ski_vert[i]).toLocaleString()} m up<br>`});
   const ev2=(typeof LOG!=="undefined"?LOG:[]).filter(e=>e.d<=dateOf(i)&&(e.to||e.d)>=dateOf(i));
   if(RACES.includes(dateOf(i)))h+=`<strong style="color:var(--red)">Marathon</strong><br>`;
   ev2.forEach(e=>h+=`<strong style="color:var(--red)">${e.type} ${e.level??""}</strong> ${String(e.text||"").replace(/[<>&]/g,"")}<br>`);

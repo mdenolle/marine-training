@@ -23,8 +23,24 @@ d = day.reindex(idx).fillna(0.0)
 d["run_km_7d"] = d.run_km.rolling(7, min_periods=1).sum()
 d["acwr"] = d.run_min.rolling(7).sum() / (d.run_min.rolling(28).sum() / 4)  # acute:chronic load
 
-n = pd.read_csv("data/nightly_recovery.csv", parse_dates=["date"]).set_index("date")
+# Build the nightly recovery table from the two files the launch agent keeps up to date.
+# It used to be read from data/nightly_recovery.csv, which nothing refreshed, so the recovery
+# series on the published page stopped at the last night anyone had added by hand.
+_sn = pd.read_csv("data/sleep_nightly.csv", parse_dates=["date"]).set_index("date")
+_rh = pd.read_csv("data/rhr_daily.csv", parse_dates=["date"]).set_index("date").rhr
+n = pd.DataFrame({"sleep_h": _sn.sleep_h, "rhr": _rh, "hrv": _sn.hrv}).dropna()
+n["run_min_d-1"] = d.run_min.shift(1)
+n["run_min_7d"] = d.run_min.shift(1).rolling(7, min_periods=1).sum()
+n["run_min_wk_28d"] = d.run_min.shift(1).rolling(28, min_periods=1).sum() / 4
+n.to_csv("data/nightly_recovery.csv", index_label="date")   # analysis/build_headlines.py reads this
 d = d.join(n[["sleep_h", "rhr", "hrv"]])
+
+# Skiing: uphill, downhill and flat touring in one series. Hours is the only quantity that
+# compares across the three, and it is what plan.js budgets cross-training in (cross_h).
+ski = pd.read_csv("data/ski_activities.csv", parse_dates=["date"])
+sk = ski.groupby("date").agg(ski_h=("minutes", lambda x: x.sum() / 60),
+                             ski_km=("km", "sum"), ski_vert=("gain_m", "sum"))
+d = d.join(sk).fillna({"ski_h": 0.0, "ski_km": 0.0, "ski_vert": 0.0})
 
 vo = pd.read_csv("data/vo2max_weekly.csv", parse_dates=["week_start"]).set_index("week_start").vo2max
 d["vo2max"] = vo.reindex(idx).ffill()
@@ -98,7 +114,8 @@ def col(c, nd=1):
     return [None if pd.isna(v) else round(float(v), nd) + 0.0 for v in d[c]]
 
 out = {"start": str(idx[0].date()), "series": {c: col(c, 2 if c in ("acwr", "pace", "m_per_beat") else 1) for c in
-       ["run_km", "run_km_7d", "acwr", "pace", "run_hr", "m_per_beat", "sleep_h", "rhr", "hrv", "vo2max"]}, "stats": stats}
+       ["run_km", "run_km_7d", "acwr", "pace", "run_hr", "m_per_beat", "sleep_h", "rhr", "hrv", "vo2max",
+        "ski_h", "ski_km", "ski_vert"]}, "stats": stats}
 d.to_csv("data/daily.csv", index_label="date")
 open("analysis/daily.js", "w").write("const DAILY=" + json.dumps(out, separators=(",", ":")) + ";\n")
 print(len(d), "days;", stats["n"], "nights with recovery data", stats["from"], "to", stats["to"])
