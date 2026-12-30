@@ -14,10 +14,13 @@ if grep -q "^$TODAY," data/sleep_nightly.csv 2>/dev/null && grep -q "^$TODAY," d
 else
   timeout 600 $CL -p "$(sed "s/TODAY/$TODAY/g" plan/daily_check.md)" --allowedTools "${FETCH[@]}" >> $LOG 2>&1 || echo "fetch failed or timed out: $?" >> $LOG
 fi
-OUT=$($PY -I plan/readiness.py 2>>$LOG); echo "$OUT" >> $LOG
-ACTION=$(echo "$OUT" | $PY -I -c "import json,sys;print(json.load(sys.stdin)['action'])" 2>/dev/null)
+# print -r --, never echo: readiness.py emits JSON with \uXXXX escapes (the x in "6 x 20 s
+# strides"). launchd gives the script no locale, and in the C locale zsh's echo aborts on
+# such an escape with "character not in range", which killed the run before the commit below.
+OUT=$($PY -I plan/readiness.py 2>>$LOG); print -r -- "$OUT" >> $LOG
+ACTION=$(print -r -- "$OUT" | $PY -I -c "import json,sys;print(json.load(sys.stdin)['action'])" 2>/dev/null)
 if [[ "$ACTION" == "replace" ]]; then
-  SESSION=$(echo "$OUT" | $PY -I -c "import json,sys;print(json.load(sys.stdin)['today'])")
+  SESSION=$(print -r -- "$OUT" | $PY -I -c "import json,sys;print(json.load(sys.stdin)['today'])")
   SWAP=("mcp__garmin__get_scheduled_workouts" "mcp__garmin__unschedule_workout" "mcp__garmin__create_run_workout" "mcp__garmin__schedule_workout")
   timeout 600 $CL -p "$(sed -e "s/TODAY/$TODAY/g" -e "s|SESSION|$SESSION|g" plan/garmin_swap.md)" --allowedTools "${SWAP[@]}" >> $LOG 2>&1 || echo "garmin swap failed: $?" >> $LOG
 fi

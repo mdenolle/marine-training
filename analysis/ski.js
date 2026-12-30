@@ -20,4 +20,8 @@ const SKI=[
  {d:"2026-12-22",t:"downhill",km:12.9,vert:1403,name:"Morning ski",p:[38.795,-120.081],area:"Sierra-at-Tahoe"},
  {d:"2026-12-22",t:"downhill",km:11.3,vert:963,name:"Family skiing",p:[38.801,-120.079],area:"Sierra-at-Tahoe"},
  {d:"2026-12-23",t:"uphill",km:4.4,vert:530,name:"Waterhouse 2026!",p:[38.796,-119.976],area:"Waterhouse Peak (Luther Pass, Tahoe)"},
+ {d:"2026-12-25",t:"uphill",km:3.6,vert:149,name:"Christmas skin",p:[38.855,-120.037],area:"Echo Summit area (Highway 50, Tahoe)"},
+ {d:"2026-12-27",t:"xc",km:8.9,vert:70,name:"First day back XCS",p:[47.307,-121.319],area:"Cabin Creek (I-90, Easton)"},
+ {d:"2026-12-28",t:"downhill",km:8.1,vert:776,name:"Family skiing",p:[47.419,-121.420],area:"Summit West"},
+ {d:"2026-12-28",t:"downhill",km:13.8,vert:1313,name:"Family skiing",p:[47.416,-121.424],area:"Summit West"},
 ];
