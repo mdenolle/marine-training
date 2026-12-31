@@ -6,7 +6,7 @@
 <title>Training and recovery analysis</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1b22);--ink:light-dark(#10202a,#eef4f6);--soft:light-dark(#4b5d66,#a9bcc4);--lake:light-dark(#2b8aa3,#6cc6dc);--lakebg:light-dark(#e4f1f5,#132c36);--red:#e5392b;--line:light-dark(#d5e2e7,#25414d);--card:light-dark(#ffffff,#10252e)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1b22);--ink:light-dark(#10202a,#eef4f6);--soft:light-dark(#4b5d66,#a9bcc4);--lake:light-dark(#2b8aa3,#6cc6dc);--lakebg:light-dark(#e4f1f5,#132c36);--red:#e5392b;--run:light-dark(#2a78d6,#3987e5);--ski:light-dark(#c98500,#c98500);--health:light-dark(#0f7a4c,#199e70);--line:light-dark(#d5e2e7,#25414d);--card:light-dark(#ffffff,#10252e)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
 h1,h2{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:800;line-height:1.05;margin:0}
@@ -16,6 +16,7 @@ a{color:var(--lake)}
 header.band{background:var(--lake);color:#fff}header a{color:#fff}
 .note{font-size:14px;color:var(--soft);max-width:85ch}
 .pts{margin:8px 0 14px;padding-left:20px}.pts li{margin:3px 0}
+.lg{display:flex;gap:6px 20px;flex-wrap:wrap;margin:0 0 8px;font-size:14px;font-weight:600}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
 .bar button{font:600 14px Inter,sans-serif;padding:5px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .bar button.on{background:var(--lake);color:#fff;border-color:var(--lake)}
@@ -41,6 +42,7 @@ th{color:var(--soft);font-weight:600}
 
 <section class="band"><div class="wrap">
  <div class="bar" id="rng"></div>
+ <div class="lg"><span><i style="background:var(--run)"></i>Running</span><span><i style="background:var(--ski)"></i>Skiing</span><span><i style="background:var(--health)"></i>Health</span></div>
  <div id="ts"><div id="tip"></div></div>
  <ul class="note pts">
   <li><b>Red dashed line:</b> marathon. <b>Red shading:</b> illness, injury or heavy workload.</li>
@@ -98,17 +100,17 @@ const T0=Date.parse(DAILY.start+"T00:00:00Z"),N=S.run_km.length,DAY=864e5;
 const dateOf=i=>new Date(T0+i*DAY).toISOString().slice(0,10);
 const RACES=["2025-11-30","2026-06-13","2026-10-04","2026-11-29"];
 const P=[
- {k:"run_km",lab:"Run miles per day",kind:"bar",c:"#2b8aa3",lo:0,hi:28,ticks:[0,10,20],u:" mi"},
- {k:"ski_h",lab:"Ski hours per day (uphill, downhill, flat)",kind:"bar",c:"#5c6bc0",lo:0,hi:6,ticks:[0,2,4,6],u:" h"},
- {k:"run_km_7d",lab:"Run miles, last 7 days",kind:"line",c:"#4cbfb1",lo:0,hi:56,ticks:[0,25,50],u:" mi"},
- {k:"acwr",lab:"Load ratio (7 d / 28 d)",kind:"line",c:"#607d8b",lo:0,hi:2.5,ticks:[0,1,2],u:"",band:[0.8,1.5]},
- {k:"pace",lab:"Pace (min/mile, lower is faster)",kind:"line",c:"#f59a45",gap:10,lo:7.4,hi:10.6,ticks:[8,9,10],u:" min/mi"},
- {k:"run_hr",lab:"Average heart rate on runs (bpm)",kind:"line",c:"#c2185b",gap:10,lo:130,hi:180,ticks:[140,160,180],u:" bpm"},
- {k:"m_per_beat",lab:"Feet per heartbeat",kind:"line",c:"#2e7d32",gap:10,lo:3.1,hi:4.6,ticks:[3.5,4,4.5],u:" ft"},
- {k:"sleep_h",lab:"Sleep (h)",kind:"line",c:"#3f51b5",gap:4,lo:3,hi:10,ticks:[4,6,8,10],u:" h"},
- {k:"rhr",lab:"Resting HR (bpm)",kind:"line",c:"#b5651d",gap:4,lo:47,hi:59,ticks:[48,52,56],u:" bpm"},
- {k:"hrv",lab:"HRV (ms)",kind:"line",c:"#26b3a3",gap:4,lo:18,hi:44,ticks:[20,30,40],u:" ms"},
- {k:"vo2max",lab:"VO2max",kind:"line",c:"#7b1fa2",lo:44,hi:51,ticks:[45,48,51],u:""}];
+ {k:"run_km",lab:"Run miles per day",kind:"bar",g:"run",c:"var(--run)",lo:0,hi:28,ticks:[0,10,20],u:" mi"},
+ {k:"run_km_7d",lab:"Run miles, last 7 days",kind:"line",g:"run",c:"var(--run)",lo:0,hi:56,ticks:[0,25,50],u:" mi"},
+ {k:"acwr",lab:"Load ratio (7 d / 28 d)",kind:"line",g:"run",c:"var(--run)",lo:0,hi:2.5,ticks:[0,1,2],u:"",band:[0.8,1.5]},
+ {k:"pace",lab:"Pace (min/mile, lower is faster)",kind:"line",g:"run",c:"var(--run)",gap:10,lo:7.4,hi:10.6,ticks:[8,9,10],u:" min/mi"},
+ {k:"run_hr",lab:"Average heart rate on runs (bpm)",kind:"line",g:"run",c:"var(--run)",gap:10,lo:130,hi:180,ticks:[140,160,180],u:" bpm"},
+ {k:"m_per_beat",lab:"Feet per heartbeat",kind:"line",g:"run",c:"var(--run)",gap:10,lo:3.1,hi:4.6,ticks:[3.5,4,4.5],u:" ft"},
+ {k:"vo2max",lab:"VO2max",kind:"line",g:"run",c:"var(--run)",lo:44,hi:51,ticks:[45,48,51],u:""},
+ {k:"ski_h",lab:"Ski hours per day (uphill, downhill, flat)",kind:"bar",g:"ski",c:"var(--ski)",lo:0,hi:6,ticks:[0,2,4,6],u:" h"},
+ {k:"sleep_h",lab:"Sleep (h)",kind:"line",g:"health",c:"var(--health)",gap:4,lo:3,hi:10,ticks:[4,6,8,10],u:" h"},
+ {k:"rhr",lab:"Resting HR (bpm)",kind:"line",g:"health",c:"var(--health)",gap:4,lo:47,hi:59,ticks:[48,52,56],u:" bpm"},
+ {k:"hrv",lab:"HRV (ms)",kind:"line",g:"health",c:"var(--health)",gap:4,lo:18,hi:44,ticks:[20,30,40],u:" ms"}];
 const W=1000,L=46,R=36,PH=80,G=10,TOP=6,H=TOP+P.length*(PH+G)+22;
 let a=0,b=N-1;
 const ranges=[["18 months",0],["Since Sep 2026",(Date.parse("2026-09-15")-T0)/DAY],["Since Nov 2026",(Date.parse("2026-11-01")-T0)/DAY]];
@@ -121,7 +123,7 @@ function draw(){
   s+=`<rect x="${L}" y="${y0}" width="${W-L-R}" height="${PH}" fill="none" stroke="var(--line)"/>`;
   if(p.band)s+=`<rect x="${L}" y="${y(p.band[1])}" width="${W-L-R}" height="${y(p.band[0])-y(p.band[1])}" fill="var(--lake)" opacity=".08"/>`;
   p.ticks.forEach(t=>s+=`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)" stroke-dasharray="2 4"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end">${t}</text><text x="${W-R+6}" y="${y(t)+4}" text-anchor="start">${t}</text>`);
-  s+=`<text x="${L+6}" y="${y0+14}" style="font-weight:600;fill:${p.c}">${p.lab}</text>`;
+  s+=`<rect x="${L-44}" y="${y0}" width="5" height="${PH}" rx="2" fill="${p.c}"/><rect x="${L+6}" y="${y0+5}" width="10" height="10" rx="2" fill="${p.c}"/><text x="${L+21}" y="${y0+14}" style="font-weight:600;fill:var(--ink)">${p.lab}</text>`;
   for(const e of (typeof LOG!=="undefined"?LOG:[])){const i1=(Date.parse(e.d)-T0)/DAY,i2=(Date.parse(e.to||e.d)-T0)/DAY;if(i2<a)continue;s+=`<rect x="${X(Math.max(i1,a))}" y="${y0}" width="${Math.max(X(i2+1)-X(Math.max(i1,a)),3)}" height="${PH}" fill="var(--red)" opacity=".13"/>`}
   RACES.forEach(r=>{const i=(Date.parse(r)-T0)/DAY;if(i>=a)s+=`<line x1="${X(i)}" x2="${X(i)}" y1="${y0}" y2="${y0+PH}" stroke="var(--red)" stroke-dasharray="3 3"/>`});
   const v=S[p.k],bw=Math.max((W-L-R)/(b-a)-0.6,0.8);
@@ -139,9 +141,9 @@ function draw(){
   if(sx<L||sx>W-R){hide();return}
   const i=Math.round(a+(sx-L)/(W-L-R)*(b-a)),x=X(i);cross.setAttribute("x1",x);cross.setAttribute("x2",x);cross.setAttribute("visibility","visible");
   let h=`<b>${new Date(dateOf(i)+"T12:00:00Z").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric",timeZone:"UTC"})}</b>`;
-  P.forEach((p,pi)=>{const v=S[p.k][i],m=document.getElementById("m"+pi),y0=TOP+pi*(PH+G);
+  P.forEach((p,pi)=>{if(!pi||P[pi-1].g!==p.g)h+=`<b style="margin-top:4px">${{run:"Running",ski:"Skiing",health:"Health"}[p.g]}</b>`;const v=S[p.k][i],m=document.getElementById("m"+pi),y0=TOP+pi*(PH+G);
    if(v==null||(p.kind==="bar"&&!v)){m.setAttribute("visibility","hidden")}else{m.setAttribute("cx",x);m.setAttribute("cy",y0+PH*(p.hi-Math.min(Math.max(v,p.lo),p.hi))/(p.hi-p.lo));m.setAttribute("visibility","visible")}
-   h+=`<span style="color:${p.c}">●</span> <span>${p.lab.replace(/ \(.*\)/,"")}:</span> ${v==null?"–":v+p.u}<br>`;
+   h+=`<span style="color:${p.c}">●</span> <span>${p.lab.replace(/ \(.*\)/,"")}:</span> ${v==null?"–":+v.toFixed(p.k.startsWith("run_km")?1:2)+p.u}<br>`;
    if(p.k==="ski_h"&&v)h+=`<span style="color:${p.c}">●</span> <span>Ski distance and climb:</span> ${S.ski_km[i].toFixed(1)} mi, ${Math.round(S.ski_vert[i]).toLocaleString()} ft up<br>`});
   const ev2=(typeof LOG!=="undefined"?LOG:[]).filter(e=>e.d<=dateOf(i)&&(e.to||e.d)>=dateOf(i));
   if(RACES.includes(dateOf(i)))h+=`<strong style="color:var(--red)">Marathon</strong><br>`;
