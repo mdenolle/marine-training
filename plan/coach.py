@@ -53,7 +53,7 @@ climb = A.climb / FT / MI                                               # ft/mil
 if A.mode == "tomorrow":
     p = mi_pace(A.pace)
     need = score_mean + (A.hr - (a + b * p + c * climb + fitness)) / k if k < 0 else None
-    print(f"Session: {fmt(p)}, {A.climb:.0f} ft/mile climb, heart rate goal {A.hr:.0f} bpm")
+    print(f"Session: {fmt(p)}, {A.climb:.0f} ft/mile climb, HR goal {A.hr:.0f} bpm")
     print(f"  Predicted HR after an average night (score {score_mean:.0f}): {hr(p, climb, score_mean):.0f} bpm")
     if need is None:
         print("  Sleep shows no effect in my data; no sleep goal.")

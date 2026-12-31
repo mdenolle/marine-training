@@ -2,7 +2,7 @@
 
 Inputs
   data/sleep_nightly.csv   one row per night (append last night first; see plan/daily_check.md)
-  data/rhr_daily.csv       date,rhr  (resting heart rate per day, from Garmin)
+  data/rhr_daily.csv       date,rhr  (resting HR per day, from Garmin)
   plan/plan.js             the plan from plan/build_plan.py
 Outputs
   plan/today.js            read by training.html ("Today" box)
@@ -27,7 +27,7 @@ start = date.fromisoformat(P["start"])
 wk = (TODAY - start).days // 7 + 1
 dow = TODAY.strftime("%a")
 week = next((w for w in P["weeks"] if w["w"] == wk), None)
-easy = f"easy run, heart rate under {P['easy_hr']} bpm"
+easy = f"easy run, HR under {P['easy_hr']} bpm"
 if week is None:
     planned, hard = "outside the plan", False
 elif week["note"] and week["w"] == 1:
@@ -68,7 +68,7 @@ n = night(TODAY); rhr, base = rhr_info(TODAY)
 
 action, adjusted, status = "none", planned, "normal"
 if not have:
-    status, reason = "no data", "No sleep or resting heart rate from the watch last night, so the plan stands. Wear it tonight."
+    status, reason = "no data", "No sleep or resting HR from the watch last night, so the plan stands. Wear it tonight."
 elif why:
     status = "two poor nights" if why_prev else "poor night"
     reason = "Poor night: " + ", ".join(why) + "."

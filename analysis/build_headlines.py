@@ -24,11 +24,11 @@ def panel(x, y, xl, yl, title, take, fmt_x=None):
             "pts": [[round(a, 2), round(c, 1)] for a, c in zip(x, y)], "fit": [round(s, 4), round(i, 2)], "mi": fmt_x == "pace"}
 
 P = [
- panel(runs.pace * MI, runs.hr_adj, "pace (min/mile)", "average HR (bpm)", "Pace sets heart rate",
-       f"Every minute per mile slower lowers heart rate by about {-b[1] / MI:.0f} bpm. Pace and hills explain most of my run heart rate.", "pace"),
- panel(m.score, m.hr_resid, "sleep score the night before", "HR vs expected for pace and hills (bpm)", "Bad sleep, higher heart rate",
+ panel(runs.pace * MI, runs.hr_adj, "pace (min/mile)", "run HR (bpm)", "Pace sets HR",
+       f"Every minute per mile slower lowers HR by about {-b[1] / MI:.0f} bpm. Pace and hills explain most of my run HR.", "pace"),
+ panel(m.score, m.hr_resid, "sleep score the night before", "run HR vs expected for pace, hills (bpm)", "Bad sleep, higher HR",
        "A 20-point worse sleep score goes with about 8 bpm more at the same pace. The one health measure that helps predict a run."),
- panel(rec.sleep_h, rec.rhr, "hours slept", "resting HR next morning (bpm)", "Short nights raise resting heart rate",
+ panel(rec.sleep_h, rec.rhr, "hours slept", "resting HR next morning (bpm)", "Short nights raise resting HR",
        "About 1 bpm higher per hour of sleep lost. Resting HR up 4+ bpm turns a hard day easy."),
  panel(sleep.sleep_h, sleep.score, "hours slept", "Garmin sleep score", "Hours drive the sleep score",
        f"About {np.polyfit(sleep.sleep_h, sleep.score, 1)[0]:.0f} points per hour. I wake near 5:15 whatever happens, so bedtime sets the hours."),

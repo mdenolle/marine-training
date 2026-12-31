@@ -217,7 +217,7 @@ derived = [
     ["Weeks under 15 mi per block", f"{gap_weeks:.1f}", "same 4 blocks", "no week under 15 mi after Tahoe"],
     ["Peak week", f"{peak / MI:.0f} mi", f"{GROWTH} × usual volume, final 12 weeks average {final12 / MI:.0f} mi", "volume target"],
     ["Longest training runs", f"{LONG_MAX / MI:.0f} mi, {sum(n30)/len(n30):.1f} per block", "runs of 30-40 km in the 12 weeks before each marathon", f"{len(LONGEST_WEEKS)} runs of {LONG_MAX} km (weeks {sorted(LONGEST_WEEKS)}), one more than usual"],
-    ["Easy heart rate now", f"{hr_now} bpm (was {hr_then})", f"monthly medians, road runs 5-25 km, at about {pace(easy_pace_now)}", f"easy-run cap {hr_now} bpm, set by heart rate not pace"],
+    ["Easy HR now", f"{hr_now} bpm (was {hr_then})", f"monthly medians, road runs 5-25 km, at about {pace(easy_pace_now)}", f"easy-run cap {hr_now} bpm, set by HR not pace"],
     ["Running economy", f"+{economy_gain*100:.0f}% per heartbeat", "last 3 months vs Sep-Nov 2025", "more easy volume is what has worked"],
     ["Most even marathon", f"{fade_best}% slowdown ({best['race']}, {best['time']})", "watch mile laps, 4 races", f"first half at {pace(mp)}, no faster"],
     ["Sleep → resting HR", f"{sleep_beta:+.2f} (load {load_beta:+.2f})", "standardized regression, nights with watch data", "after a night under 6 h or resting HR +4 bpm: hard day becomes easy"],
@@ -245,7 +245,7 @@ md += ["", "## Every week", "",
        f"- Easy runs (Mon, Fri, and the rest of Tue): under {hr_now} bpm, whatever the pace.",
        "- Cross-training replaces running volume, not quality: the Tue, Thu and Sat sessions stay. Skiing counts as aerobic time, not as a long run.",
        "- Daily pilates: Eleni Fit on YouTube, 20-30 min, with 15-25 lb dumbbells and bands. These sessions are also the strength work. Pick the video type by day (table below).",
-       "- After a night under 6 h, or resting heart rate 4+ bpm above normal: swap that day's hard session for an easy run. Keep the long run; move it a day if needed.",
+       "- After a night under 6 h, or resting HR 4+ bpm above normal: swap that day's hard session for an easy run. Keep the long run; move it a day if needed.",
        "- On race day, run the first half at " + pace(mp) + ", no faster. The watch loses GPS in the tunnel: pace by effort there.", ""]
 md += ["## Pilates by day (Eleni Fit video type)", "", "| Day | Base (wk 1-10) | Build (11-18) | Race-specific (19-22) | Taper (23-24) |", "|---|---|---|---|---|"]
 md += [f"| {d} | " + " | ".join(PILATES[k][d] for k in ["base", "build", "race", "taper"]) + " |" for d in ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]]
