@@ -24,4 +24,5 @@ const SKI=[
  {d:"2026-12-27",t:"xc",km:8.9,vert:70,name:"First day back XCS",p:[47.307,-121.319],area:"Cabin Creek (I-90, Easton)"},
  {d:"2026-12-28",t:"downhill",km:8.1,vert:776,name:"Family skiing",p:[47.419,-121.420],area:"Summit West"},
  {d:"2026-12-28",t:"downhill",km:13.8,vert:1313,name:"Family skiing",p:[47.416,-121.424],area:"Summit West"},
+ {d:"2026-12-30",t:"downhill",km:23.3,vert:3007,name:"Skiing with Alex",p:[47.439,-121.432],area:"Alpental"},
 ];
