@@ -66,7 +66,7 @@ document.getElementById("pl").onclick=e=>{const p=e.target.dataset.p;if(!p)retur
  if(p==="__world")map.fitBounds(L.latLngBounds(PL.map(q=>q.c)),{padding:[30,30]});else map.fitBounds(places[p].b,{padding:[20,20],maxZoom:14})};
 const fmt=d=>new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
 // Ski vert: self-powered on skin and cross-country days, lift-served at a resort. Say which.
-const vlab=x=>x.vert==null?"":` · ${x.vert.toLocaleString()} m ${x.t==="downhill"?"lift-served":"climbed"}`;
+const vlab=x=>x.vert==null?"":` · ${Math.round(x.vert*3.28084).toLocaleString()} ft ${x.t==="downhill"?"lift-served":"climbed"}`;
 function draw(){lines.clearLayers();dots.clearLayers();ski.clearLayers();
  const sel=ROUTES.filter(r=>(year==="all"||r.d.startsWith(year))&&kinds.has(r.k));
  ["run","long","race"].forEach(k=>sel.filter(r=>r.k===k).forEach(r=>L.polyline(r.c,{color:COL[k],weight:W[k],opacity:OP[k],kind:k}).bindPopup(`<b>${r.name||(k==="long"?"Long run":"Run")}</b><br>${r.pl[0]}<br>${fmt(r.d)} · ${(r.km/1.609344).toFixed(1)} mi`).addTo(lines)));

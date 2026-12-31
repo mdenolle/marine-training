@@ -73,7 +73,7 @@ elif why:
     status = "two poor nights" if why_prev else "poor night"
     reason = "Poor night: " + ", ".join(why) + "."
     if hard and dow == week.get("long_day", "Sat"):
-        adjusted = f"long run at easy effort only, about {round(week['long'] * 0.8)} km, no marathon-pace finish"; action = "replace"
+        adjusted = f"long run at easy effort only, about {round(week['long_mi'] * 0.8 * 2) / 2:g} mi, no marathon-pace finish"; action = "replace"
     elif hard:
         adjusted = easy + ", 40 to 50 min"; action = "replace"
     if why_prev:

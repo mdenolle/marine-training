@@ -41,7 +41,7 @@ th{color:var(--soft);font-weight:600}
 <section class="band"><div class="wrap">
  <div class="bar" id="rng"></div>
  <div id="ts"><div id="tip"></div></div>
- <p class="note">Red dashed lines are marathons. Red shading marks days in my illness, injury and workload log. Sleep, resting heart rate and HRV only exist for nights I wore the watch, from 22 Sep 2026 on, with a gap from 28 Nov to 24 Dec when the watch stopped recording sleep. Ski hours put resort days, skinning and cross-country into one bar, because hours are the only thing the three have in common; hover for that day's ski distance and climb. Ski climb is in metres, as on the map, while running distances here are in miles. Pace, heart rate and metres per heartbeat are for road runs of 3 to 15 miles, races left out. Metres per heartbeat is distance divided by total heartbeats: higher means running costs my heart less. Load ratio compares the last 7 days of running with the average week of the last 28 days; above 1.5 means I ramped up fast.</p>
+ <p class="note">Red dashed lines are marathons. Red shading marks days in my illness, injury and workload log. Sleep, resting heart rate and HRV only exist for nights I wore the watch, from 22 Sep 2026 on, with a gap from 28 Nov to 24 Dec when the watch stopped recording sleep. Ski hours put resort days, skinning and cross-country into one bar, because hours are the only thing the three have in common; hover for that day's ski distance and climb. Distances are in miles and climb is in feet. Pace, heart rate and feet per heartbeat are for road runs of 3 to 15 miles, races left out. Feet per heartbeat is distance divided by total heartbeats: higher means running costs my heart less. Load ratio compares the last 7 days of running with the average week of the last 28 days; above 1.5 means I ramped up fast.</p>
 </div></section>
 
 <section class="band" style="background:var(--lakebg)"><div class="wrap">
@@ -74,7 +74,7 @@ th{color:var(--soft);font-weight:600}
 <script src="log.js"></script>
 <script src="analysis/daily.js"></script>
 <script>
-const S=DAILY.series;{const MI=1.609344,cv=(k,f)=>{if(S[k])S[k]=S[k].map(v=>v==null?null:+(v*f).toFixed(3))};cv("run_km",1/MI);cv("run_km_7d",1/MI);cv("pace",MI);cv("m_per_beat",3.28084);cv("ski_km",1/MI)}
+const S=DAILY.series;{const MI=1.609344,cv=(k,f)=>{if(S[k])S[k]=S[k].map(v=>v==null?null:+(v*f).toFixed(3))};cv("run_km",1/MI);cv("run_km_7d",1/MI);cv("pace",MI);cv("m_per_beat",3.28084);cv("ski_km",1/MI);cv("ski_vert",3.28084)}
 const T0=Date.parse(DAILY.start+"T00:00:00Z"),N=S.run_km.length,DAY=864e5;
 const dateOf=i=>new Date(T0+i*DAY).toISOString().slice(0,10);
 const RACES=["2025-11-30","2026-06-13","2026-10-04","2026-11-29"];
@@ -123,7 +123,7 @@ function draw(){
   P.forEach((p,pi)=>{const v=S[p.k][i],m=document.getElementById("m"+pi),y0=TOP+pi*(PH+G);
    if(v==null||(p.kind==="bar"&&!v)){m.setAttribute("visibility","hidden")}else{m.setAttribute("cx",x);m.setAttribute("cy",y0+PH*(p.hi-Math.min(Math.max(v,p.lo),p.hi))/(p.hi-p.lo));m.setAttribute("visibility","visible")}
    h+=`<span style="color:${p.c}">●</span> <span>${p.lab.replace(/ \(.*\)/,"")}:</span> ${v==null?"–":v+p.u}<br>`;
-   if(p.k==="ski_h"&&v)h+=`<span style="color:${p.c}">●</span> <span>Ski distance and climb:</span> ${S.ski_km[i].toFixed(1)} mi, ${Math.round(S.ski_vert[i]).toLocaleString()} m up<br>`});
+   if(p.k==="ski_h"&&v)h+=`<span style="color:${p.c}">●</span> <span>Ski distance and climb:</span> ${S.ski_km[i].toFixed(1)} mi, ${Math.round(S.ski_vert[i]).toLocaleString()} ft up<br>`});
   const ev2=(typeof LOG!=="undefined"?LOG:[]).filter(e=>e.d<=dateOf(i)&&(e.to||e.d)>=dateOf(i));
   if(RACES.includes(dateOf(i)))h+=`<strong style="color:var(--red)">Marathon</strong><br>`;
   ev2.forEach(e=>h+=`<strong style="color:var(--red)">${e.type} ${e.level??""}</strong> ${String(e.text||"").replace(/[<>&]/g,"")}<br>`);
