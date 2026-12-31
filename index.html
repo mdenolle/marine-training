@@ -121,9 +121,9 @@ const ICON=t=>{t=String(t).toLowerCase();const o=[];
 const tt=t.replace(/\(replaces the easy run\)/,"");const ski=o.some(x=>"🎿⛷️🏔️🚲".includes(x));
  if((ski?/\brun\b/:/\brun\b|stride|hill|×|min at|race|half|check|easy|\d mi/).test(tt)&&!/^rest/.test(tt))o.unshift("🏃‍♀️");
  return o.length?[...new Set(o)].join("")+" ":""};
-const dmi=(W,d)=>d==="Sat"&&W.w>1?(/\d+(\.\d)? mi/.test(W.sat.split(",")[0])?"":` · ${W.sat_mi} mi`):W.day_mi&&W.day_mi[d.toLowerCase()]?` · ${W.day_mi[d.toLowerCase()]} mi`:"";
+const dmi=(W,d)=>d==="Sat"&&W.w>1&&W.sat_mi?(/\d+(\.\d)? mi/.test(W.sat.split(",")[0])?"":` · ${W.sat_mi} mi`):W.day_mi&&W.day_mi[d.toLowerCase()]?` · ${W.day_mi[d.toLowerCase()]} mi`:"";
 const easy=`easy run, under ${P.easy_hr} bpm`;
-const sess={Mon:W.mon,Tue:W.tue,Wed:W.wed,Thu:W.thu,Fri:easy,Sat:W.sat,Sun:W.sun};
+const sess={Mon:W.mon,Tue:W.tue,Wed:W.wed,Thu:W.thu,Fri:W.fri||easy,Sat:W.sat,Sun:W.sun};
 if(W.w===1){dn.forEach(d=>sess[d]=d==="Mon"?"travel to Tahoe":"Tahoe: downhill and uphill skiing, gym pilates")}
 const ph=W.w<=10?"base":W.w<=18?"build":W.w<=22?"race":"taper";
 const wkStart=Date.parse(W.start+"T12:00:00Z");
@@ -131,7 +131,7 @@ const wkStart=Date.parse(W.start+"T12:00:00Z");
 const fresh=T&&T.date===todayIso;
 document.getElementById("d-today").innerHTML=fresh?`<div class="big">${e(T.today)}</div><p class="sm" style="margin:4px 0 0">${e(T.reason)}${T.pilates?" Pilates: "+e(T.pilates)+".":""}</p>`
  :`<div class="big">${e(sess[dn[(new Date(t0).getUTCDay()+6)%7]])}</div><p class="sm" style="margin:4px 0 0">Today's morning check hasn't run yet; this is the plan.</p>`;
-document.getElementById("d-week").innerHTML=dn.map((d,i)=>{const di=iso(new Date(wkStart+i*DAY));return`<tr class="${di===todayIso?"now":""}"><td style="width:62px">${d} ${new Date(wkStart+i*DAY).getUTCDate()}</td><td>${ICON(sess[d])}${e(sess[d])}<b>${dmi(W,d)}</b><br><span class="sm">🧘 ${e(P.pilates[ph][d])}</span></td></tr>`}).join("");
+document.getElementById("d-week").innerHTML=dn.map((d,i)=>{const di=iso(new Date(wkStart+i*DAY));return`<tr class="${di===todayIso?"now":""}"><td style="width:62px">${d} ${new Date(wkStart+i*DAY).getUTCDate()}</td><td>${ICON(sess[d])}${e(sess[d])}<b>${dmi(W,d)}</b><br><span class="sm">🧘 ${e((W.pil_day||{})[d]||P.pilates[ph][d])}</span></td></tr>`}).join("");
 document.getElementById("d-next").innerHTML=`Week ${W.w} of ${P.weeks.length}: ${W.mi} mi of running, ${W.cross_h} h cross-training, ${W.strength} heavy pilates. Sign-ups: Snoqualmie Tunnel opens 1 Jan 2027, 7 am Pacific.`;
 // Training
 document.getElementById("d-train").innerHTML=`<div class="big">${days} days to race</div><p class="sm" style="margin:2px 0 0">${e(P.race.name)}, ${new Date(race).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric",timeZone:"UTC"})}</p>

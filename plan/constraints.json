@@ -4,6 +4,15 @@
   "start": "2026-12-21",
   "fixed_weeks": {"1": {"km": 8, "note": "Tahoe 22-26 Dec: ski and pilates, no running"},
                   "2": {"km": 38, "note": "back from Tahoe; already on the Garmin calendar"}},
+  "adjusted_weeks": {
+    "2": {"mi": 13.5, "long_mi": 8, "long_day": "Fri", "strength": 1, "cross_h": 14,
+          "days": {"Mon": "downhill ski", "Tue": "rest from running, pilates only", "Wed": "downhill ski, then run 5.5 mi", "Thu": "easy XC ski",
+                   "Fri": "easy run", "Sat": "ski", "Sun": "ski"},
+          "day_mi": {"fri": 8},
+          "pilates": {"Tue": "full body, 30 min", "Wed": "abs, 15 min", "Thu": "hip mobility and light core", "Fri": "hip mobility and light core", "Sat": "10 min hip mobility", "Sun": "10 min hip mobility"},
+          "note": "adjusted 31 Dec: ski-heavy week, long run moved to Friday"},
+    "3": {"mi": 21, "long_mi": 10, "note": "adjusted 31 Dec: eased after a 13.5 mi week"}
+  },
   "garmin_predictions_2026_12_20": {"5k": "21:59", "10k": "46:37", "half": "1:43:18", "marathon": "3:34:41"},
   "training_days": ["Mon", "Tue", "Thu", "Fri", "Sat"],
   "long_run_day": "Sat",

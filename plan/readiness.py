@@ -35,8 +35,11 @@ elif week["note"] and week["w"] == 1:
 else:
     planned = {"Mon": easy, "Tue": f"{week['tue']} (plus easy running)", "Wed": "rest",
                "Thu": week["thu"], "Fri": easy, "Sat": week["sat"], "Sun": "ski or rest"}[dow]
+    planned = week.get("fri", planned) if dow == "Fri" else planned
+    if "long_day" in week: planned = week[dow.lower()] + (f", {week['long_mi']:g} mi" if dow == week["long_day"] else "")
     session = {"Tue": week["tue"], "Thu": week["thu"], "Sat": week["sat"]}.get(dow, "")
-    hard = bool(session) and not session.startswith(("—", "easy", "strides", "RACE")) and "km easy" not in session
+    hard = bool(session) and not session.startswith(("—", "ski", "easy", "strides", "RACE")) and "km easy" not in session
+    if week.get("long_day", "Sat") == dow and "long_day" in week: hard = True
 
 def night(d):
     s = pd.read_csv("data/sleep_nightly.csv").set_index("date") if os.path.exists("data/sleep_nightly.csv") else pd.DataFrame()
@@ -69,7 +72,7 @@ if not have:
 elif why:
     status = "two poor nights" if why_prev else "poor night"
     reason = "Poor night: " + ", ".join(why) + "."
-    if hard and dow == "Sat":
+    if hard and dow == week.get("long_day", "Sat"):
         adjusted = f"long run at easy effort only, about {round(week['long'] * 0.8)} km, no marathon-pace finish"; action = "replace"
     elif hard:
         adjusted = easy + ", 40 to 50 min"; action = "replace"
@@ -80,6 +83,7 @@ else:
 
 ph = "base" if wk <= 10 else "build" if wk <= 18 else "race" if wk <= 22 else "taper"
 pilates = P["pilates"][ph][dow] if "pilates" in P else ""
+if week and "pil_day" in week: pilates = week["pil_day"].get(dow, pilates)
 if why and pilates and ("lower" in pilates or "barre" in pilates or "full-body" in pilates):
     pilates = "core with band or mobility (poor night: no heavy legs)"
 out = {"pilates": pilates, "date": str(TODAY), "week": wk, "day": dow, "status": status, "planned": planned, "today": adjusted,

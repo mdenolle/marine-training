@@ -18,6 +18,7 @@ import pandas as pd
 
 C = json.load(open("plan/constraints.json"))
 S = json.loads(open("analysis/daily.js").read()[len("const DAILY="):-2])["stats"]
+ADJ = C.get("adjusted_weeks", {})      # one-off changes to a week; later weeks keep their own ramp
 daily = pd.read_csv("data/daily.csv", parse_dates=["date"]).set_index("date")
 
 
@@ -105,6 +106,9 @@ for w in range(first_free + 1, ramp_to + 1):
     if w not in down:
         km[w] = min(km[w], round(prev * 1.10))
 
+for k, a in ADJ.items():
+    if "mi" in a: km[int(k)] = round(a["mi"] * MI)
+
 # Long runs: how many runs of 30 km or more each block had (race day excluded), and their length
 n30 = []
 for r in races:
@@ -116,6 +120,7 @@ LONG_MAX = round(daily.run_km[(daily.run_km >= 30) & (daily.run_km < 40)].median
 LONGEST_WEEKS = [21, 19, 16][:N_LONGEST + 1]          # one more than history, latest first
 def long_run(w):
     if w == 24: return 42.2
+    if "long_mi" in ADJ.get(str(w), {}): return round(ADJ[str(w)]["long_mi"] * MI)
     if str(w) in C["fixed_weeks"]: return {1: 0, 2: 16}.get(w, 0)
     if w in LONGEST_WEEKS: return LONG_MAX
     return min(LONG_MAX - 2, max(16, round(km[w] * (0.5 if km[w] < 50 else 0.47))))
@@ -194,6 +199,17 @@ for w in range(1, n_weeks + 1):
                   "strength": strength, "cross_h": xh, "pil": pil_phase(w), "day_mi": day_mi, "sat_mi": round(sat_mi, 1),
                   "note": C["fixed_weeks"].get(str(w), {}).get("note", "")})
 
+for x in weeks:
+    a = ADJ.get(str(x["w"]))
+    if not a: continue
+    x["note"] = a.get("note", x["note"])
+    for k in ("strength", "cross_h", "day_mi", "long_day"):
+        if k in a: x[k] = a[k]
+    if "long_mi" in a: x["long_mi"] = a["long_mi"]
+    for d, t in a.get("days", {}).items(): x[d.lower()] = t
+    if "pilates" in a: x["pil_day"] = a["pilates"]
+    if a.get("long_day", "Sat") != "Sat": x["sat_mi"] = 0
+
 final12 = sum(km[w] for w in range(13, 25)) / 12
 
 derived = [
@@ -204,7 +220,7 @@ derived = [
     ["Easy heart rate now", f"{hr_now} bpm (was {hr_then})", f"monthly medians, road runs 5-25 km, at about {pace(easy_pace_now)}", f"easy-run cap {hr_now} bpm, set by heart rate not pace"],
     ["Running economy", f"+{economy_gain*100:.0f}% per heartbeat", "last 3 months vs Sep-Nov 2025", "more easy volume is what has worked"],
     ["Most even marathon", f"{fade_best}% slowdown ({best['race']}, {best['time']})", "watch mile laps, 4 races", f"first half at {pace(mp)}, no faster"],
-    ["Sleep → resting HR", f"{sleep_beta:+.2f} (load {load_beta:+.2f})", "standardized regression, 52 nights", "after a night under 6 h or resting HR +4 bpm: hard day becomes easy"],
+    ["Sleep → resting HR", f"{sleep_beta:+.2f} (load {load_beta:+.2f})", "standardized regression, nights with watch data", "after a night under 6 h or resting HR +4 bpm: hard day becomes easy"],
     ["Garmin marathon prediction", P["marathon"], "Garmin, 20 Dec 2026", f"goal is {gap_to_goal//60:.0f} min {gap_to_goal%60:.0f} s faster"],
     ["Threshold pace", f"{pace(half_now)} → {pace(thr_goal)}", "predicted half pace now → same ratio at goal fitness", "Thursday sessions"],
     ["Interval pace", f"{pace(tenk_now)} → {pace(int_goal)}", "predicted 10K pace now → goal fitness", "Tuesday sessions"],
@@ -224,7 +240,7 @@ md = [f"# Spring 2027 plan: {C['race']['name']}, {C['race']['goal'][:4]}", "",
 md += [f"| {a} | {b} | {c} | {d} |" for a, b, c, d in derived]
 md += ["", "## Weeks", "", "Run miles per week; cross-training hours exclude daily pilates and the bike commute.", "",
        "| Week | Starts | Phase | Run mi | Mon | Tue | Wed | Thu | Fri | Sat | Sun | Strength | Cross h |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
-md += [f"| {x['w']} | {x['start']} | {x['phase']} | {x['mi']} | {x['mon']} | {x['tue']} | {x['wed']} | {x['thu']} | {'—' if x['w'] == 1 else 'easy run'} | {x['sat']}{' (' + x['note'] + ')' if x['note'] else ''} | {x['sun']} | {x['strength']}× | {x['cross_h']} |" for x in weeks]
+md += [f"| {x['w']} | {x['start']} | {x['phase']} | {x['mi']} | {x['mon']} | {x['tue']} | {x['wed']} | {x['thu']} | {'—' if x['w'] == 1 else x.get('fri', 'easy run') + (' ' + str(x['long_mi']) + ' mi' if x.get('long_day') == 'Fri' else '')} | {x['sat']}{' (' + x['note'] + ')' if x['note'] else ''} | {x['sun']} | {x['strength']}× | {x['cross_h']} |" for x in weeks]
 md += ["", "## Every week", "",
        f"- Easy runs (Mon, Fri, and the rest of Tue): under {hr_now} bpm, whatever the pace.",
        "- Cross-training replaces running volume, not quality: the Tue, Thu and Sat sessions stay. Skiing counts as aerobic time, not as a long run.",
