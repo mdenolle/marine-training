@@ -46,7 +46,7 @@ th{font-weight:600;color:var(--soft);font-size:14px}
 .sc .fit{stroke:#f08a4b;stroke-width:2.5}
 .sc .ax{stroke:var(--line)}
 .sc .r2{fill:var(--ink)!important;font-weight:600!important;paint-order:stroke;stroke:var(--card);stroke-width:5px}
-.sc text{fill:var(--soft);font:24px Inter,sans-serif}
+.sc text{fill:var(--soft);font:15px Inter,sans-serif}
 .coach{font-family:ui-monospace,Menlo,monospace;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;white-space:pre}
 .secnav{position:sticky;top:var(--navh,42px);z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px)}
 .secnav .wrap{display:flex;gap:6px 16px;flex-wrap:wrap;font:600 14px Inter,sans-serif}
@@ -162,7 +162,7 @@ const fd=d=>new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",m
   ${T.pilates?`<p style="margin:6px 0 0">Pilates (Eleni Fit): ${e(T.pilates)}</p>`:""}<p class="note" style="margin:6px 0 0">${fd(T.date)} · week ${T.week} · ${n?`sleep ${n.sleep_h} h, score ${n.score}`:"no sleep record"} · resting HR ${T.rhr??"—"}${T.rhr_normal?` (normal ${T.rhr_normal})`:""}</p>`;}
 }
 { // Scatters
- const W=520,H=410,L=62,R=14,Tp=46,B=76;
+ const W=520,H=350,L=46,R=14,Tp=34,B=54;
  document.getElementById("scatters").innerHTML=HEAD.map((p,pi)=>{
   const xs=p.pts.map(q=>q[0]),ys=p.pts.map(q=>q[1]);
   const pad=(a,b)=>{const d=(b-a)*.06||1;return[a-d,b+d]};
@@ -171,8 +171,8 @@ const fd=d=>new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",m
   const ticks=(a,b)=>{const s=[1,2,5,10,20,50].map(k=>k*Math.pow(10,Math.floor(Math.log10((b-a)/5)))).find(k=>(b-a)/k<=6);const o=[];for(let v=Math.ceil(a/s)*s;v<=b;v+=s)o.push(+v.toFixed(6));return o};
   const xf=v=>p.mi?`${Math.floor(v)}:${String(Math.round(v%1*60)).padStart(2,"0")}`:v;
   let s=`<svg class="sc chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${e(p.title)}">`;
-  ticks(y0,y1).forEach(v=>s+=`<line class="ax" x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${L-6}" y="${Y(v)+8}" text-anchor="end">${v}</text>`);
-  ticks(x0,x1).forEach(v=>s+=`<text x="${X(v)}" y="${H-B+30}" text-anchor="middle">${xf(v)}</text>`);
+  ticks(y0,y1).forEach(v=>s+=`<line class="ax" x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${L-6}" y="${Y(v)+5}" text-anchor="end">${v}</text>`);
+  ticks(x0,x1).forEach(v=>s+=`<text x="${X(v)}" y="${H-B+22}" text-anchor="middle">${xf(v)}</text>`);
   p.pts.forEach(q=>s+=`<circle cx="${X(q[0]).toFixed(1)}" cy="${Y(q[1]).toFixed(1)}" r="${p.n>100?3:4.5}"><title>${xf(q[0])}, ${q[1]}</title></circle>`);
   const f=v=>p.fit[0]*v+p.fit[1];
   s+=`<clipPath id="sc${pi}"><rect x="${L}" y="${Tp}" width="${W-L-R}" height="${H-Tp-B}"/></clipPath><line class="fit" clip-path="url(#sc${pi})" x1="${X(x0)}" y1="${Y(f(x0))}" x2="${X(x1)}" y2="${Y(f(x1))}"/>`;

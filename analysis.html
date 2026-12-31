@@ -16,14 +16,14 @@ a{color:var(--lake)}
 header.band{background:var(--lake);color:#fff}header a{color:#fff}
 .note{font-size:14px;color:var(--soft);max-width:85ch}
 .pts{margin:8px 0 14px;padding-left:20px}.pts li{margin:3px 0}
-.lg{display:flex;gap:6px 20px;flex-wrap:wrap;margin:0 0 12px;font-size:20px;font-weight:600}.lg i{display:inline-block;width:16px;height:16px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.lg{display:flex;gap:6px 20px;flex-wrap:wrap;margin:0 0 12px;font-size:15px;font-weight:600}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
 .bar button{font:600 14px Inter,sans-serif;padding:5px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .bar button.on{background:var(--lake);color:#fff;border-color:var(--lake)}
 #ts{position:relative}
 #ts svg{width:100%;height:auto;display:block;touch-action:none}
-#ts text{fill:var(--soft);font:24px Inter,sans-serif}
-#tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:16px;line-height:1.45;box-shadow:0 4px 14px rgba(0,0,0,.15);display:none;min-width:190px}
+#ts text{fill:var(--soft);font:16px Inter,sans-serif}
+#tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.45;box-shadow:0 4px 14px rgba(0,0,0,.15);display:none;min-width:190px}
 #tip b{display:block;margin-bottom:2px}
 #tip span{color:var(--soft)}
 table{border-collapse:collapse;display:block;max-width:100%;overflow-x:auto;font-size:14px;margin:6px 0 18px}
@@ -122,7 +122,7 @@ function draw(){
  P.forEach((p,pi)=>{const y0=TOP+pi*(PH+G),y=v=>y0+PH*(p.hi-Math.min(Math.max(v,p.lo),p.hi))/(p.hi-p.lo);
   s+=`<rect x="${L}" y="${y0}" width="${W-L-R}" height="${PH}" fill="none" stroke="var(--line)"/>`;
   if(p.band)s+=`<rect x="${L}" y="${y(p.band[1])}" width="${W-L-R}" height="${y(p.band[0])-y(p.band[1])}" fill="var(--lake)" opacity=".08"/>`;
-  p.ticks.forEach(t=>s+=`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)" stroke-dasharray="2 4"/><text x="${L-6}" y="${y(t)+8}" text-anchor="end">${t}</text><text x="${W-R+6}" y="${y(t)+8}" text-anchor="start">${t}</text>`);
+  p.ticks.forEach(t=>s+=`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)" stroke-dasharray="2 4"/><text x="${L-6}" y="${y(t)+5}" text-anchor="end">${t}</text><text x="${W-R+6}" y="${y(t)+5}" text-anchor="start">${t}</text>`);
   s+=`<rect x="0" y="${y0}" width="5" height="${PH}" rx="2" fill="${p.c}"/><rect x="${L}" y="${y0-24}" width="16" height="16" rx="3" fill="${p.c}"/><text x="${L+24}" y="${y0-8}" style="font-weight:600;fill:var(--ink)">${p.lab}</text>`;
   for(const e of (typeof LOG!=="undefined"?LOG:[])){const i1=(Date.parse(e.d)-T0)/DAY,i2=(Date.parse(e.to||e.d)-T0)/DAY;if(i2<a)continue;s+=`<rect x="${X(Math.max(i1,a))}" y="${y0}" width="${Math.max(X(i2+1)-X(Math.max(i1,a)),3)}" height="${PH}" fill="var(--red)" opacity=".13"/>`}
   RACES.forEach(r=>{const i=(Date.parse(r)-T0)/DAY;if(i>=a)s+=`<line x1="${X(i)}" x2="${X(i)}" y1="${y0}" y2="${y0+PH}" stroke="var(--red)" stroke-dasharray="3 3"/>`});
@@ -157,14 +157,14 @@ const st=DAILY.stats,lab={sleep_h:"Sleep",rhr:"Resting HR",hrv:"HRV",run_min_d1:
 // seaborn-style heatmap: lower triangle, diverging blue-white-red, values written in cells
 function rdbu(v){const t=Math.max(-1,Math.min(1,v));const c=t<0?[33,102,172]:[178,24,43];const k=Math.abs(t);return `rgb(${Math.round(247+(c[0]-247)*k)},${Math.round(247+(c[1]-247)*k)},${Math.round(247+(c[2]-247)*k)})`}
 // Cells show R²; color carries the sign of the correlation (red together, blue opposite).
-function heat(id,cols,m,nlab){const n=cols.length,c=84,L=262,T=8,W=L+n*c+230,H=T+n*c+190;let s=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;height:auto">`;
+function heat(id,cols,m,nlab){const n=cols.length,c=60,L=180,T=8,W=L+n*c+160,H=T+n*c+130;let s=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;height:auto">`;
  for(let i=0;i<n;i++)for(let j=0;j<=i;j++){const rr=m[i][j],v=Math.sign(rr)*rr*rr,x=L+j*c,y=T+i*c;s+=`<rect x="${x}" y="${y}" width="${c-1}" height="${c-1}" fill="${rdbu(v)}"><title>${lab[cols[i]]} vs ${lab[cols[j]]}: R² = ${(rr*rr).toFixed(2)}, ${rr<0?"opposite directions":"rise together"}</title></rect>`;
-  if(i!==j)s+=`<text x="${x+c/2}" y="${y+c/2+8}" text-anchor="middle" style="font:24px Inter;fill:${Math.abs(v)>0.5?"#fff":"#10202a"}">${Math.abs(v).toFixed(2)}</text>`}
- cols.forEach((k,i)=>{s+=`<text x="${L-6}" y="${T+i*c+c/2+8}" text-anchor="end" style="font:24px Inter;fill:var(--ink)">${lab[k]}</text>`;
-  s+=`<text transform="translate(${L+i*c+c/2},${T+n*c+20}) rotate(35)" style="font:24px Inter;fill:var(--ink)">${lab[k]}</text>`});
+  if(i!==j)s+=`<text x="${x+c/2}" y="${y+c/2+5}" text-anchor="middle" style="font:16px Inter;fill:${Math.abs(v)>0.5?"#fff":"#10202a"}">${Math.abs(v).toFixed(2)}</text>`}
+ cols.forEach((k,i)=>{s+=`<text x="${L-6}" y="${T+i*c+c/2+5}" text-anchor="end" style="font:16px Inter;fill:var(--ink)">${lab[k]}</text>`;
+  s+=`<text transform="translate(${L+i*c+c/2},${T+n*c+20}) rotate(35)" style="font:16px Inter;fill:var(--ink)">${lab[k]}</text>`});
  const bx=L+n*c+22;for(let k=0;k<40;k++){const v=1-k/19.5;s+=`<rect x="${bx}" y="${T+k*(n*c/40)}" width="20" height="${n*c/40+0.5}" fill="${rdbu(v)}"/>`}
- [[1,0,"1 together"],[0.5,.25,"0.5"],[0,.5,"0 no link"],[-0.5,.75,"0.5"],[-1,1,"1 opposite"]].forEach(([v,f,t])=>s+=`<line x1="${bx+20}" x2="${bx+26}" y1="${T+f*n*c}" y2="${T+f*n*c}" stroke="var(--soft)"/><text x="${bx+32}" y="${T+f*n*c+(f===0?16:f===1?0:8)}" style="font:22px Inter;fill:var(--ink)">${t}</text>`);
- ["R² in each cell",nlab].forEach((t,k)=>s+=`<text x="${L+n*c-6}" y="${T+28+k*30}" text-anchor="end" style="font:600 24px Inter;fill:var(--ink)">${t}</text>`);
+ [[1,0,"1 together"],[0.5,.25,"0.5"],[0,.5,"0 no link"],[-0.5,.75,"0.5"],[-1,1,"1 opposite"]].forEach(([v,f,t])=>s+=`<line x1="${bx+20}" x2="${bx+26}" y1="${T+f*n*c}" y2="${T+f*n*c}" stroke="var(--soft)"/><text x="${bx+32}" y="${T+f*n*c+(f===0?16:f===1?0:8)}" style="font:15px Inter;fill:var(--ink)">${t}</text>`);
+ ["R² in each cell",nlab].forEach((t,k)=>s+=`<text x="${L+n*c-6}" y="${T+28+k*30}" text-anchor="end" style="font:600 16px Inter;fill:var(--ink)">${t}</text>`);
  document.getElementById(id).innerHTML=s+`</svg>`}
 heat("hm1",st.corr.cols,st.corr.m,`n = ${st.n} nights`);heat("hm2",st.perf.corr.cols,st.perf.corr.m,`n = ${st.perf.n} runs`);
 document.getElementById("np").textContent=st.perf.n;
@@ -176,22 +176,22 @@ const M=st.monthly,fmt=p=>`${Math.floor(p)}:${String(Math.round(p%1*60)).padStar
 document.getElementById("mtab").innerHTML=`<tr><th>Month</th><th>Runs</th><th>Pace (min/mile)</th><th>HR (bpm)</th><th>Feet per heartbeat</th><th>VO2max</th></tr>`+M.map(([m,e,p,h,v,k])=>`<tr><td>${m}</td><td>${k}</td><td>${fmt(p*1.609344)}</td><td>${h}</td><td>${(e*3.28084).toFixed(2)}</td><td>${v}</td></tr>`).join("");
 {const W=1000,H=340,L=62,R=66,T=44,B=40,n=M.length,x=i=>L+(W-L-R)*i/(n-1),yh=v=>T+(H-T-B)*(170-v)/(170-145),ye=v=>T+(H-T-B)*(1.22-v)/(1.22-1.08);
  let s=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">`;
- [145,155,165].forEach(g=>s+=`<line x1="${L}" x2="${W-R}" y1="${yh(g)}" y2="${yh(g)}" stroke="var(--line)" stroke-dasharray="2 4"/><text x="${L-6}" y="${yh(g)+8}" text-anchor="end" style="font:24px Inter;fill:var(--red)">${g}</text>`);
- [1.1,1.15,1.2].forEach(g=>s+=`<text x="${W-R+6}" y="${ye(g)+8}" style="font:24px Inter;fill:var(--lake)">${(g*3.28084).toFixed(2)}</text>`);
+ [145,155,165].forEach(g=>s+=`<line x1="${L}" x2="${W-R}" y1="${yh(g)}" y2="${yh(g)}" stroke="var(--line)" stroke-dasharray="2 4"/><text x="${L-6}" y="${yh(g)+5}" text-anchor="end" style="font:16px Inter;fill:var(--red)">${g}</text>`);
+ [1.1,1.15,1.2].forEach(g=>s+=`<text x="${W-R+6}" y="${ye(g)+5}" style="font:16px Inter;fill:var(--lake)">${(g*3.28084).toFixed(2)}</text>`);
  s+=`<polyline fill="none" stroke="var(--red)" stroke-width="2" points="${M.map((m,i)=>x(i)+","+yh(m[3])).join(" ")}"/><polyline fill="none" stroke="var(--lake)" stroke-width="2" points="${M.map((m,i)=>x(i)+","+ye(m[1])).join(" ")}"/>`;
- M.forEach((m,i)=>{s+=`<circle cx="${x(i)}" cy="${yh(m[3])}" r="3.5" fill="var(--red)"><title>${m[0]}: ${m[3]} bpm</title></circle><circle cx="${x(i)}" cy="${ye(m[1])}" r="3.5" fill="var(--lake)"><title>${m[0]}: ${(m[1]*3.28084).toFixed(2)} ft per beat</title></circle>`;if(i%3===0)s+=`<text x="${x(i)}" y="${H-10}" text-anchor="middle" style="font:24px Inter;fill:var(--soft)">${m[0]}</text>`});
- s+=`<text x="${L}" y="24" style="font:600 24px Inter;fill:var(--red)">Run HR (bpm)</text><text x="${W-R}" y="24" text-anchor="end" style="font:600 24px Inter;fill:var(--lake)">Feet per heartbeat</text></svg>`;
+ M.forEach((m,i)=>{s+=`<circle cx="${x(i)}" cy="${yh(m[3])}" r="3.5" fill="var(--red)"><title>${m[0]}: ${m[3]} bpm</title></circle><circle cx="${x(i)}" cy="${ye(m[1])}" r="3.5" fill="var(--lake)"><title>${m[0]}: ${(m[1]*3.28084).toFixed(2)} ft per beat</title></circle>`;if(i%3===0)s+=`<text x="${x(i)}" y="${H-10}" text-anchor="middle" style="font:16px Inter;fill:var(--soft)">${m[0]}</text>`});
+ s+=`<text x="${L}" y="24" style="font:600 16px Inter;fill:var(--red)">Run HR (bpm)</text><text x="${W-R}" y="24" text-anchor="end" style="font:600 16px Inter;fill:var(--lake)">Feet per heartbeat</text></svg>`;
  document.getElementById("mchart").innerHTML=s}
 // marathon halves
 const HV=st.halves,col=["var(--red)","#f5a74a","#7a8b94","#9aa9b0"],mm=v=>`${Math.floor(v)}:${String(Math.round(v%1*60)).padStart(2,"0")}`;
 {const W=1000,H=400,L=74,R=270,T=10,B=42,x=i=>L+(W-L-R)*i/25,y=v=>T+(H-T-B)*(v-450)/(690-450);let s=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">`;
- [480,540,600,660].forEach(g=>s+=`<line x1="${L}" x2="${W-R}" y1="${y(g)}" y2="${y(g)}" stroke="var(--line)" stroke-dasharray="2 4"/><text x="${L-6}" y="${y(g)+8}" text-anchor="end" style="font:24px Inter;fill:var(--soft)">${mm(g/60)}</text>`);
- s+=`<line x1="${x(12.5)}" x2="${x(12.5)}" y1="${T}" y2="${H-B}" stroke="var(--soft)" stroke-dasharray="4 3"/><text x="${x(12.5)+4}" y="${H-B-8}" style="font:22px Inter;fill:var(--soft)">halfway</text>`;
- [0,5,10,15,20,25].forEach(i=>s+=`<text x="${x(i)}" y="${H-10}" text-anchor="middle" style="font:24px Inter;fill:var(--soft)">${i?"":"mile "}${i+1}</text>`);
+ [480,540,600,660].forEach(g=>s+=`<line x1="${L}" x2="${W-R}" y1="${y(g)}" y2="${y(g)}" stroke="var(--line)" stroke-dasharray="2 4"/><text x="${L-6}" y="${y(g)+5}" text-anchor="end" style="font:16px Inter;fill:var(--soft)">${mm(g/60)}</text>`);
+ s+=`<line x1="${x(12.5)}" x2="${x(12.5)}" y1="${T}" y2="${H-B}" stroke="var(--soft)" stroke-dasharray="4 3"/><text x="${x(12.5)+4}" y="${H-B-8}" style="font:15px Inter;fill:var(--soft)">halfway</text>`;
+ [0,5,10,15,20,25].forEach(i=>s+=`<text x="${x(i)}" y="${H-10}" text-anchor="middle" style="font:16px Inter;fill:var(--soft)">${i?"":"mile "}${i+1}</text>`);
  const ly=[];HV.map((h,k)=>[y(h.miles[25])+8,k]).sort((p,q)=>p[0]-q[0]).reduce((q,[v,k])=>ly[k]=Math.max(v,q+28),-99);
  HV.forEach((h,k)=>{s+=`<polyline fill="none" stroke="${col[k]}" stroke-width="${k?1.6:2.6}" points="${h.miles.map((v,i)=>x(i)+","+y(v)).join(" ")}"/>`;
   h.miles.forEach((v,i)=>s+=`<circle cx="${x(i)}" cy="${y(v)}" r="5" fill="transparent"><title>${h.race}, mile ${i+1}: ${mm(v/60)} /mi</title></circle>`);
-  s+=`<text x="${W-R+10}" y="${ly[k]}" style="font:24px Inter;fill:${col[k]}">${h.race.replace(" Marathon","")} ${h.time}</text>`});
+  s+=`<text x="${W-R+10}" y="${ly[k]}" style="font:16px Inter;fill:${col[k]}">${h.race.replace(" Marathon","")} ${h.time}</text>`});
  document.getElementById("hchart").innerHTML=s+`</svg>`}
 document.getElementById("htab").innerHTML=`<tr><th>Race</th><th>Time</th><th>First half (min/mile)</th><th>Second half (min/mile)</th><th>Slowdown</th><th>Slowest mile</th></tr>`+HV.map(h=>`<tr><td>${h.race} (${h.date})</td><td>${h.time}</td><td>${mm(h.first_min_mile)}</td><td>${mm(h.second_min_mile)}</td><td>${h.fade_pct}%</td><td>${mm(h.slowest)}</td></tr>`).join("");
 </script>
