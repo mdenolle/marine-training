@@ -15,6 +15,7 @@ a{color:var(--lake)}
 .band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
 header.band{background:var(--lake);color:#fff}header a{color:#fff}
 .note{font-size:14px;color:var(--soft);max-width:85ch}
+.pts{margin:8px 0 14px;padding-left:20px}.pts li{margin:3px 0}
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
 .bar button{font:600 14px Inter,sans-serif;padding:5px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .bar button.on{background:var(--lake);color:#fff;border-color:var(--lake)}
@@ -35,41 +36,59 @@ th{color:var(--soft);font-weight:600}
 <script src="nav.js"></script>
 <header class="band"><div class="wrap">
  <h1>Training and recovery</h1>
- <p style="max-width:70ch;margin:10px 0 0">All my data on one date line. Move the mouse over the chart, or touch it on a phone, to see every number for that day.</p>
+ <p style="max-width:70ch;margin:10px 0 0">Hover or tap the chart to see any day's numbers.</p>
 </div></header>
 
 <section class="band"><div class="wrap">
  <div class="bar" id="rng"></div>
  <div id="ts"><div id="tip"></div></div>
- <p class="note">Red dashed lines are marathons. Red shading marks days in my illness, injury and workload log. Sleep, resting heart rate and HRV only exist for nights I wore the watch, from 22 Sep 2026 on, with a gap from 28 Nov to 24 Dec when the watch stopped recording sleep. Ski hours put resort days, skinning and cross-country into one bar, because hours are the only thing the three have in common; hover for that day's ski distance and climb. Distances are in miles and climb is in feet. Pace, heart rate and feet per heartbeat are for road runs of 3 to 15 miles, races left out. Feet per heartbeat is distance divided by total heartbeats: higher means running costs my heart less. Load ratio compares the last 7 days of running with the average week of the last 28 days; above 1.5 means I ramped up fast.</p>
+ <ul class="note pts">
+  <li><b>Red dashed line:</b> marathon. <b>Red shading:</b> illness, injury or heavy workload.</li>
+  <li><b>Sleep, resting HR, HRV:</b> from 22 Sep 2026; no data 28 Nov to 24 Dec.</li>
+  <li><b>Pace, heart rate, feet per heartbeat:</b> road runs of 3 to 15 miles, no races.</li>
+  <li><b>Feet per heartbeat:</b> higher is more efficient.</li>
+  <li><b>Load ratio:</b> last 7 days vs the 28-day weekly average; above 1.5 is a fast ramp-up.</li>
+ </ul>
 </div></section>
 
 <section class="band" style="background:var(--lakebg)"><div class="wrap">
  <h2>How my running changed in 18 months</h2>
- <p class="note" style="max-width:85ch">Monthly medians for road runs of 3 to 15 miles. At about the same pace, my heart rate dropped by about 12 beats a minute between autumn 2025 and autumn 2026. Each heartbeat now carries me about 3% further. Garmin's VO2max barely moved over the same time, and it doesn't track this change at all (r = <span id="evr"></span> month to month). That gain is running economy and aerobic base, not VO2max.</p>
+ <ul class="note pts">
+  <li><b>Heart rate:</b> about 11 bpm lower in autumn 2026 than autumn 2025, at a similar pace.</li>
+  <li><b>Efficiency:</b> about 3% more distance per heartbeat.</li>
+  <li><b>VO2max:</b> barely moved, and doesn't track efficiency (r = <span id="evr"></span>).</li>
+ </ul>
  <div id="mchart"></div>
  <table id="mtab"></table>
 </div></section>
 
 <section class="band"><div class="wrap">
  <h2>Marathon pacing</h2>
- <p class="note" style="max-width:85ch">Pace for each mile, from the watch's mile laps. None of my marathons was a negative split, but my slowdown in the second half went from 10% in June to 4% in October and November. My two best races were also my most even. For June: hold the first half near goal pace and finish strong, instead of banking time early.</p>
+ <ul class="note pts">
+  <li><b>Second-half slowdown:</b> 10% in June, 4% in October and November.</li>
+  <li><b>Best races:</b> my two fastest were also my most even.</li>
+  <li><b>Next June:</b> hold goal pace early, finish strong.</li>
+ </ul>
  <div id="hchart"></div>
  <table id="htab"></table>
 </div></section>
 
 <section class="band" style="background:var(--lakebg)"><div class="wrap">
  <h2>Sleep, resting heart rate and HRV</h2>
- <p class="note" id="sn"></p>
+ <ul class="note pts" id="sn"></ul>
  <div class="grid">
   <div><h3 style="margin:8px 0 6px">Correlation between recovery measures</h3><div id="hm1"></div></div>
   <div><h3 style="margin:8px 0 6px">Recovery and how runs went the next day</h3><div id="hm2"></div></div>
  </div>
- <p class="note"><strong>What this shows.</strong> Sleep is what moves my recovery numbers. More sleep goes with a lower resting heart rate and a higher HRV. Running in the days before doesn't show up much. When resting heart rate was high, my heart rate on the run that day was high too. The right panel only has <span id="np"></span> runs and mixes easy runs with workouts, so treat it as a first look.</p>
+ <ul class="note pts">
+  <li><b>More sleep</b> goes with lower resting HR and higher HRV.</li>
+  <li><b>Recent running</b> shows little link to either.</li>
+  <li><b>High resting HR</b> goes with a higher heart rate on that day's run.</li>
+  <li><b>Caution:</b> the right panel has only <span id="np"></span> runs, easy and hard mixed.</li>
+ </ul>
  <p class="note"><strong>Regressions</strong> (all variables standardized, t in brackets)</p>
  <table id="ols"></table>
- <p class="note">To rebuild: refresh <code>data/</code> from Garmin, then run <code>python analysis/build_daily.py</code>.</p>
-</div></section>
+ </div></section>
 
 <script src="log.js"></script>
 <script src="analysis/daily.js"></script>
@@ -132,10 +151,10 @@ function draw(){
  svg.addEventListener("mousemove",move);svg.addEventListener("touchmove",move,{passive:true});svg.addEventListener("mouseleave",hide);
 }
 draw();
-const st=DAILY.stats,lab={sleep_h:"Sleep",rhr:"Resting HR",hrv:"HRV",run_min_d1:"Run min, day before",run_min_7d:"Run min, last 7 d",pace:"Pace",avg_hr_bpm:"Run heart rate",m_per_beat:"m per heartbeat"};
+const st=DAILY.stats,lab={sleep_h:"Sleep",rhr:"Resting HR",hrv:"HRV",run_min_d1:"Run min, day before",run_min_7d:"Run min, last 7 d",pace:"Pace",avg_hr_bpm:"Run heart rate",m_per_beat:"Feet per heartbeat"};
 // seaborn-style heatmap: lower triangle, diverging blue-white-red, values written in cells
 function rdbu(v){const t=Math.max(-1,Math.min(1,v));const c=t<0?[33,102,172]:[178,24,43];const k=Math.abs(t);return `rgb(${Math.round(247+(c[0]-247)*k)},${Math.round(247+(c[1]-247)*k)},${Math.round(247+(c[2]-247)*k)})`}
-function heat(id,cols,m){const n=cols.length,c=46,L=112,T=6,W=L+n*c+140,H=T+n*c+96;let s=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W*1.15}px;height:auto">`;
+function heat(id,cols,m){const n=cols.length,c=46,L=126,T=6,W=L+n*c+140,H=T+n*c+96;let s=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W*1.15}px;height:auto">`;
  for(let i=0;i<n;i++)for(let j=0;j<=i;j++){const v=m[i][j],x=L+j*c,y=T+i*c;s+=`<rect x="${x}" y="${y}" width="${c-1}" height="${c-1}" fill="${rdbu(v)}"><title>${lab[cols[i]]} vs ${lab[cols[j]]}: ${v.toFixed(2)}</title></rect>`;
   if(i!==j)s+=`<text x="${x+c/2}" y="${y+c/2+4}" text-anchor="middle" style="font:12px Inter;fill:${Math.abs(v)>0.5?"#fff":"#10202a"}">${v.toFixed(2)}</text>`}
  cols.forEach((k,i)=>{s+=`<text x="${L-6}" y="${T+i*c+c/2+4}" text-anchor="end" style="font:12px Inter;fill:var(--ink)">${lab[k]}</text>`;
@@ -146,7 +165,7 @@ function heat(id,cols,m){const n=cols.length,c=46,L=112,T=6,W=L+n*c+140,H=T+n*c+
  document.getElementById(id).innerHTML=s+`</svg>`}
 heat("hm1",st.corr.cols,st.corr.m);heat("hm2",st.perf.corr.cols,st.perf.corr.m);
 document.getElementById("np").textContent=st.perf.n;
-document.getElementById("sn").textContent=`${st.n} nights with watch data, ${st.from} to ${st.to}. Blue means the two go in opposite directions, red means they rise together. With about 50 nights, anything beyond ±0.27 is unlikely to be chance.`;
+document.getElementById("sn").innerHTML=`<li><b>Data:</b> ${st.n} nights, ${st.from} to ${st.to}.</li><li><b>Red:</b> rise together. <b>Blue:</b> move in opposite directions.</li><li><b>Left panel:</b> links beyond ±${(1.96/Math.sqrt(st.n)).toFixed(2)} are unlikely to be chance.</li>`;
 document.getElementById("ols").innerHTML=`<tr><th>Outcome</th><th>R²</th><th>Sleep</th><th>Run, day before</th><th>Run, last 7 d</th></tr>`+st.ols.map(o=>`<tr><td>${lab[o.y]}</td><td>${o.r2.toFixed(2)}</td>${o.terms.map(([,bb,t])=>`<td${Math.abs(t)>2?' style="font-weight:700"':""}>${bb.toFixed(2)} (${t.toFixed(1)})</td>`).join("")}</tr>`).join("");
 // monthly economy
 document.getElementById("evr").textContent=st.econ_vs_vo2_r.toFixed(2);
