@@ -58,7 +58,7 @@ th{color:var(--soft);font-weight:600}
  <ul class="note pts">
   <li><b>Heart rate:</b> about 11 bpm lower in autumn 2026 than autumn 2025, at a similar pace.</li>
   <li><b>Efficiency:</b> about 3% more distance per heartbeat.</li>
-  <li><b>VO2max:</b> barely moved, and doesn't track efficiency (r = <span id="evr"></span>).</li>
+  <li><b>VO2max:</b> barely moved, and doesn't track efficiency (R² = <span id="evr"></span>).</li>
  </ul>
  <div id="mchart"></div>
  <table id="mtab"></table>
@@ -156,20 +156,22 @@ draw();
 const st=DAILY.stats,lab={sleep_h:"Sleep",rhr:"Resting HR",hrv:"HRV",run_min_d1:"Run min, day before",run_min_7d:"Run min, last 7 d",pace:"Pace",avg_hr_bpm:"Run heart rate",m_per_beat:"Feet per heartbeat"};
 // seaborn-style heatmap: lower triangle, diverging blue-white-red, values written in cells
 function rdbu(v){const t=Math.max(-1,Math.min(1,v));const c=t<0?[33,102,172]:[178,24,43];const k=Math.abs(t);return `rgb(${Math.round(247+(c[0]-247)*k)},${Math.round(247+(c[1]-247)*k)},${Math.round(247+(c[2]-247)*k)})`}
-function heat(id,cols,m){const n=cols.length,c=84,L=262,T=8,W=L+n*c+230,H=T+n*c+190;let s=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;height:auto">`;
- for(let i=0;i<n;i++)for(let j=0;j<=i;j++){const v=m[i][j],x=L+j*c,y=T+i*c;s+=`<rect x="${x}" y="${y}" width="${c-1}" height="${c-1}" fill="${rdbu(v)}"><title>${lab[cols[i]]} vs ${lab[cols[j]]}: ${v.toFixed(2)}</title></rect>`;
-  if(i!==j)s+=`<text x="${x+c/2}" y="${y+c/2+8}" text-anchor="middle" style="font:24px Inter;fill:${Math.abs(v)>0.5?"#fff":"#10202a"}">${v.toFixed(2)}</text>`}
+// Cells show R²; color carries the sign of the correlation (red together, blue opposite).
+function heat(id,cols,m,nlab){const n=cols.length,c=84,L=262,T=8,W=L+n*c+230,H=T+n*c+190;let s=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;height:auto">`;
+ for(let i=0;i<n;i++)for(let j=0;j<=i;j++){const rr=m[i][j],v=Math.sign(rr)*rr*rr,x=L+j*c,y=T+i*c;s+=`<rect x="${x}" y="${y}" width="${c-1}" height="${c-1}" fill="${rdbu(v)}"><title>${lab[cols[i]]} vs ${lab[cols[j]]}: R² = ${(rr*rr).toFixed(2)}, ${rr<0?"opposite directions":"rise together"}</title></rect>`;
+  if(i!==j)s+=`<text x="${x+c/2}" y="${y+c/2+8}" text-anchor="middle" style="font:24px Inter;fill:${Math.abs(v)>0.5?"#fff":"#10202a"}">${Math.abs(v).toFixed(2)}</text>`}
  cols.forEach((k,i)=>{s+=`<text x="${L-6}" y="${T+i*c+c/2+8}" text-anchor="end" style="font:24px Inter;fill:var(--ink)">${lab[k]}</text>`;
   s+=`<text transform="translate(${L+i*c+c/2},${T+n*c+20}) rotate(35)" style="font:24px Inter;fill:var(--ink)">${lab[k]}</text>`});
  const bx=L+n*c+22;for(let k=0;k<40;k++){const v=1-k/19.5;s+=`<rect x="${bx}" y="${T+k*(n*c/40)}" width="20" height="${n*c/40+0.5}" fill="${rdbu(v)}"/>`}
- [[1,0,"+1 together"],[0.5,.25,"+0.5"],[0,.5,"0 no link"],[-0.5,.75,"−0.5"],[-1,1,"−1 opposite"]].forEach(([v,f,t])=>s+=`<line x1="${bx+20}" x2="${bx+26}" y1="${T+f*n*c}" y2="${T+f*n*c}" stroke="var(--soft)"/><text x="${bx+32}" y="${T+f*n*c+(f===0?16:f===1?0:8)}" style="font:22px Inter;fill:var(--ink)">${t}</text>`);
+ [[1,0,"1 together"],[0.5,.25,"0.5"],[0,.5,"0 no link"],[-0.5,.75,"0.5"],[-1,1,"1 opposite"]].forEach(([v,f,t])=>s+=`<line x1="${bx+20}" x2="${bx+26}" y1="${T+f*n*c}" y2="${T+f*n*c}" stroke="var(--soft)"/><text x="${bx+32}" y="${T+f*n*c+(f===0?16:f===1?0:8)}" style="font:22px Inter;fill:var(--ink)">${t}</text>`);
+ ["R² in each cell",nlab].forEach((t,k)=>s+=`<text x="${L+n*c-6}" y="${T+28+k*30}" text-anchor="end" style="font:600 24px Inter;fill:var(--ink)">${t}</text>`);
  document.getElementById(id).innerHTML=s+`</svg>`}
-heat("hm1",st.corr.cols,st.corr.m);heat("hm2",st.perf.corr.cols,st.perf.corr.m);
+heat("hm1",st.corr.cols,st.corr.m,`n = ${st.n} nights`);heat("hm2",st.perf.corr.cols,st.perf.corr.m,`n = ${st.perf.n} runs`);
 document.getElementById("np").textContent=st.perf.n;
-document.getElementById("sn").innerHTML=`<li><b>Data:</b> ${st.n} nights, ${st.from} to ${st.to}.</li><li><b>Red:</b> rise together. <b>Blue:</b> move in opposite directions.</li><li><b>First chart:</b> links beyond ±${(1.96/Math.sqrt(st.n)).toFixed(2)} are unlikely to be chance.</li>`;
+document.getElementById("sn").innerHTML=`<li><b>Data:</b> ${st.n} nights, ${st.from} to ${st.to}.</li><li><b>Red:</b> rise together. <b>Blue:</b> move in opposite directions.</li><li><b>First chart:</b> R² above ${(1.96**2/st.n).toFixed(2)} is unlikely to be chance.</li>`;
 document.getElementById("ols").innerHTML=`<tr><th>Outcome</th><th>R²</th><th>Sleep</th><th>Run, day before</th><th>Run, last 7 d</th></tr>`+st.ols.map(o=>`<tr><td>${lab[o.y]}</td><td>${o.r2.toFixed(2)}</td>${o.terms.map(([,bb,t])=>`<td${Math.abs(t)>2?' style="font-weight:700"':""}>${bb.toFixed(2)} (${t.toFixed(1)})</td>`).join("")}</tr>`).join("");
 // monthly economy
-document.getElementById("evr").textContent=st.econ_vs_vo2_r.toFixed(2);
+document.getElementById("evr").textContent=(st.econ_vs_vo2_r**2).toFixed(2);
 const M=st.monthly,fmt=p=>`${Math.floor(p)}:${String(Math.round(p%1*60)).padStart(2,"0")}`;
 document.getElementById("mtab").innerHTML=`<tr><th>Month</th><th>Runs</th><th>Pace (min/mile)</th><th>Heart rate (bpm)</th><th>Feet per heartbeat</th><th>VO2max</th></tr>`+M.map(([m,e,p,h,v,k])=>`<tr><td>${m}</td><td>${k}</td><td>${fmt(p*1.609344)}</td><td>${h}</td><td>${(e*3.28084).toFixed(2)}</td><td>${v}</td></tr>`).join("");
 {const W=1000,H=340,L=62,R=66,T=44,B=40,n=M.length,x=i=>L+(W-L-R)*i/(n-1),yh=v=>T+(H-T-B)*(170-v)/(170-145),ye=v=>T+(H-T-B)*(1.22-v)/(1.22-1.08);
